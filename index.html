@@ -556,6 +556,16 @@ header{padding:9px 10px}.header-inner{display:grid;grid-template-columns:minmax(
 .tk-none{color:#64748b;font-size:13px;padding:8px 2px}
 @media(max-width:720px){.tk-grid{grid-template-columns:44px repeat(6,minmax(0,1fr));gap:3px}.tk-rh{font-size:9.5px}.tk-cell{font-size:11px;min-height:48px}.tk-cell small{font-size:9px}.tk-photos{grid-template-columns:repeat(2,1fr)}}
 body.guest-mode .tk-edit{display:none!important}
+.tk-pre{margin-top:12px;padding:12px;border:2px solid #16a34a;border-radius:12px;background:#f0fdf4}
+.tk-pre-h{font-size:14px;font-weight:800;color:#14532d;line-height:1.5;margin-bottom:8px}.tk-pre-h b{color:#7c2d12}.tk-pre-h small{display:block;font-size:12px;font-weight:700;color:#15803d}
+.tk-pre-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.tk-pre-it{position:relative;border:1px solid #bbf7d0;border-radius:10px;overflow:hidden;background:#fff}
+.tk-pre-it img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#0f172a;cursor:zoom-in}
+.tk-pre-it .no{position:absolute;left:6px;top:6px;background:#16324f;color:#fff;font-size:12px;font-weight:900;border-radius:999px;padding:1px 8px}
+.tk-pre-it .x{position:absolute;right:6px;top:6px;width:34px;height:34px;margin:0;padding:0;border-radius:999px;background:#fff;color:#b91c1c;border:1px solid #fca5a5;font-size:18px;font-weight:900;line-height:1}
+.tk-pre-it .zm{display:block;width:100%;margin:0;padding:7px 0;border:0;border-top:1px solid #dcfce7;border-radius:0;background:#fff;color:#1d4ed8;font-size:13px;font-weight:800}
+.tk-pre-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tk-pre-btns button{width:auto;margin:0;padding:10px 16px;font-weight:900}.tk-pre-btns .cam{background:#16a34a;color:#fff;font-size:15px}
+@media(max-width:720px){.tk-pre-list{grid-template-columns:1fr 1fr;gap:8px}.tk-pre-it .zm{font-size:12px}}
 .ec-head-btns{display:flex;gap:7px;align-items:center}
 .ec-add-btn{background:#46644f;color:#fff;padding:10px 13px;font-size:14px;white-space:nowrap}
 .ec-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
@@ -1286,10 +1296,15 @@ body.guest-mode [data-mat-photo-del]{display:none!important}
     <div id="tkInfoView" class="hint"></div>
     <div class="tk-up tk-edit">
       <button id="tkCamBtn" class="cam" type="button">📷 사진 찍기</button>
-      <button id="tkFileBtn" type="button">＋ 사진 등록</button>
+      <button id="tkFileBtn" type="button">🖼 앨범에서 고르기</button>
       <input id="tkNote" type="text" maxlength="80" placeholder="메모(선택) — 예: 맨홀 덮개 설치">
       <input id="tkCam" type="file" accept="image/*" capture="environment" class="hidden">
       <input id="tkFiles" type="file" accept="image/*" multiple class="hidden">
+    </div>
+    <div id="tkPre" class="tk-pre tk-edit hidden">
+      <div id="tkPreH" class="tk-pre-h"></div>
+      <div id="tkPreList" class="tk-pre-list"></div>
+      <div class="tk-pre-btns"><button id="tkPreOk" class="cam" type="button">✔ 등록</button><button id="tkPreAdd" type="button">＋ 더 고르기</button><button id="tkPreCancel" type="button">취소</button></div>
     </div>
     <div id="tkUpStatus" class="hint"></div>
     <div id="tkPhotos" class="tk-photos"></div>
@@ -5677,7 +5692,7 @@ function tkWrap(t,W,fs,min,max){
 }
 function tkRender(){
   $("tkShips").innerHTML=tkShips.map(r=>`<button type="button" class="tk-ship${r.ship_no===tkShip?" on":""}" data-tkship="${escapeHtml(r.ship_no)}">${escapeHtml(r.ship_no)}</button>`).join("")||'<span class="tk-none">VLCC 호선이 없습니다.</span>';
-  $("tkShips").querySelectorAll("[data-tkship]").forEach(b=>b.onclick=()=>{if(tkShip===b.dataset.tkship)return;tkShip=b.dataset.tkship;tkZone="";$("tkZoneCard").classList.add("hidden");tkLoad()});
+  $("tkShips").querySelectorAll("[data-tkship]").forEach(b=>b.onclick=()=>{if(tkShip===b.dataset.tkship)return;tkShip=b.dataset.tkship;tkZone="";tkPreClear();$("tkZoneCard").classList.add("hidden");tkLoad()});
   const zs=Object.keys(TK_GEOM.zones),zsOn=zs.filter(z=>!TK_OFF.has(z)),done=zsOn.filter(z=>tkCount(z)>0).length,nPh=tkPhotos.filter(p=>!TK_OFF.has(p.zone)).length;
   $("tkSum").innerHTML=tkShip?`<span>VLCC ${escapeHtml(tkShip)} · 사진 있는 탱크 <b>${done}</b> / ${zsOn.length} · 사진 ${nPh}장</span><span class="tk-lg"><i style="background:#d9f2e1"></i>사진 있음 <i style="background:#fff"></i>없음 <i style="background:#ffd9a8"></i>고른 탱크 <i style="background:#eef1f4"></i>PORT(관통부 없음)</span>`:"";
   // 배 그림
@@ -5730,7 +5745,27 @@ function tkRender(){
   $("tkGrid").innerHTML=tkShip?g:"";
   $("tkGrid").querySelectorAll("[data-tkz]").forEach(b=>b.onclick=()=>tkSelect(b.dataset.tkz));
 }
-async function tkSelect(z){if(TK_OFF.has(z))return;if(tkZone!==z)$("tkUpStatus").textContent="";tkZone=z;tkRender();await tkRenderZone();$("tkZoneCard").scrollIntoView({behavior:"smooth",block:"start"})}
+/* 11-30 v62: 올리기 전 확인 — 고른 사진을 크게 보여 주고 [등록]을 눌러야 올림 */
+let tkPending=[];
+function tkPreClear(){tkPending.forEach(p=>{try{URL.revokeObjectURL(p.url)}catch(e){}});tkPending=[];tkPreRender()}
+async function tkPick(files){
+  const st=$("tkUpStatus");if(!files||!files.length||!tkShip||!tkZone)return;
+  try{st.textContent="사진 불러오는 중...";const list=await normalizeSelectedImages(files,st);for(const f of list)tkPending.push({file:f,url:URL.createObjectURL(f)});st.textContent=""}
+  catch(e){st.textContent="사진을 읽지 못했습니다: "+(e?.message||e)}
+  $("tkCam").value="";$("tkFiles").value="";tkPreRender();
+  if(tkPending.length)$("tkPre").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function tkPreRender(){
+  const box=$("tkPre"),n=tkPending.length;
+  if(!n){box.classList.add("hidden");$("tkPreList").innerHTML="";return}
+  box.classList.remove("hidden");
+  $("tkPreH").innerHTML=`올리기 전 확인 · <b>${escapeHtml(tkShip)} · ${escapeHtml(tkName(tkZone))}</b> 에 <b>${n}장</b><small>사진을 누르면 크게 보기(확대 + / 축소 -) · 아닌 사진은 ✕ 로 빼고 [✔ 등록]</small>`;
+  $("tkPreList").innerHTML=tkPending.map((p,i)=>`<div class="tk-pre-it"><span class="no">${i+1}</span><img src="${p.url}" data-tkpv="${i}" alt="고른 사진 ${i+1}"><button type="button" class="x" data-tkpx="${i}" aria-label="빼기">✕</button><button type="button" class="zm" data-tkpv="${i}">🔍 크게 보기</button></div>`).join("");
+  $("tkPreOk").textContent=`✔ ${n}장 등록`;
+  $("tkPreList").querySelectorAll("[data-tkpv]").forEach(e=>e.onclick=()=>{const p=tkPending[+e.dataset.tkpv];if(p)openImageModal(p.url,`TK-${tkShip}-${tkZone}-${+e.dataset.tkpv+1}.jpg`)});
+  $("tkPreList").querySelectorAll("[data-tkpx]").forEach(e=>e.onclick=()=>{const i=+e.dataset.tkpx,p=tkPending[i];if(p){try{URL.revokeObjectURL(p.url)}catch(x){}tkPending.splice(i,1)}tkPreRender()});
+}
+async function tkSelect(z){if(TK_OFF.has(z))return;if(tkZone!==z&&tkPending.length)tkPreClear();if(tkZone!==z)$("tkUpStatus").textContent="";tkZone=z;tkRender();await tkRenderZone();$("tkZoneCard").scrollIntoView({behavior:"smooth",block:"start"})}
 async function tkRenderZone(){
   const z=tkZone;if(!z){$("tkZoneCard").classList.add("hidden");return}
   const info=tkInfo.get(z)||{},list=tkPhotos.filter(p=>p.zone===z);
@@ -5740,7 +5775,7 @@ async function tkRenderZone(){
   $("tkPe").value=info.pe_start?String(info.pe_start).slice(0,10):"";$("tkLoc").value=info.location||"";tkKindUi();
   $("tkInfoView").textContent=tkInfoText(info);
   const box=$("tkPhotos");
-  if(!list.length){box.innerHTML=`<div class="tk-none">아직 완료 사진이 없습니다.${isGuest?"":" [📷 사진 찍기] 또는 [＋ 사진 등록]으로 올리세요."}</div>`;return}
+  if(!list.length){box.innerHTML=`<div class="tk-none">아직 완료 사진이 없습니다.${isGuest?"":" [📷 사진 찍기] 또는 [🖼 앨범에서 고르기]로 올리세요."}</div>`;return}
   box.innerHTML=list.map(p=>`<div class="tk-ph"><img data-tkimg="${escapeHtml(p.id)}" alt="완료 사진"><div class="cap"><b>${escapeHtml(String(p.created_at||"").slice(0,10))}</b> · ${escapeHtml(p.author_name||"")}${p.note?`<br>${escapeHtml(p.note)}`:""}</div>${!isGuest&&(isAdmin||p.created_by===currentUserId)?`<button type="button" class="del" data-tkdel="${escapeHtml(p.id)}">삭제</button>`:""}</div>`).join("");
   const seq=tkSeq;
   for(const p of list){
@@ -5794,8 +5829,11 @@ $("tkSaveInfo").onclick=tkSaveInfo;
 $("tkKind").onchange=tkKindUi;
 $("tkCamBtn").onclick=()=>$("tkCam").click();
 $("tkFileBtn").onclick=()=>$("tkFiles").click();
-$("tkCam").onchange=e=>tkUpload(e.target.files);
-$("tkFiles").onchange=e=>tkUpload(e.target.files);
+$("tkCam").onchange=e=>tkPick(e.target.files);
+$("tkFiles").onchange=e=>tkPick(e.target.files);
+$("tkPreAdd").onclick=()=>$("tkFiles").click();
+$("tkPreCancel").onclick=()=>{tkPreClear();$("tkUpStatus").textContent="올리지 않고 취소했습니다."};
+$("tkPreOk").onclick=async()=>{if(!tkPending.length)return;const files=tkPending.map(p=>p.file),b=$("tkPreOk");b.disabled=true;tkPreClear();try{await tkUpload(files)}finally{b.disabled=false}};
 
 $("ecCardsTab").onclick=()=>setEcTab("cards");
 $("ecDueTab").onclick=()=>setEcTab("due");
