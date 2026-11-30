@@ -520,6 +520,42 @@ header{padding:9px 10px}.header-inner{display:grid;grid-template-columns:minmax(
 .ec-tabs .mat-count{display:inline-block;min-width:22px;margin-left:4px;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.25);font-size:12px}
 .ec-tabs button:not(.active) .mat-count{background:#d5dbe1;color:#33404d}
 .module-equipcard{background:#46644f;color:#fff}
+/* 11-30: 생산안전관리(1. 생산운영관리 안) · TK 발빠짐 조치 */
+.module-tk{background:#7c2d12;color:#fff}
+.tk-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
+.tk-tab{width:auto;margin:0;padding:8px 14px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-weight:900;font-size:14px;display:inline-flex;align-items:baseline;gap:6px}
+.tk-tab small{font-size:11.5px;font-weight:800;color:#64748b}.tk-tab.on{background:#7c2d12;border-color:#7c2d12;color:#fff}.tk-tab.on small{color:#fde7d9}
+.tk-tab.off{background:#f1f5f9;color:#a3adb9;border-style:dashed;cursor:default}.tk-tab.off small{color:#b6bfca}
+.tk-ships{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
+.tk-ship{width:auto;margin:0;padding:7px 13px;border:1px solid #b9c7d6;border-radius:999px;background:#fff;color:#1b3a5c;font-weight:800;font-size:14px}
+.tk-ship.on{background:#1b3a5c;color:#fff;border-color:#1b3a5c}
+.tk-sum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:13px;font-weight:800;color:#334155;margin:4px 0 8px}
+.tk-sum b{color:#16a34a}.tk-lg i{display:inline-block;width:13px;height:13px;border-radius:3px;border:1px solid #9fb3c8;vertical-align:-2px;margin-right:4px}
+.tk-shipbox{border:1px solid #e2e8f0;border-radius:10px;background:#fbfdff;padding:6px}
+.tk-shipbox svg{display:block;width:100%;height:auto}
+@media(max-width:760px){.tk-shipbox{overflow-x:auto;-webkit-overflow-scrolling:touch}.tk-shipbox svg{width:760px;max-width:none}}
+.tk-shipbox .tz{cursor:pointer;stroke:none}.tk-shipbox .tz:hover{filter:brightness(.96)}
+.tk-grid{display:grid;grid-template-columns:74px repeat(6,minmax(0,1fr));gap:4px;margin-top:10px}
+.tk-gh{text-align:center;font-size:12px;font-weight:800;color:#475569}.tk-rh{display:flex;align-items:center;font-size:11px;font-weight:800;color:#475569}
+.tk-cell{width:auto;margin:0;min-height:52px;padding:5px 2px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#1b3a5c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;font-weight:800;line-height:1.2}
+.tk-cell small{font-size:10.5px;font-weight:700;color:#64748b}.tk-cell .tk-blk{font-style:normal;font-size:10.5px;font-weight:900;color:#fff;background:#16324f;border-radius:5px;padding:0 6px;line-height:16px}.tk-cell small.dk{color:#b45309}.tk-cell i{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:#16a34a;border-radius:999px;padding:0 7px}
+.tk-cell.has{background:#e9f8ee;border-color:#86cfa0}.tk-cell.sel{background:#fff1df;border-color:#f59e0b;box-shadow:0 0 0 2px #f59e0b55}.tk-cell.empty{visibility:hidden}
+.tk-zt{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.tk-zt h2{margin:0;color:#9a3412}.tk-zt h2 small{font-size:14px;color:#475569;margin-left:6px}
+.tk-info{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;margin:10px 0 4px}
+.tk-info label{font-size:13px;font-weight:800;color:#334155;margin:0}.tk-info input,.tk-info select{margin:0}.tk-info .hidden{display:none}
+.tk-info .tk-save{grid-column:1/-1;justify-self:start;width:auto;margin:0;padding:8px 16px}
+.tk-up{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
+.tk-up button{width:auto;margin:0;padding:9px 14px;font-weight:800}.tk-up .cam{background:#16a34a;color:#fff}
+.tk-up input[type=text]{flex:1 1 180px;margin:0}
+.tk-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.tk-ph{border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.tk-ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eef2f6;cursor:zoom-in}
+.tk-ph .cap{padding:6px 8px;font-size:12px;color:#334155;line-height:1.4}.tk-ph .cap b{color:#1b3a5c}
+.tk-ph .del{width:auto;margin:4px 8px 8px;padding:4px 10px;font-size:12px;background:#fff;color:#b91c1c;border:1px solid #fca5a5}
+.tk-none{color:#64748b;font-size:13px;padding:8px 2px}
+@media(max-width:720px){.tk-grid{grid-template-columns:44px repeat(6,minmax(0,1fr));gap:3px}.tk-rh{font-size:9.5px}.tk-cell{font-size:11px;min-height:48px}.tk-cell small{font-size:9px}.tk-photos{grid-template-columns:repeat(2,1fr)}}
+body.guest-mode .tk-edit{display:none!important}
 .ec-head-btns{display:flex;gap:7px;align-items:center}
 .ec-add-btn{background:#46644f;color:#fff;padding:10px 13px;font-size:14px;white-space:nowrap}
 .ec-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
@@ -900,6 +936,11 @@ body.guest-mode [data-mat-photo-del]{display:none!important}
             <span class="module-name">우선작업순위</span>
             <span class="module-sub">PE 블록 · L/C · S/T · D/L 일정</span>
           </button>
+          <!-- 11-30: 생산안전관리(지금은 VLCC TK 발빠짐 조치, 나중에 LPG C/HOLD 라스탄 시공 완료 사진) -->
+          <button id="openTkBtn" class="module-btn module-tk" type="button">
+            <span class="module-name">생산안전관리</span>
+            <span class="module-sub">TK 발빠짐 조치 · 완료 사진</span>
+          </button>
           <button id="openScheduleBtn" class="module-btn module-schedule hidden">
             <span class="module-name">일일작업등록</span>
             <span class="module-sub">선종 · 호선 · STAGE · 구역 · 공정률</span>
@@ -1221,6 +1262,40 @@ body.guest-mode [data-mat-photo-del]{display:none!important}
 <datalist id="matPeopleList"></datalist>
 
 <!-- 자재이력카드 모듈 -->
+<div id="tkApp" class="container hidden">
+  <div class="card">
+    <div class="section-heading"><h2>생산안전관리</h2><button id="tkRefreshBtn" class="refresh" type="button">새로고침</button></div>
+    <div class="tk-tabs"><button type="button" class="tk-tab on">TK 발빠짐 조치<small>VLCC</small></button><button type="button" class="tk-tab off" disabled title="준비 중">C/HOLD 라스탄 시공<small>LPG · 준비 중</small></button></div>
+    <div class="hint">호선을 고르고 → 배 그림이나 아래 칸에서 탱크를 누르면 → BLOCK · 날짜(P.E START, 사외 물량은 DOCK 탑재일) · 위치를 적고 완료 사진을 올립니다. 사진이 있는 탱크는 초록색.</div>
+    <div id="tkShips" class="tk-ships"></div>
+    <div id="tkSum" class="tk-sum"></div>
+    <div id="tkShip" class="tk-shipbox"></div>
+    <div id="tkGrid" class="tk-grid"></div>
+    <div id="tkStatus" class="hint"></div>
+  </div>
+  <div id="tkZoneCard" class="card hidden">
+    <div class="tk-zt"><h2 id="tkZoneTitle"></h2></div>
+    <div class="tk-info tk-edit">
+      <label for="tkBlock">BLOCK</label><input id="tkBlock" type="text" maxlength="20" placeholder="예: 62H" autocapitalize="characters">
+      <label for="tkKind">날짜 기준</label><select id="tkKind"><option value="P.E">P.E START</option><option value="DOCK">DOCK 탑재일 (사외 물량)</option></select>
+      <label for="tkPe" id="tkPeLbl">P.E START</label><input id="tkPe" type="date">
+      <label for="tkDnote" class="tk-dock hidden">사외 업체</label><input id="tkDnote" class="tk-dock hidden" type="text" maxlength="30" placeholder="예: 건화 물량">
+      <label for="tkLoc">위치</label><input id="tkLoc" type="text" maxlength="60" placeholder="예: 2DOCK PE장">
+      <button id="tkSaveInfo" class="tk-save" type="button">저장</button>
+    </div>
+    <div id="tkInfoView" class="hint"></div>
+    <div class="tk-up tk-edit">
+      <button id="tkCamBtn" class="cam" type="button">📷 사진 찍기</button>
+      <button id="tkFileBtn" type="button">＋ 사진 등록</button>
+      <input id="tkNote" type="text" maxlength="80" placeholder="메모(선택) — 예: 맨홀 덮개 설치">
+      <input id="tkCam" type="file" accept="image/*" capture="environment" class="hidden">
+      <input id="tkFiles" type="file" accept="image/*" multiple class="hidden">
+    </div>
+    <div id="tkUpStatus" class="hint"></div>
+    <div id="tkPhotos" class="tk-photos"></div>
+  </div>
+</div>
+
 <div id="equipCardApp" class="container hidden">
   <section id="ecListView">
     <div class="tabs ec-tabs">
@@ -1706,7 +1781,7 @@ async function nameToSyntheticEmail(name){
   return `u_${hex.slice(0,40)}@hwdk-bhd.com`;
 }
 
-function hideAllMain(){authScreen.classList.add("hidden");moduleHome.classList.add("hidden");scheduleApp.classList.add("hidden");$("productionDashboardApp")?.classList.add("hidden");$("boardApp")?.classList.add("hidden");$("materialApp")?.classList.add("hidden");$("equipCardApp")?.classList.add("hidden");$("weeklyApp")?.classList.add("hidden");$("priorityApp")?.classList.add("hidden");if($("matSheet")&&!$("matSheet").classList.contains("hidden"))closeMaterialSheet();bhdApp.classList.add("hidden");requestApp.classList.add("hidden");myWorkApp.classList.add("hidden")}
+function hideAllMain(){authScreen.classList.add("hidden");moduleHome.classList.add("hidden");scheduleApp.classList.add("hidden");$("productionDashboardApp")?.classList.add("hidden");$("boardApp")?.classList.add("hidden");$("materialApp")?.classList.add("hidden");$("equipCardApp")?.classList.add("hidden");$("tkApp")?.classList.add("hidden");$("weeklyApp")?.classList.add("hidden");$("priorityApp")?.classList.add("hidden");if($("matSheet")&&!$("matSheet").classList.contains("hidden"))closeMaterialSheet();bhdApp.classList.add("hidden");requestApp.classList.add("hidden");myWorkApp.classList.add("hidden")}
 function updateHeader(){
   $("userBadge").textContent=isAdmin?`관리자 · ${currentUserName||"관리자"}`:isGuest?`게스트 · 조회 전용`:currentUserName;
   $("userBadge").className=isAdmin?"user-badge admin":isGuest?"user-badge guest":"user-badge";
@@ -5543,6 +5618,185 @@ async function saveEquipRegister(){
 }
 
 $("openEquipCardBtn").onclick=()=>showEquipCards("cards",true);
+
+/* ===== 11-30: 생산안전관리 · TK 발빠짐 조치(VLCC) — 나중에 LPG C/HOLD 라스탄 시공 탭 =====
+   VLCC 호선마다 탱크 16곳(F.P · NO.1~5 C.C.O · NO.1~5 W.B P/S)에 P.E START · 위치 · 완료 사진.
+   표: production_tk_zones(호선 · 구역 · P.E START · 위치), production_tk_photos(사진 경로 · 메모 · 올린 사람). 사진 파일은 bhd-images 의 tk/ 폴더. */
+const TK_GEOM={"vb":"331 -186 1529 372","outline":"345,-158.7 348.3,-159.3 353.4,-160.1 358.5,-160.9 363.7,-161.7 368.9,-162.4 374.2,-163.1 379.6,-163.8 385.0,-164.4 390.5,-165.0 396.0,-165.5 401.5,-166.0 407.2,-166.5 412.9,-166.9 418.6,-167.3 424.5,-167.7 430.3,-168.0 436.3,-168.3 442.3,-168.6 448.4,-168.8 454.5,-169.0 460.8,-169.2 467.1,-169.4 473.4,-169.6 479.8,-169.7 486.3,-169.8 492.9,-169.9 499.6,-169.9 506.3,-170.0 513.1,-170.0 520.0,-170.0 1430,-170 1437.1,-170.0 1444.1,-169.9 1451.2,-169.8 1458.2,-169.7 1465.3,-169.5 1472.3,-169.3 1479.3,-169.1 1486.3,-168.8 1493.2,-168.4 1500.1,-168.1 1507.1,-167.7 1513.9,-167.2 1520.8,-166.7 1527.6,-166.2 1534.4,-165.6 1541.2,-165.0 1548.0,-164.4 1554.7,-163.7 1561.3,-163.0 1568.0,-162.2 1574.6,-161.4 1581.1,-160.5 1587.6,-159.6 1594.1,-158.7 1600.5,-157.7 1606.9,-156.7 1613.2,-155.6 1619.5,-154.5 1625.7,-153.4 1631.9,-152.2 1638.0,-151.0 1644.1,-149.7 1650.1,-148.4 1656.0,-147.0 1661.9,-145.6 1667.7,-144.1 1673.5,-142.6 1679.2,-141.1 1684.8,-139.5 1690.4,-137.9 1695.9,-136.2 1701.3,-134.5 1706.6,-132.7 1711.9,-130.9 1717.1,-129.1 1722.2,-127.2 1727.2,-125.2 1732.2,-123.2 1737.1,-121.2 1741.8,-119.1 1746.5,-117.0 1751.1,-114.8 1755.7,-112.6 1760.1,-110.3 1764.4,-108.0 1768.7,-105.6 1772.8,-103.2 1776.9,-100.8 1780.9,-98.3 1784.7,-95.7 1788.5,-93.1 1792.1,-90.4 1795.7,-87.7 1799.1,-85.0 1802.4,-82.2 1805.7,-79.4 1808.8,-76.5 1811.8,-73.5 1814.7,-70.5 1817.4,-67.5 1820.1,-64.4 1822.6,-61.2 1825.0,-58.0 1827.3,-54.8 1829.5,-51.5 1831.5,-48.2 1833.4,-44.8 1835.2,-41.3 1836.9,-37.8 1838.4,-34.3 1839.8,-30.7 1841.1,-27.0 1842.2,-23.3 1843.2,-19.6 1844.0,-15.8 1844.7,-11.9 1845.3,-8.0 1845.7,-4.0 1846.0,-0.0 1846.0,0.0 1845.7,4.0 1845.3,8.0 1844.7,11.9 1844.0,15.8 1843.2,19.6 1842.2,23.3 1841.1,27.0 1839.8,30.7 1838.4,34.3 1836.9,37.8 1835.2,41.3 1833.4,44.8 1831.5,48.2 1829.5,51.5 1827.3,54.8 1825.0,58.0 1822.6,61.2 1820.1,64.4 1817.4,67.5 1814.7,70.5 1811.8,73.5 1808.8,76.5 1805.7,79.4 1802.4,82.2 1799.1,85.0 1795.7,87.7 1792.1,90.4 1788.5,93.1 1784.7,95.7 1780.9,98.3 1776.9,100.8 1772.8,103.2 1768.7,105.6 1764.4,108.0 1760.1,110.3 1755.7,112.6 1751.1,114.8 1746.5,117.0 1741.8,119.1 1737.1,121.2 1732.2,123.2 1727.2,125.2 1722.2,127.2 1717.1,129.1 1711.9,130.9 1706.6,132.7 1701.3,134.5 1695.9,136.2 1690.4,137.9 1684.8,139.5 1679.2,141.1 1673.5,142.6 1667.7,144.1 1661.9,145.6 1656.0,147.0 1650.1,148.4 1644.1,149.7 1638.0,151.0 1631.9,152.2 1625.7,153.4 1619.5,154.5 1613.2,155.6 1606.9,156.7 1600.5,157.7 1594.1,158.7 1587.6,159.6 1581.1,160.5 1574.6,161.4 1568.0,162.2 1561.3,163.0 1554.7,163.7 1548.0,164.4 1541.2,165.0 1534.4,165.6 1527.6,166.2 1520.8,166.7 1513.9,167.2 1507.1,167.7 1500.1,168.1 1493.2,168.4 1486.3,168.8 1479.3,169.1 1472.3,169.3 1465.3,169.5 1458.2,169.7 1451.2,169.8 1444.1,169.9 1437.1,170.0 1430,170 520.0,170.0 513.1,170.0 506.3,170.0 499.6,169.9 492.9,169.9 486.3,169.8 479.8,169.7 473.4,169.6 467.1,169.4 460.8,169.2 454.5,169.0 448.4,168.8 442.3,168.6 436.3,168.3 430.3,168.0 424.5,167.7 418.6,167.3 412.9,166.9 407.2,166.5 401.5,166.0 396.0,165.5 390.5,165.0 385.0,164.4 379.6,163.8 374.2,163.1 368.9,162.4 363.7,161.7 358.5,160.9 353.4,160.1 348.3,159.3 345,158.7","lines":["345,-52.7 1599.8,-52.7 1727,-16.7","345,52.7 1599.8,52.7 1727,16.7","345,-158.7 345,158.7","639,-170.0 639,170.0","921,-170.0 921,170.0","1200,-170.0 1200,170.0","1470,-169.4 1470,169.4","1727,-125.3 1727,125.3"],"zones":{"W52":{"p":"345,-158.7 348.3,-159.3 353.4,-160.1 358.5,-160.9 363.7,-161.7 368.9,-162.4 374.2,-163.1 379.6,-163.8 385.0,-164.4 390.5,-165.0 396.0,-165.5 401.5,-166.0 407.2,-166.5 412.9,-166.9 418.6,-167.3 424.5,-167.7 430.3,-168.0 436.3,-168.3 442.3,-168.6 448.4,-168.8 454.5,-169.0 460.8,-169.2 467.1,-169.4 473.4,-169.6 479.8,-169.7 486.3,-169.8 492.9,-169.9 499.6,-169.9 506.3,-170.0 513.1,-170.0 520.0,-170.0 639,-170.0 639,-52.7 345,-52.7","x":492.0,"y":-111.3},"W53":{"p":"345,158.7 348.3,159.3 353.4,160.1 358.5,160.9 363.7,161.7 368.9,162.4 374.2,163.1 379.6,163.8 385.0,164.4 390.5,165.0 396.0,165.5 401.5,166.0 407.2,166.5 412.9,166.9 418.6,167.3 424.5,167.7 430.3,168.0 436.3,168.3 442.3,168.6 448.4,168.8 454.5,169.0 460.8,169.2 467.1,169.4 473.4,169.6 479.8,169.7 486.3,169.8 492.9,169.9 499.6,169.9 506.3,170.0 513.1,170.0 520.0,170.0 639,170.0 639,52.7 345,52.7","x":492.0,"y":111.3},"C5":{"p":"345,-52.7 639,-52.7 639,52.7 345,52.7","x":492.0,"y":0},"W42":{"p":"639,-170.0 921,-170.0 921,-52.7 639,-52.7","x":780.0,"y":-111.3},"W43":{"p":"639,170.0 921,170.0 921,52.7 639,52.7","x":780.0,"y":111.3},"C4":{"p":"639,-52.7 921,-52.7 921,52.7 639,52.7","x":780.0,"y":0},"W32":{"p":"921,-170.0 1200,-170.0 1200,-52.7 921,-52.7","x":1060.5,"y":-111.3},"W33":{"p":"921,170.0 1200,170.0 1200,52.7 921,52.7","x":1060.5,"y":111.3},"C3":{"p":"921,-52.7 1200,-52.7 1200,52.7 921,52.7","x":1060.5,"y":0},"W22":{"p":"1200,-170.0 1430,-170 1437.1,-170.0 1444.1,-169.9 1451.2,-169.8 1458.2,-169.7 1465.3,-169.5 1470,-169.4 1470,-52.7 1200,-52.7","x":1335.0,"y":-111.3},"W23":{"p":"1200,170.0 1430,170 1437.1,170.0 1444.1,169.9 1451.2,169.8 1458.2,169.7 1465.3,169.5 1470,169.4 1470,52.7 1200,52.7","x":1335.0,"y":111.3},"C2":{"p":"1200,-52.7 1470,-52.7 1470,52.7 1200,52.7","x":1335.0,"y":0},"W12":{"p":"1470,-169.4 1479.3,-169.1 1486.3,-168.8 1493.2,-168.4 1500.1,-168.1 1507.1,-167.7 1513.9,-167.2 1520.8,-166.7 1527.6,-166.2 1534.4,-165.6 1541.2,-165.0 1548.0,-164.4 1554.7,-163.7 1561.3,-163.0 1568.0,-162.2 1574.6,-161.4 1581.1,-160.5 1587.6,-159.6 1594.1,-158.7 1600.5,-157.7 1606.9,-156.7 1613.2,-155.6 1619.5,-154.5 1625.7,-153.4 1631.9,-152.2 1638.0,-151.0 1644.1,-149.7 1650.1,-148.4 1656.0,-147.0 1661.9,-145.6 1667.7,-144.1 1673.5,-142.6 1679.2,-141.1 1684.8,-139.5 1690.4,-137.9 1695.9,-136.2 1701.3,-134.5 1706.6,-132.7 1711.9,-130.9 1717.1,-129.1 1722.2,-127.2 1727,-125.3 1727,-16.7 1599.8,-52.7 1470,-52.7","x":1590,"y":-106.0},"W13":{"p":"1470,169.4 1479.3,169.1 1486.3,168.8 1493.2,168.4 1500.1,168.1 1507.1,167.7 1513.9,167.2 1520.8,166.7 1527.6,166.2 1534.4,165.6 1541.2,165.0 1548.0,164.4 1554.7,163.7 1561.3,163.0 1568.0,162.2 1574.6,161.4 1581.1,160.5 1587.6,159.6 1594.1,158.7 1600.5,157.7 1606.9,156.7 1613.2,155.6 1619.5,154.5 1625.7,153.4 1631.9,152.2 1638.0,151.0 1644.1,149.7 1650.1,148.4 1656.0,147.0 1661.9,145.6 1667.7,144.1 1673.5,142.6 1679.2,141.1 1684.8,139.5 1690.4,137.9 1695.9,136.2 1701.3,134.5 1706.6,132.7 1711.9,130.9 1717.1,129.1 1722.2,127.2 1727,125.3 1727,16.7 1599.8,52.7 1470,52.7","x":1590,"y":106.0},"C1":{"p":"1470,-52.7 1599.8,-52.7 1727,-16.7 1727,16.7 1599.8,52.7 1470,52.7","x":1598.5,"y":0},"FP":{"p":"1727,-125.3 1732.2,-123.2 1737.1,-121.2 1741.8,-119.1 1746.5,-117.0 1751.1,-114.8 1755.7,-112.6 1760.1,-110.3 1764.4,-108.0 1768.7,-105.6 1772.8,-103.2 1776.9,-100.8 1780.9,-98.3 1784.7,-95.7 1788.5,-93.1 1792.1,-90.4 1795.7,-87.7 1799.1,-85.0 1802.4,-82.2 1805.7,-79.4 1808.8,-76.5 1811.8,-73.5 1814.7,-70.5 1817.4,-67.5 1820.1,-64.4 1822.6,-61.2 1825.0,-58.0 1827.3,-54.8 1829.5,-51.5 1831.5,-48.2 1833.4,-44.8 1835.2,-41.3 1836.9,-37.8 1838.4,-34.3 1839.8,-30.7 1841.1,-27.0 1842.2,-23.3 1843.2,-19.6 1844.0,-15.8 1844.7,-11.9 1845.3,-8.0 1845.7,-4.0 1846.0,-0.0 1845.7,4.0 1845.3,8.0 1844.7,11.9 1844.0,15.8 1843.2,19.6 1842.2,23.3 1841.1,27.0 1839.8,30.7 1838.4,34.3 1836.9,37.8 1835.2,41.3 1833.4,44.8 1831.5,48.2 1829.5,51.5 1827.3,54.8 1825.0,58.0 1822.6,61.2 1820.1,64.4 1817.4,67.5 1814.7,70.5 1811.8,73.5 1808.8,76.5 1805.7,79.4 1802.4,82.2 1799.1,85.0 1795.7,87.7 1792.1,90.4 1788.5,93.1 1784.7,95.7 1780.9,98.3 1776.9,100.8 1772.8,103.2 1768.7,105.6 1764.4,108.0 1760.1,110.3 1755.7,112.6 1751.1,114.8 1746.5,117.0 1741.8,119.1 1737.1,121.2 1732.2,123.2 1727.2,125.2 1727,125.3","x":1788,"y":0}}};
+const TK_COLS=[5,4,3,2,1,0];
+function tkName(z){if(z==="FP")return "F.P TK";if(z[0]==="C")return `NO.${z[1]} C.C.O TK`;return `NO.${z[1]} W.B TK(${z[2]==="2"?"PORT":"STBD"})`}
+function tkShort(z){if(z==="FP")return "F.P TK";if(z[0]==="C")return `NO.${z[1]} C.C.O`;return `NO.${z[1]} W.B`}
+let tkScrolledShip="",tkShips=[],tkShip="",tkZone="",tkInfo=new Map(),tkPhotos=[],tkSeq=0;
+function tkMD(d){if(!d)return "";const [y,m,dd]=String(d).slice(0,10).split("-");return `${y.slice(2)}.${m}.${dd}`}
+async function showTk(push=true){
+  hideAllMain();showHeader();$("tkApp").classList.remove("hidden");
+  if(push)pushState({screen:"tk",admin:isAdmin});
+  if(!tkShips.length){const {data,error}=await supabase.rpc("hwdk_tk_ships");tkShips=error?[]:(data||[]);if(error)$("tkStatus").textContent="호선 목록을 읽지 못했습니다: "+error.message}
+  if(!tkShip||!tkShips.some(r=>r.ship_no===tkShip)){const today=localToday();tkShip=(tkShips.find(r=>!r.dl_date||String(r.dl_date)>=today)||tkShips[0]||{}).ship_no||""}
+  await tkLoad();
+}
+async function tkLoad(){
+  if(!tkShip){tkRender();return}
+  const seq=++tkSeq;$("tkStatus").textContent="불러오는 중...";
+  const [a,b]=await Promise.all([supabase.from("production_tk_zones").select("*").eq("ship_no",tkShip),supabase.from("production_tk_photos").select("*").eq("ship_no",tkShip).order("created_at",{ascending:true})]);
+  if(seq!==tkSeq)return;
+  if(a.error||b.error){$("tkStatus").textContent="불러오지 못했습니다: "+(a.error||b.error).message;return}
+  tkInfo=new Map((a.data||[]).map(r=>[r.zone,r]));tkPhotos=b.data||[];
+  $("tkStatus").textContent="";tkRender();if(tkZone)await tkRenderZone();
+}
+/* 11-30 16:20 사용자 "PORT 는 관통부가 없으니 빼자" — W.B TK(PORT) 5칸은 회색 · 누를 수 없음 · 개수에서 뺌(DB 자료는 그대로) */
+const TK_OFF=new Set(["W12","W22","W32","W42","W52"]);
+function tkCount(z){return TK_OFF.has(z)?0:tkPhotos.filter(p=>p.zone===z).length}
+/* 배 그림 글자: 칸 너비에 맞춰 글자 크기 줄이고, 그래도 길면 ' · ' 에서 줄 바꿈(최대 3줄) */
+const tkZW={};
+function tkZoneW(z){if(tkZW[z])return tkZW[z];const xs=TK_GEOM.zones[z].p.trim().split(/\s+/).map(q=>+q.split(",")[0]);return tkZW[z]=(Math.max(...xs)-Math.min(...xs))*(z==="FP"?0.74:z==="C1"?0.6:/^(W12|W13)$/.test(z)?0.74:0.9)}
+function tkZX(z,g){if(z!=="C1")return g.x;const xs=g.p.trim().split(/\s+/).map(q=>+q.split(",")[0]);return Math.min(...xs)+(Math.max(...xs)-Math.min(...xs))*0.4}   /* NO.1 C.C.O 는 앞이 뾰족 → 글자를 왼쪽으로 */   /* 앞쪽 NO.1 · F.P 는 칸이 좁아짐 */
+const tkZH={};
+function tkPts(z){return TK_GEOM.zones[z].p.trim().split(/\s+/).map(q=>q.split(",").map(Number))}
+function tkZoneH(z){if(tkZH[z])return tkZH[z];const ys=tkPts(z).map(q=>q[1]);return tkZH[z]=(Math.max(...ys)-Math.min(...ys))*(/^(FP|W12|W13)$/.test(z)?0.62:0.84)}
+function tkBadgeXY(z){const P=tkPts(z),mx=Math.min(...P.map(q=>q[0])),left=P.filter(q=>q[0]<=mx+3).map(q=>q[1]);
+  const top=z[0]==="W"&&z[2]==="3"?Math.min(...left):z==="FP"?Math.min(...left):Math.min(...left);return [mx+19,top+19]}
+function tkBlk(b){return String(b||"").trim().toUpperCase().replace(/\s*BLOCK$/,"").trim()}
+function tkTW(t,fs){let w=0;for(const ch of String(t))w+=/[\u3131-\uD79D]/.test(ch)?fs*0.98:ch===" "?fs*0.3:/[A-Z0-9]/.test(ch)?fs*0.66:fs*0.5;return w}
+function tkFitFs(t,W,fs,min){let f=fs;while(f>min&&tkTW(t,f)>W)f--;return f}
+function tkWrap(t,W,fs,min,max){
+  const f=tkFitFs(t,W,fs,min);if(tkTW(t,f)<=W)return [[t,f]];
+  const out=[];let cur="";
+  const push=w=>{while(tkTW(w,min)>W){let k=w.length;while(k>1&&tkTW(w.slice(0,k),min)>W)k--;out.push(w.slice(0,k));w=w.slice(k)}return w};
+  const add=(p,sep)=>{const c=cur?cur+sep+p:p;if(tkTW(c,min)<=W){cur=c;return true}return false};
+  for(const p of String(t).split(" · ")){
+    if(add(p," · "))continue;
+    if(tkTW(p,min)<=W){if(cur)out.push(cur);cur=p;continue}
+    const ws=p.split(" ");   /* 한 덩어리가 길면 띄어쓰기에서 */
+    if(cur){const w0=ws[0];if(!add(w0," · ")){out.push(cur);cur=push(w0)}}else cur=push(ws[0]);
+    for(const w of ws.slice(1)){if(!add(w," ")){out.push(cur);cur=push(w)}}
+  }
+  if(cur)out.push(cur);
+  if(out.length>max){out.length=max;out[max-1]=out[max-1].replace(/.$/,"…")}
+  return out.map(x=>[x,min]);
+}
+function tkRender(){
+  $("tkShips").innerHTML=tkShips.map(r=>`<button type="button" class="tk-ship${r.ship_no===tkShip?" on":""}" data-tkship="${escapeHtml(r.ship_no)}">${escapeHtml(r.ship_no)}</button>`).join("")||'<span class="tk-none">VLCC 호선이 없습니다.</span>';
+  $("tkShips").querySelectorAll("[data-tkship]").forEach(b=>b.onclick=()=>{if(tkShip===b.dataset.tkship)return;tkShip=b.dataset.tkship;tkZone="";$("tkZoneCard").classList.add("hidden");tkLoad()});
+  const zs=Object.keys(TK_GEOM.zones),zsOn=zs.filter(z=>!TK_OFF.has(z)),done=zsOn.filter(z=>tkCount(z)>0).length,nPh=tkPhotos.filter(p=>!TK_OFF.has(p.zone)).length;
+  $("tkSum").innerHTML=tkShip?`<span>VLCC ${escapeHtml(tkShip)} · 사진 있는 탱크 <b>${done}</b> / ${zsOn.length} · 사진 ${nPh}장</span><span class="tk-lg"><i style="background:#d9f2e1"></i>사진 있음 <i style="background:#fff"></i>없음 <i style="background:#ffd9a8"></i>고른 탱크 <i style="background:#eef1f4"></i>PORT(관통부 없음)</span>`:"";
+  // 배 그림
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${TK_GEOM.vb}" role="img" aria-label="VLCC 탱크 배치"><polygon points="${TK_GEOM.outline}" fill="#fff" stroke="none"/>`;
+  for(const z of zs){const g=TK_GEOM.zones[z];if(TK_OFF.has(z)){svg+=`<polygon points="${g.p}" fill="#eef1f4"/>`;continue};const n=tkCount(z),fill=z===tkZone?"#ffd9a8":n?"#d9f2e1":"#ffffff";svg+=`<polygon class="tz" data-tkz="${z}" points="${g.p}" fill="${fill}"><title>${tkName(z)}</title></polygon>`}
+  for(const l of TK_GEOM.lines)svg+=`<polyline points="${l}" fill="none" stroke="#111" stroke-width="2.4"/>`;
+  svg+=`<polygon points="${TK_GEOM.outline}" fill="none" stroke="#111" stroke-width="3.4" stroke-linejoin="round"/>`;
+  for(const z of zs){
+    const g=TK_GEOM.zones[z],info=tkInfo.get(z)||{},n=tkCount(z),sel=z===tkZone,col=sel?"#9a3412":"#1b3a5c";
+    const W=tkZoneW(z),X=tkZX(z,g),HA=tkZoneH(z),FF='font-family="Noto Sans KR,Arial,sans-serif" text-anchor="middle" pointer-events="none"';
+    if(TK_OFF.has(z)){svg+=`<text x="${X}" y="${g.y-2}" font-size="${tkFitFs(tkName(z),W,17,12)}" font-weight="700" fill="#a7b1bd" ${FF}>${escapeHtml(tkName(z))}</text><text x="${X}" y="${g.y+20}" font-size="13" font-weight="600" fill="#a7b1bd" ${FF}>관통부 없음 · 대상 아님</text>`;continue}
+    const has=info.block||info.pe_start||info.location;
+    if(!has){svg+=`<text x="${X}" y="${g.y+7}" font-size="${tkFitFs(tkName(z),W,21,13)}" font-weight="800" fill="${col}" ${FF}>${escapeHtml(tkName(z))}</text>`}
+    else{
+      /* 줄: [종류, 글, 크기] — 공간이 모자라면 전체를 같은 비율로 줄임 */
+      const L=[];
+      if(info.block)L.push(["blk",`${tkBlk(info.block)} BLOCK`,17]);
+      L.push(["nm",tkName(z),18]);
+      if(info.pe_start)L.push(info.date_kind==="DOCK"?["dk",`DOCK ${tkMD(info.pe_start)}${info.date_note?" · "+info.date_note:""}`,15]:["pe",`P.E START ${tkMD(info.pe_start)}`,15]);
+      if(info.location)L.push(["loc",`위치 ${info.location}`,14]);
+      let k=1;const layout=()=>{const out=[];for(const [t,txt,fs] of L){const f=Math.round(fs*k);
+        if(t==="loc"||t==="dk"){for(const [w,ff] of tkWrap(txt,W,f,Math.max(10,f-3),2))out.push([t,w,ff])}
+        else{let tt=txt;if(t==="pe"&&tkTW(tt,f)>W)tt=`P.E ${tkMD(info.pe_start)}`;out.push([t,tt,tkFitFs(tt,t==="blk"?W-14:W,f,Math.max(10,f-5))])}}return out};
+      const gap=t=>t==="blk"?12:6,hOf=o=>o.reduce((a,[t,,f])=>a+f+gap(t),0)-6;
+      let O=layout();while(hOf(O)>HA&&k>0.7){k-=0.05;O=layout()}
+      let y=g.y-hOf(O)/2;
+      for(const [t,txt,f] of O){
+        if(t==="blk"){const w=tkTW(txt,f)+18;svg+=`<rect x="${X-w/2}" y="${y-2}" width="${w}" height="${f+8}" rx="5" fill="${sel?"#9a3412":"#16324f"}" pointer-events="none"/><text x="${X}" y="${y+f-1}" font-size="${f}" font-weight="900" fill="#fff" ${FF}>${escapeHtml(txt)}</text>`;y+=f+gap(t);continue}
+        const c=t==="nm"?col:t==="pe"?"#0f766e":t==="dk"?"#b45309":"#475569",fw=t==="nm"?800:t==="loc"?600:700;
+        svg+=`<text x="${X}" y="${y+f-2}" font-size="${f}" font-weight="${fw}" fill="${c}" ${FF}>${escapeHtml(txt)}</text>`;y+=f+gap(t);
+      }
+    }
+    if(n){const [bx,by]=tkBadgeXY(z);svg+=`<circle cx="${bx}" cy="${by}" r="13" fill="#16a34a" pointer-events="none"/><text x="${bx}" y="${by+5}" font-size="15" font-weight="800" fill="#fff" text-anchor="middle" pointer-events="none" font-family="Arial">${n}</text>`}
+  }
+  svg+="</svg>";$("tkShip").innerHTML=tkShip?svg:"";
+  {const bx=$("tkShip");if(tkShip&&tkScrolledShip!==tkShip&&bx.scrollWidth>bx.clientWidth+4){bx.scrollLeft=bx.scrollWidth;tkScrolledShip=tkShip}}   /* 휴대폰: 배 그림이 넓으면 앞쪽(F.P · NO.1)부터 보이게 */
+  $("tkShip").querySelectorAll("[data-tkz]").forEach(p=>p.onclick=()=>tkSelect(p.dataset.tkz));
+  // 칸(휴대폰에서 누르기 쉽게 — 배 모양 그대로)
+  const rows=[["C.C.O","C",""],["W.B (STBD)","W","3"]];   /* PORT 는 대상 아님 */
+  let g=`<div></div>`+TK_COLS.map(k=>`<div class="tk-gh">${k?`NO.${k}`:"F.P"}</div>`).join("");
+  for(const [rn,t,sx] of rows){
+    g+=`<div class="tk-rh">${rn}</div>`;
+    for(const k of TK_COLS){
+      const z=k===0?(t==="C"?"FP":""):(t==="W"?`W${k}${sx}`:`C${k}`);
+      if(!z){g+=`<div class="tk-cell empty"></div>`;continue}
+      const n=tkCount(z),info=tkInfo.get(z)||{};
+      g+=`<button type="button" class="tk-cell${n?" has":""}${z===tkZone?" sel":""}" data-tkz="${z}">${info.block?`<b class="tk-blk">${escapeHtml(tkBlk(info.block))}</b>`:""}${tkShort(z)}${info.pe_start?`<small${info.date_kind==="DOCK"?' class="dk"':""}>${info.date_kind==="DOCK"?"DOCK ":"P.E "}${tkMD(info.pe_start)}</small>`:""}${n?`<i>${n}</i>`:`<small>사진 없음</small>`}</button>`;
+    }
+  }
+  $("tkGrid").innerHTML=tkShip?g:"";
+  $("tkGrid").querySelectorAll("[data-tkz]").forEach(b=>b.onclick=()=>tkSelect(b.dataset.tkz));
+}
+async function tkSelect(z){if(TK_OFF.has(z))return;if(tkZone!==z)$("tkUpStatus").textContent="";tkZone=z;tkRender();await tkRenderZone();$("tkZoneCard").scrollIntoView({behavior:"smooth",block:"start"})}
+async function tkRenderZone(){
+  const z=tkZone;if(!z){$("tkZoneCard").classList.add("hidden");return}
+  const info=tkInfo.get(z)||{},list=tkPhotos.filter(p=>p.zone===z);
+  $("tkZoneCard").classList.remove("hidden");
+  $("tkZoneTitle").innerHTML=`${escapeHtml(tkShip)} · ${escapeHtml(tkName(z))}<small>사진 ${list.length}장</small>`;
+  $("tkBlock").value=info.block?tkBlk(info.block):"";$("tkKind").value=info.date_kind==="DOCK"?"DOCK":"P.E";$("tkDnote").value=info.date_note||"";
+  $("tkPe").value=info.pe_start?String(info.pe_start).slice(0,10):"";$("tkLoc").value=info.location||"";tkKindUi();
+  $("tkInfoView").textContent=tkInfoText(info);
+  const box=$("tkPhotos");
+  if(!list.length){box.innerHTML=`<div class="tk-none">아직 완료 사진이 없습니다.${isGuest?"":" [📷 사진 찍기] 또는 [＋ 사진 등록]으로 올리세요."}</div>`;return}
+  box.innerHTML=list.map(p=>`<div class="tk-ph"><img data-tkimg="${escapeHtml(p.id)}" alt="완료 사진"><div class="cap"><b>${escapeHtml(String(p.created_at||"").slice(0,10))}</b> · ${escapeHtml(p.author_name||"")}${p.note?`<br>${escapeHtml(p.note)}`:""}</div>${!isGuest&&(isAdmin||p.created_by===currentUserId)?`<button type="button" class="del" data-tkdel="${escapeHtml(p.id)}">삭제</button>`:""}</div>`).join("");
+  const seq=tkSeq;
+  for(const p of list){
+    const {data,error}=await supabase.storage.from("bhd-images").createSignedUrl(p.path,3600);
+    if(seq!==tkSeq||z!==tkZone)return;
+    const img=box.querySelector(`[data-tkimg="${CSS.escape(p.id)}"]`);
+    if(img&&!error&&data?.signedUrl){img.src=data.signedUrl;img.onclick=()=>openImageModal(data.signedUrl,`TK-${tkShip}-${z}.jpg`)}
+  }
+  box.querySelectorAll("[data-tkdel]").forEach(b=>b.onclick=()=>tkDelete(b.dataset.tkdel));
+}
+function tkKindUi(){const d=$("tkKind").value==="DOCK";$("tkPeLbl").textContent=d?"DOCK 탑재일":"P.E START";document.querySelectorAll("#tkZoneCard .tk-dock").forEach(e=>e.classList.toggle("hidden",!d))}
+function tkInfoText(info){return [info.block?`${tkBlk(info.block)} BLOCK`:"",info.pe_start?`${info.date_kind==="DOCK"?"DOCK 탑재일":"P.E START"} ${info.pe_start}${info.date_kind==="DOCK"&&info.date_note?` (${info.date_note})`:""}`:"",info.location?`위치 ${info.location}`:"",info.updated_name?`(${info.updated_name} · ${String(info.updated_at||"").slice(0,10)})`:""].filter(Boolean).join(" · ")}
+async function tkSaveInfo(){
+  if(!tkShip||!tkZone)return;const st=$("tkUpStatus"),btn=$("tkSaveInfo");btn.disabled=true;st.textContent="저장 중...";
+  const kind=$("tkKind").value==="DOCK"?"DOCK":"P.E";
+  const row={ship_no:tkShip,zone:tkZone,block:tkBlk(normalizeName($("tkBlock").value))||null,date_kind:kind,pe_start:$("tkPe").value||null,date_note:kind==="DOCK"?(normalizeName($("tkDnote").value)||null):null,location:normalizeName($("tkLoc").value)||null,updated_name:currentUserName||null,updated_at:new Date().toISOString()};
+  const {error}=await supabase.from("production_tk_zones").upsert(row,{onConflict:"ship_no,zone"});
+  btn.disabled=false;
+  if(error){st.textContent="저장 실패: "+error.message;return}
+  tkInfo.set(tkZone,{...(tkInfo.get(tkZone)||{}),...row});st.textContent="저장했습니다.";tkRender();
+  $("tkInfoView").textContent=tkInfoText(tkInfo.get(tkZone));
+}
+async function tkUpload(files){
+  if(!files||!files.length||!tkShip||!tkZone)return;
+  const st=$("tkUpStatus"),ship=tkShip,zone=tkZone,note=normalizeName($("tkNote").value)||null;
+  try{
+    const list=await normalizeSelectedImages(files,st);let ok=0;
+    for(const f of list){
+      st.textContent=`사진 올리는 중... ${ok+1} / ${list.length}`;
+      const small=await shrinkMaterialPhoto(f);
+      const [path]=await uploadFiles([small],`tk/${ship}/${zone}`);
+      const {error}=await supabase.from("production_tk_photos").insert({ship_no:ship,zone,path,note,author_name:currentUserName||null});
+      if(error)throw error;ok++;
+    }
+    st.textContent=`사진 ${ok}장 등록했습니다.`;$("tkNote").value="";
+  }catch(e){st.textContent="사진 등록 실패: "+(e?.message||e)}
+  $("tkCam").value="";$("tkFiles").value="";
+  await tkLoad();
+}
+async function tkDelete(id){
+  const p=tkPhotos.find(x=>x.id===id);if(!p)return;
+  if(!confirm("이 사진을 삭제할까요?"))return;
+  const {error}=await supabase.from("production_tk_photos").delete().eq("id",id);
+  if(error){$("tkUpStatus").textContent="삭제 실패: "+error.message;return}
+  try{await supabase.storage.from("bhd-images").remove([p.path])}catch(e){}
+  await tkLoad();
+}
+$("openTkBtn").onclick=()=>showTk(true);
+$("tkRefreshBtn").onclick=()=>{tkShips=[];showTk(false)};
+$("tkSaveInfo").onclick=tkSaveInfo;
+$("tkKind").onchange=tkKindUi;
+$("tkCamBtn").onclick=()=>$("tkCam").click();
+$("tkFileBtn").onclick=()=>$("tkFiles").click();
+$("tkCam").onchange=e=>tkUpload(e.target.files);
+$("tkFiles").onchange=e=>tkUpload(e.target.files);
+
 $("ecCardsTab").onclick=()=>setEcTab("cards");
 $("ecDueTab").onclick=()=>setEcTab("due");
 $("ecRecentTab").onclick=()=>setEcTab("recent");
@@ -6919,7 +7173,7 @@ $("fieldAddBanner").onclick=()=>fieldOpenList();$("fieldAddBanner").onkeydown=e=
 $("refreshMyWorkBtn").onclick=loadMyWork;
 
 /* ---------- 브라우저 뒤로가기 ---------- */
-async function renderHistoryState(state){const t=state||{screen:"auth"};if(t.screen!=="image")hideImageModalOnly();if(t.screen!=="log"&&t.screen!=="image")hideHistoryModalOnly();if(t.screen==="auth"){showAuth();return}if(t.admin){if(!await checkCurrentUserAdmin()){showAuth();replaceState({screen:"auth"});return}isAdmin=true;currentUserName="관리자"}showHeader();if(t.screen==="home"){showHome(false);return}if(t.screen==="mywork"){showMyWork(false);return}if(t.screen==="schedule-tab"){showScheduleTab(t.tab||"register");setScheduleMissingMode(!!t.missing);if(t.missing&&$("scheduleMissingPanel").classList.contains("hidden"))openMissingPanel();return}if(t.screen==="production-dashboard"){showProductionDashboard(false);return}if(t.screen==="weekly"){showWeekly(t.tab||"input",false);return}if(t.screen==="priority"){showPriority(t.tab||"pe",false);return}if(t.screen==="board"){showBoard(false);return}if(t.screen==="material"){showMaterial(t.tab||"out",false);return}if(t.screen==="equip-cards"){showEquipCards(t.tab||"cards",false);return}if(t.screen==="equip-card"){showEquipCard(t.id,false);return}if(t.screen==="equip-register"){showEquipRegister(false);return}if(t.screen==="bhd-tab"){showBhdTab(t.tab||"register");return}if(t.screen==="bhd-edit"){const r=await fetchRecordById(t.recordId);if(r)await loadForEdit(r,false);else showBhdTab("list");return}if(t.screen==="bhd-detail"){const r=await fetchRecordById(t.recordId);if(r)await renderRecordDetail(r,false);else showBhdTab("list");return}if(t.screen==="request-tab"){showRequestTab(t.tab||"register");return}if(t.screen==="request-detail"){const r=await fetchRequestById(t.recordId);if(r)await renderRequestDetail(r,false);else showRequestTab("list");return}if(t.screen==="log"){const r=await fetchRecordById(t.recordId);if(r)await openHistoryModal(r,Number(t.logIndex||0),false);return}if(t.screen==="image"){showImageModalOnly(t.url,t.filename||"HWDK-photo.jpg",!!t.mirror)}}
+async function renderHistoryState(state){const t=state||{screen:"auth"};if(t.screen!=="image")hideImageModalOnly();if(t.screen!=="log"&&t.screen!=="image")hideHistoryModalOnly();if(t.screen==="auth"){showAuth();return}if(t.admin){if(!await checkCurrentUserAdmin()){showAuth();replaceState({screen:"auth"});return}isAdmin=true;currentUserName="관리자"}showHeader();if(t.screen==="home"){showHome(false);return}if(t.screen==="mywork"){showMyWork(false);return}if(t.screen==="schedule-tab"){showScheduleTab(t.tab||"register");setScheduleMissingMode(!!t.missing);if(t.missing&&$("scheduleMissingPanel").classList.contains("hidden"))openMissingPanel();return}if(t.screen==="production-dashboard"){showProductionDashboard(false);return}if(t.screen==="weekly"){showWeekly(t.tab||"input",false);return}if(t.screen==="priority"){showPriority(t.tab||"pe",false);return}if(t.screen==="board"){showBoard(false);return}if(t.screen==="material"){showMaterial(t.tab||"out",false);return}if(t.screen==="equip-cards"){showEquipCards(t.tab||"cards",false);return}if(t.screen==="tk"){showTk(false);return}if(t.screen==="equip-card"){showEquipCard(t.id,false);return}if(t.screen==="equip-register"){showEquipRegister(false);return}if(t.screen==="bhd-tab"){showBhdTab(t.tab||"register");return}if(t.screen==="bhd-edit"){const r=await fetchRecordById(t.recordId);if(r)await loadForEdit(r,false);else showBhdTab("list");return}if(t.screen==="bhd-detail"){const r=await fetchRecordById(t.recordId);if(r)await renderRecordDetail(r,false);else showBhdTab("list");return}if(t.screen==="request-tab"){showRequestTab(t.tab||"register");return}if(t.screen==="request-detail"){const r=await fetchRequestById(t.recordId);if(r)await renderRequestDetail(r,false);else showRequestTab("list");return}if(t.screen==="log"){const r=await fetchRecordById(t.recordId);if(r)await openHistoryModal(r,Number(t.logIndex||0),false);return}if(t.screen==="image"){showImageModalOnly(t.url,t.filename||"HWDK-photo.jpg",!!t.mirror)}}
 addEventListener("popstate",e=>{updateAppBackButton();renderHistoryState(e.state)});
 
 /* ---------- 초기 실행 ---------- */
