@@ -539,7 +539,7 @@ header{padding:9px 10px}.header-inner{display:grid;grid-template-columns:minmax(
 .tk-gh{text-align:center;font-size:12px;font-weight:800;color:#475569}.tk-rh{display:flex;align-items:center;font-size:11px;font-weight:800;color:#475569}
 .tk-cell{width:auto;margin:0;min-height:52px;padding:5px 2px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#1b3a5c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;font-weight:800;line-height:1.2}
 .tk-cell small{font-size:10.5px;font-weight:700;color:#64748b}.tk-cell .tk-blk{font-style:normal;font-size:10.5px;font-weight:900;color:#fff;background:#16324f;border-radius:5px;padding:0 6px;line-height:16px}.tk-cell small.dk{color:#b45309}.tk-cell i{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:#16a34a;border-radius:999px;padding:0 7px}
-.tk-cell.has{background:#e9f8ee;border-color:#86cfa0}.tk-cell.sel{background:#fff1df;border-color:#f59e0b;box-shadow:0 0 0 2px #f59e0b55}.tk-cell.empty{visibility:hidden}
+.tk-cell.has{background:#e9f8ee;border-color:#86cfa0}.tk-cell.sel{background:#fff1df;border-color:#f59e0b;box-shadow:0 0 0 2px #f59e0b55}.tk-cell.empty{visibility:hidden}.tk-cell.off{background:#eef1f4;border:1px dashed #d5dbe2;cursor:default;min-height:34px}
 .tk-zt{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .tk-zt h2{margin:0;color:#9a3412}.tk-zt h2 small{font-size:14px;color:#475569;margin-left:6px}
 .tk-info{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;margin:10px 0 4px}
@@ -5660,7 +5660,7 @@ async function tkLoad(){
   $("tkStatus").textContent="";tkRender();if(tkZone)await tkRenderZone();
 }
 /* 11-30 16:20 사용자 "PORT 는 관통부가 없으니 빼자" — W.B TK(PORT) 5칸은 회색 · 누를 수 없음 · 개수에서 뺌(DB 자료는 그대로) */
-const TK_OFF=new Set(["W12","W22","W32","W42","W52"]);
+const TK_OFF=new Set(["W12","W22","W42","W52"]);   /* 12-03: NO.3 W.B(PORT) W32 는 다시 대상 */
 function tkCount(z){return TK_OFF.has(z)?0:tkPhotos.filter(p=>p.zone===z).length}
 /* 배 그림 글자: 칸 너비에 맞춰 글자 크기 줄이고, 그래도 길면 ' · ' 에서 줄 바꿈(최대 3줄) */
 const tkZW={};
@@ -5731,13 +5731,14 @@ function tkRender(){
   {const bx=$("tkShip");if(tkShip&&tkScrolledShip!==tkShip&&bx.scrollWidth>bx.clientWidth+4){bx.scrollLeft=bx.scrollWidth;tkScrolledShip=tkShip}}   /* 휴대폰: 배 그림이 넓으면 앞쪽(F.P · NO.1)부터 보이게 */
   $("tkShip").querySelectorAll("[data-tkz]").forEach(p=>p.onclick=()=>tkSelect(p.dataset.tkz));
   // 칸(휴대폰에서 누르기 쉽게 — 배 모양 그대로)
-  const rows=[["C.C.O","C",""],["W.B (STBD)","W","3"]];   /* PORT 는 대상 아님 */
+  const rows=[["W.B (PORT)","W","2"],["C.C.O","C",""],["W.B (STBD)","W","3"]];   /* PORT 는 NO.3 만 대상 */
   let g=`<div></div>`+TK_COLS.map(k=>`<div class="tk-gh">${k?`NO.${k}`:"F.P"}</div>`).join("");
   for(const [rn,t,sx] of rows){
     g+=`<div class="tk-rh">${rn}</div>`;
     for(const k of TK_COLS){
       const z=k===0?(t==="C"?"FP":""):(t==="W"?`W${k}${sx}`:`C${k}`);
       if(!z){g+=`<div class="tk-cell empty"></div>`;continue}
+      if(TK_OFF.has(z)){g+=`<div class="tk-cell off" title="관통부 없음 · 대상 아님"></div>`;continue}
       const n=tkCount(z),info=tkInfo.get(z)||{};
       g+=`<button type="button" class="tk-cell${n?" has":""}${z===tkZone?" sel":""}" data-tkz="${z}">${info.block?`<b class="tk-blk">${escapeHtml(tkBlk(info.block))}</b>`:""}${tkShort(z)}${info.pe_start?`<small${info.date_kind==="DOCK"?' class="dk"':""}>${info.date_kind==="DOCK"?"DOCK ":"P.E "}${tkMD(info.pe_start)}</small>`:""}${n?`<i>${n}</i>`:`<small>사진 없음</small>`}</button>`;
     }
