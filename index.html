@@ -842,8 +842,10 @@ body.guest-mode [data-mat-photo-del]{display:none!important}
 .ai-more{background:#eef4ff;border-color:#9db8e8;color:#1b3a5c}
 .ai-more:disabled{opacity:.5}
 /* 비밀번호 변경 (12-03) */
-.pw-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
-.pw-open{width:auto;margin:0;padding:6px 12px;font-size:13px;font-weight:800;border-radius:8px;border:1px solid #b9c7d6;background:#fff;color:#1b3a5c}
+header{position:relative}
+.pw-row{display:inline-flex;align-items:center}
+.pw-open{width:auto;margin:0;padding:4px 9px;font-size:11px;font-weight:800;line-height:1.3;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#dbe6f1;white-space:nowrap}
+@media(max-width:720px){.pw-row{position:absolute;top:9px;right:10px}}
 .pw-warn{margin:8px 0 2px;padding:10px 12px;border:1px solid #f0c674;border-radius:10px;background:#fff8e6;color:#7a4d00;font-size:14px;font-weight:700;line-height:1.5;text-align:left}
 .pw-warn button{width:auto;margin:6px 0 0;padding:7px 14px;font-size:14px;font-weight:800;border-radius:8px;border:0;background:#b36b00;color:#fff}
 .pw-mask{position:fixed;inset:0;z-index:99990;background:rgba(15,25,40,.55);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -861,6 +863,18 @@ body.guest-mode #pwRow,body.guest-mode #pwWarn{display:none!important}
 /* 주간계획 목록: 요일 인원 · 스케줄 표 (12-03) */
 .wk-d .p{font-size:11px;font-weight:900;color:#1d6b38}.wk-d.on .p{color:#b9f0cd}
 .wk-sum small.reg{color:#1d6b38}
+.wk-d .g{font-size:10px;font-weight:900;color:#1d6b38}.wk-d .g.over{color:#c0392b}.wk-d.on .g{color:#b9f0cd}.wk-d.on .g.over{color:#ffc9c2}
+.wk-gap{display:inline-block;padding:0 6px;border-radius:999px;font-size:11px;font-weight:900;background:#e7f6ec;color:#1d6b38}
+.wk-gap.over{background:#fde8e8;color:#a32626}.wk-gap.full{background:#e4eef8;color:#16324f}
+.wk-free{margin-top:8px;padding:9px 11px;border:1px solid #cfe5d6;border-radius:9px;background:#f4fbf6;font-size:13px;line-height:1.6;color:#222}
+.wk-free b{color:#1d6b38}.wk-free.over{border-color:#f1c4c4;background:#fff5f5}.wk-free.over b{color:#a32626}
+.wk-free small{display:block;color:#64748b;font-size:12px}
+.wk-cap{margin:10px 0;padding:10px;border:1px solid #c9d8ea;border-radius:10px;background:#f4f8fd}
+.wk-cap-t{font-size:13px;font-weight:900;color:#16324f;margin-bottom:6px}
+.wk-cap-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.wk-cap-g div{padding:5px 2px;border:1px solid #dbe2e8;border-radius:8px;background:#fff;text-align:center;font-size:11px;font-weight:800;color:#334155}
+.wk-cap-g div b{display:block;font-size:13px;color:#16324f}
+.wk-cap-s{margin-top:6px;font-size:12px;color:#64748b;line-height:1.5}
 .wk-tbl-t{margin-top:12px;font-size:15px;font-weight:900;color:#16324f}
 .wk-tbl-s{font-size:12px;color:#64748b;margin:2px 0 6px}
 .wk-tbl-wrap{overflow-x:auto;border:1px solid #cfd8df;border-radius:10px}
@@ -910,7 +924,65 @@ body.guest-mode #pwRow,body.guest-mode #pwWarn{display:none!important}
 .ex-grade div{padding:8px 4px;border:1px solid #dbe2e8;border-radius:9px;text-align:center;font-size:12px;color:#191919;font-weight:800}
 .ex-grade b{display:block;font-size:20px}
 .ex-empty{padding:14px;text-align:center;color:#666;font-size:13px}
-@media(max-width:720px){.ex-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.ex-row{grid-template-columns:70px minmax(0,1fr) 92px;font-size:12px}.ex-row.wide{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) 84px}.ex-grade{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ex-cleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#191919;margin:6px 0 8px}
+.ex-cleg span{white-space:nowrap}.ex-cleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.ex-stack{display:flex;gap:2px;height:16px;border-radius:4px;overflow:hidden;background:#fff}
+.ex-stack i{display:block;height:100%;min-width:2px}
+.ex-plist{max-height:560px;overflow-y:auto;border-top:1px solid #e6ecf2;margin-top:8px}
+.ex-p{display:grid;grid-template-columns:104px minmax(0,1fr) 84px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f0f3f6;font-size:13px;color:#191919}
+.ex-p .n{font-weight:800}.ex-p .n small{display:block;font-weight:600;color:#666;font-size:11px}
+.ex-p .d{font-size:11px;color:#666;margin-top:3px;line-height:1.4}
+.ex-p .v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.ex-p .v small{display:block;font-weight:600;color:#666;font-size:11px}
+.ex-pfilter{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.ex-pfilter button{width:auto;margin:0;padding:5px 10px;font-size:12px;font-weight:800;border-radius:999px;border:1px solid #cfd8df;background:#fff;color:#33485e}
+.ex-pfilter button.on{background:#16324f;border-color:#16324f;color:#fff}
+.ex-pf-l{font-size:12px;font-weight:800;color:#666;align-self:center}
+.ex-tw{overflow-x:auto;border:1px solid #dbe2e8;border-radius:10px;margin-top:8px}
+.ex-tw.tall{max-height:620px;overflow-y:auto}
+.ex-tbl{border-collapse:collapse;width:100%;font-size:13px;color:#191919}
+.ex-tbl th,.ex-tbl td{padding:6px 8px;border:0;border-bottom:1px solid #eef1f4;text-align:right;vertical-align:middle;height:auto;line-height:1.35;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ex-tbl th{background:#f1f5f9;color:#33485e;font-size:12px;font-weight:800;position:sticky;top:0;z-index:1}
+.ex-tbl .l{text-align:left}.ex-tbl td.s{font-size:12px;color:#666;white-space:normal;min-width:120px}
+.ex-tbl td small{display:block;font-size:10px;color:#666;font-weight:600}
+.ex-tbl td.n{font-weight:800;position:sticky;left:0;background:#fff}.ex-tbl th.l:first-child{left:0;z-index:2}
+.ex-tbl td.hl{outline:2px solid #f47230;outline-offset:-2px}
+.ex-tbl.people{min-width:860px}
+.ex-sort{all:unset;cursor:pointer;font:inherit;color:inherit}.ex-sort.on{color:#16324f;text-decoration:underline}
+.ex-lk{width:auto;margin:0;padding:3px 10px;font-size:12px;font-weight:800;border-radius:999px;border:1px solid #b9c7d6;background:#fff;color:#1b3a5c}
+.ex-lk.on{background:#16324f;border-color:#16324f;color:#fff}
+.ex-lack{margin-top:8px;padding:9px 11px;border:1px solid #f6cfae;border-radius:9px;background:#fff8f1;font-size:13px;line-height:1.55;color:#191919}
+@media(max-width:720px){.ex-p{grid-template-columns:78px minmax(0,1fr) 64px}.ex-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.ex-row{grid-template-columns:70px minmax(0,1fr) 92px;font-size:12px}.ex-row.wide{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) 84px}.ex-grade{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 확인요청: 자주 쓰는 내용 버튼 · 제목 누르기 (12-03) */
+.req-quick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.req-quick span{align-self:center;font-size:12px;font-weight:800;color:#64748b}
+.req-quick button{width:auto;margin:0;padding:7px 12px;font-size:14px;font-weight:800;border-radius:999px;border:1px solid #c9d8ea;background:#f4f8fd;color:#16324f}
+.request-card .record-title.req-open{cursor:pointer;text-decoration:underline;text-decoration-color:#b9c7d6;text-underline-offset:3px}
+/* 우선작업순위: 주간계획 · 생산통합지표 반영 여부 (12-03) */
+.pr-ref{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.pr-ref span{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.4;border:1px solid #cfe5d6;background:#f0f9f3;color:#1d6b38}
+.pr-ref span.no{border-color:#f1c4c4;background:#fff5f5;color:#a32626}
+.pr-ref span.na{border-color:#dbe2e8;background:#f7f9fb;color:#64748b}
+.pr-ref-note{margin:6px 0 2px;font-size:12px;color:#64748b;line-height:1.5}
+/* 계획 대비 실적 · 미입력 · 일괄 등록 경고 (12-03) */
+.home-miss{margin:8px 0 2px;padding:10px 12px;border:1px solid #f1c4c4;border-radius:10px;background:#fff5f5;color:#191919;font-size:14px;line-height:1.55;text-align:left}
+.home-miss b{color:#a32626}.home-miss small{display:block;color:#666;font-size:12px}
+.home-miss button{width:auto;margin:6px 0 0;padding:7px 13px;font-size:14px;font-weight:800;border-radius:8px;border:0;background:#a32626;color:#fff}
+.wk-gapcard{margin-top:12px;padding:11px;border:1px solid #c9d8ea;border-radius:11px;background:#f7fafe}
+.wk-gapcard h4{margin:0;font-size:15px;font-weight:900;color:#16324f}
+.wk-gapcard .sub{font-size:12px;color:#64748b;margin:2px 0 7px;line-height:1.5}
+.wk-gt-wrap{overflow-x:auto;border:1px solid #dbe2e8;border-radius:9px;background:#fff}
+.wk-gt{border-collapse:collapse;width:100%;min-width:640px;font-size:13px;color:#191919}
+.wk-gt th,.wk-gt td{padding:6px 7px;border:0;border-bottom:1px solid #eef1f4;text-align:center;height:auto;line-height:1.4;white-space:nowrap}
+.wk-gt th{background:#f1f5f9;color:#33485e;font-size:12px;font-weight:800}
+.wk-gt td.l,.wk-gt th.l{text-align:left}.wk-gt td.w{white-space:normal;min-width:110px;font-size:12px}
+.wk-gt tr.fut td{color:#9aa3ad}
+.wk-gt b.bad{color:#a32626}.wk-gt b.ok{color:#1d6b38}
+.wk-gd{margin-top:8px;padding:9px 11px;border:1px solid #dbe2e8;border-radius:9px;background:#fff;font-size:13px;line-height:1.6;color:#191919}
+.wk-gd h5{margin:0 0 3px;font-size:13px;font-weight:900;color:#16324f}
+.wk-gd.bad{border-color:#f1c4c4;background:#fff8f8}.wk-gd.bad h5{color:#a32626}
+.wk-gd .it{padding:2px 0;border-top:1px dotted #e2e8f0}.wk-gd .it:first-of-type{border-top:0}
+.wk-tbl .c-miss{display:inline-block;margin-bottom:2px;padding:0 6px;border-radius:999px;font-size:10px;font-weight:900;background:#fde8e8;color:#a32626}
+.wk-tbl .c-act{display:inline-block;margin-bottom:2px;padding:0 6px;border-radius:999px;font-size:10px;font-weight:900;background:#e7f6ec;color:#1d6b38}
 </style>
 </head>
 <body>
@@ -970,6 +1042,7 @@ body.guest-mode #pwRow,body.guest-mode #pwWarn{display:none!important}
       <span id="userBadge" class="user-badge"></span>
       <button id="notificationBtn" class="notification-btn" title="나의 알림" aria-label="나의 알림">🔔<span id="notificationCount" class="notification-count hidden">0</span></button>
       <button id="homeBtn" class="header-btn">업무 선택</button>
+      <span id="pwRow" class="pw-row"><button id="pwOpenBtn" class="pw-open" type="button">🔑 비밀번호 변경</button></span>
       <button id="logoutBtn" class="header-btn">로그아웃</button>
     </div>
   </div>
@@ -981,7 +1054,7 @@ body.guest-mode #pwRow,body.guest-mode #pwWarn{display:none!important}
     <div class="home-title">HWDK 작업관리 시스템</div>
     <div class="home-subtitle">업무 메뉴</div>
     <div id="homeUser" class="home-user"></div>
-    <div id="pwRow" class="pw-row"><button id="pwOpenBtn" class="pw-open" type="button">🔑 비밀번호 변경</button></div>
+    <div id="homeMiss" class="home-miss hidden"></div>
     <div id="pwWarn" class="pw-warn hidden">⚠ 지금 초기 비밀번호(사번)를 쓰고 있습니다. 다른 사람이 내 이름으로 들어오지 못하게 비밀번호를 바꿔 주세요.<br><button id="pwWarnBtn" type="button">지금 비밀번호 바꾸기</button></div>
     <div id="aiAsk" class="ai-ask">
       <div class="ai-ask-head"><span class="ai-ask-title">🤖 AI 질문하기</span><span class="ai-ask-sub">앱에 등록된 DATA로만 답합니다</span></div>
@@ -1240,6 +1313,7 @@ body.guest-mode #pwRow,body.guest-mode #pwWarn{display:none!important}
         <div><label for="weeklyAuthor">작성자</label><input id="weeklyAuthor" readonly></div>
       </div>
       <div id="weeklyMilestones" class="wk-ref"></div>
+      <div id="weeklyCap" class="wk-cap hidden"></div>
       <div id="weeklyRows"></div>
       <div class="wk-actions">
         <button id="weeklyAddRowBtn" class="wk-add" type="button">＋ 계획 추가</button>
@@ -1705,6 +1779,14 @@ body.guest-mode #pwRow,body.guest-mode #pwWarn{display:none!important}
       <datalist id="userNameOptions"></datalist>
       <div class="requester-help">한 줄에 최대 3명씩 표시됩니다. <strong>+</strong>를 눌러 인원을 추가하세요. 회원가입되지 않은 이름은 등록되지 않습니다.</div>
       <label>확인 필요한 내용</label><textarea id="reqContent" placeholder="현장에서 확인이 필요한 사항을 구체적으로 작성하세요."></textarea>
+      <div id="reqQuick" class="req-quick"><span>자주 쓰는 내용:</span>
+        <button type="button" data-req-quick="발판 간섭으로 인한 작업 불가">발판간섭</button>
+        <button type="button" data-req-quick="도장 작업으로 인한 작업 불가">도장간섭</button>
+        <button type="button" data-req-quick="타 공종 작업 간섭으로 인한 작업 불가">타공종 간섭</button>
+        <button type="button" data-req-quick="선행 작업 미완료로 인한 작업 불가">선행작업 미완료</button>
+        <button type="button" data-req-quick="자재 미입고로 인한 작업 불가">자재 미입고</button>
+        <button type="button" data-req-quick="도면과 현장이 달라 확인 필요">도면 확인</button>
+      </div>
       <label>첨부사진 (선택)</label><input id="reqPhotos" type="file" accept="image/*,.jpg,.jpeg,.jfif,.png,.webp,.avif,.gif,.bmp,.heic,.heif" multiple>
       <div class="hint">필요한 경우 사진을 첨부할 수 있습니다. 최대 5장입니다.</div>
       <div id="reqPreviewGrid" class="preview-grid"></div>
@@ -4730,8 +4812,10 @@ function renderWeeklyList(){
   if(weeklyListAuthor&&!authors.includes(weeklyListAuthor))weeklyListAuthor="";
   const dayRows=weeklyListDay?onDay(weeklyListDay):rows,missN=rows.filter(r=>r.is_missing).length;
   let html=`<div class="wk-sum"><div>계획<b>${rows.length}건</b>${missN?`<small>누락 ${missN} 포함</small>`:""}</div><div>작성자<b>${authors.length}명</b></div><div>호선<b>${new Set(rows.map(r=>r.ship_no)).size}척</b></div><div>총원<b>${wkPeopleCount(rows)}명</b>${wkCrewSplit(rows)?`<small class="crew">${wkCrewSplit(rows)}</small>`:""}${wkRosterText(rows)?`<small class="reg">${wkRosterText(rows)}</small>`:""}</div></div>`;
-  html+=`<div class="wk-dbar"><button type="button" class="wk-d${weeklyListDay?"":" on"}" data-day=""><b>전체</b><span>주간</span><span class="n">${rows.length}건</span><span class="p">${wkPeopleCount(rows)}명</span><i></i></button>`+WEEK_DAYS.map(d=>{const m=msOf(d);return `<button type="button" class="wk-d${weeklyListDay===d?" on":""}" data-day="${d}"><b>${d}</b><span>${wkMD(wkDayDate(week,d))}</span><span class="n">${onDay(d).length}건</span><span class="p">${wkPeopleCount(rows,d)}명</span>${m.length?`<i class="${wkEvClass(m[0].ev)}">${m[0].ev}${m.length>1?`+${m.length-1}`:""}</i>`:"<i></i>"}</button>`}).join("")+`</div>`;
+  html+=`<div class="wk-dbar"><button type="button" class="wk-d${weeklyListDay?"":" on"}" data-day=""><b>전체</b><span>주간</span><span class="n">${rows.length}건</span><span class="p">${wkPeopleCount(rows)}명</span><i></i></button>`+WEEK_DAYS.map(d=>{const m=msOf(d);return `<button type="button" class="wk-d${weeklyListDay===d?" on":""}" data-day="${d}"><b>${d}</b><span>${wkMD(wkDayDate(week,d))}</span><span class="n">${onDay(d).length}건</span><span class="p">${wkPeopleCount(rows,d)}명</span>${wkGapSpan(rows,d)}${m.length?`<i class="${wkEvClass(m[0].ev)}">${m[0].ev}${m.length>1?`+${m.length-1}`:""}</i>`:"<i></i>"}</button>`}).join("")+`</div>`;
   if(weeklyListDay){const m=msOf(weeklyListDay);html+=`<div class="wk-dhead"><span>${weeklyListDay}요일 ${wkMD(wkDayDate(week,weeklyListDay))} · ${dayRows.length}건 · ${wkPeopleCount(dayRows,weeklyListDay)}명${wkRosterText(rows,weeklyListDay)?` · ${wkRosterText(rows,weeklyListDay)}`:""}</span>${m.length?`<span class="ms">${m.map(x=>`<span class="${wkEvClass(x.ev)}">${escapeHtml(x.ship_type)} ${escapeHtml(x.ship_no)} ${x.ev}</span>`).join("")}</span>`:""}</div>`}
+  html+=wkGapHtml(rows,week,weeklyListDay);
+  if(weeklyListDay)html+=wkFreeHtml(rows,weeklyListDay);
   if(!weeklyListDay&&!weeklyListAuthor)html+=wkScheduleTableHtml(rows,week);
   html+=`<div class="wk-who"><button type="button" class="${weeklyListAuthor?"":"on"}" data-who="">전체</button>`+authors.map(a=>`<button type="button" class="${weeklyListAuthor===a?"on":""}" data-who="${escapeHtml(a)}">${escapeHtml(a)} ${dayRows.filter(r=>wkWho(r)===a).length}</button>`).join("")+`</div>`;
   if(!weeklyListAuthor){
@@ -4772,6 +4856,7 @@ async function loadWeeklyList(){
   if(seq!==weeklyListSeq)return;
   if(error){status.textContent="불러오지 못했습니다: "+(weeklySchemaMessage(error)||error.message);$("weeklyListContent").innerHTML="";return}
   if(!weeklyShiftMembers.length){try{const m=await supabase.from("production_shift_members").select("name,shift,role,sort_order").eq("active",true).order("sort_order",{ascending:true});if(!m.error&&m.data)weeklyShiftMembers=m.data}catch(e){}}
+  await Promise.all([wkProdLoad(),wkActualLoad(weeklyListWeek),gapViewCheck()]);
   if(seq!==weeklyListSeq)return;
   status.textContent="";weeklyListRows=data||[];renderWeeklyList();
 }
@@ -7155,6 +7240,9 @@ function requestCard(r){
   b.textContent=r.author_reconfirmed?"최종확인 내용 보기":(r.status==="completed"?"재확인 / 완료내용 보기":"확인 및 답변");
   b.onclick=()=>renderRequestDetail(r,true);
   actions.appendChild(b);
+  /* 12-03: 제목(호선 / 위치)을 눌러도 내용이 열림 */
+  const tt=card.querySelector(".record-title");
+  if(tt){tt.classList.add("req-open");tt.setAttribute("role","button");tt.tabIndex=0;tt.title="눌러서 내용 보기";tt.onclick=()=>renderRequestDetail(r,true);tt.onkeydown=e=>{if(e.key==="Enter")renderRequestDetail(r,true)}}
 
   if(isAdmin&&r.delete_ready){
     const d=document.createElement("button");
@@ -7824,23 +7912,65 @@ async function pwSave(){
 }
 $("pwOpenBtn").onclick=()=>pwOpen(pwInitial);
 $("pwWarnBtn").onclick=()=>pwOpen(true);
+/* 비밀번호 변경 버튼은 첫 화면(업무 선택)에서만 보임 — 다른 화면으로 가면 숨김 */
+{const o=hideAllMain;hideAllMain=function(){const r=o();$("pwRow").classList.add("hidden");return r}}
 {const o=showHome;showHome=function(push=true){const r=o(push);$("pwRow").classList.toggle("hidden",isAdmin&&currentUserName==="관리자");$("pwWarn").classList.toggle("hidden",!pwInitial||isGuest||isAdmin);return r}}
 
 
 /* ===== 주간계획 목록 보강 (2026-12-03) ===== */
 var weeklyShiftMembers=[];
-/* 작업자 명단(조직도 production_crews) 총원 */
-function wkRosterSet(){const set=new Set();(scheduleCrews||[]).forEach(c=>(c.people||[]).forEach(p=>set.add(personKey(p))));return set}
+/* 생산 인원 = 직책이 생산직(기사 · 기감 · 반원 · 부반장 · 반장 · 직장)인 사람. 소장 · 관리직 · 대표 · 게스트는 뺀다 (12-03) */
+const WK_PROD_TITLES=["기사","기감","반원","부반장","반장","직장"];
+var weeklyProdMembers=[],weeklyProdLoaded=false;
+async function wkProdLoad(){
+  if(weeklyProdLoaded)return;
+  try{const {data,error}=await supabase.from("user_profiles").select("name,title").in("title",WK_PROD_TITLES).order("name",{ascending:true});
+    if(!error&&data){weeklyProdMembers=data.filter(x=>normalizeName(x.name));weeklyProdLoaded=true}}catch(e){}
+}
+function wkRosterSet(){
+  const set=new Set();
+  if(weeklyProdMembers.length){weeklyProdMembers.forEach(m=>set.add(personKey(m.name)));return set}
+  (scheduleCrews||[]).forEach(c=>(c.people||[]).forEach(p=>set.add(personKey(p))));return set;
+}
 /* 계획에 이름으로 올라간 사람(요일을 주면 그 요일만) */
 function wkNamedSet(list,day=null){const set=new Set();list.forEach(r=>{if(day&&!(r.work_days||[]).includes(day))return;(Array.isArray(r.worker_names)?r.worker_names:[]).filter(Boolean).forEach(x=>set.add(personKey(x)))});return set}
+/* 그날 배치: 생산 인원 총원 − 계획 인원. gap>0 여유(더 배치 가능) · gap<0 초과(업무를 나눠야 함) */
+function wkDayGap(list,day){const total=wkRosterSet().size;if(!total)return null;const planned=wkPeopleCount(list,day);return {total,planned,gap:total-planned}}
+function wkGapLabel(g){return g.gap>0?`여유 ${g.gap}명`:g.gap<0?`초과 ${-g.gap}명`:"딱 맞음"}
+function wkGapSpan(list,day){const g=wkDayGap(list,day);if(!g||!g.planned)return "";return `<span class="g${g.gap<0?" over":""}">${g.gap>0?`여유 ${g.gap}`:g.gap<0?`초과 ${-g.gap}`:"맞음"}</span>`}
 function wkRosterText(list,day=null){
   const roster=wkRosterSet();if(!roster.size)return "";
-  const named=wkNamedSet(list,day);let inR=0;named.forEach(k=>{if(roster.has(k))inR++});
-  const out=named.size-inR;
-  return `작업자 ${roster.size}명 중 ${inR}명 등록${out?` (명단 밖 ${out}명)`:""}`;
+  if(day){const g=wkDayGap(list,day);return `생산 인원 ${g.total}명 중 ${g.planned}명 배치 · ${wkGapLabel(g)}`}
+  const named=wkNamedSet(list);let inR=0;named.forEach(k=>{if(roster.has(k))inR++});
+  return `생산 인원 ${roster.size}명 중 ${inR}명 배치`;
 }
+/* 요일을 골랐을 때: 아직 계획에 없는 생산 인원(더 배치할 수 있는 사람) · 초과 안내 */
+function wkFreeHtml(list,day){
+  const g=wkDayGap(list,day);if(!g)return "";
+  const named=wkNamedSet(list,day),free=weeklyProdMembers.filter(m=>!named.has(personKey(m.name)));
+  let h="";
+  if(g.gap<0)h+=`<div class="wk-free over"><b>초과 ${-g.gap}명</b> — ${day}요일 계획 인원(${g.planned}명)이 생산 인원(${g.total}명)보다 많습니다.<small>인원이 부족하니 작업을 다른 요일로 나누거나 작업별 인원을 줄여 주세요.</small></div>`;
+  if(free.length)h+=`<div class="wk-free"><b>미배치 ${free.length}명</b> — ${day}요일 계획에 아직 이름이 없는 생산 인원입니다(더 배치할 수 있음).<br>${free.map(m=>`${escapeHtml(m.name)}${m.title&&m.title!=="반원"?`(${escapeHtml(m.title)})`:""}`).join(", ")}</div>`;
+  else if(weeklyProdMembers.length&&g.gap>=0)h+=`<div class="wk-free"><b>전원 배치</b> — 생산 인원 ${g.total}명이 모두 ${day}요일 계획에 들어 있습니다.</div>`;
+  return h;
+}
+/* 계획 입력 화면: 고른 주의 요일별 배치 현황(전체 반장 계획 기준) */
+var wkCapSeq=0;
+async function wkCapLoad(){
+  const box=$("weeklyCap"),week=$("weeklyWeek").value,seq=++wkCapSeq;if(!week){box.classList.add("hidden");return}
+  try{
+    await wkProdLoad();
+    const {data,error}=await supabase.from(WEEKLY_TABLE).select("id,batch_id,work_days,worker_names,manpower").eq("week_start",week);
+    if(seq!==wkCapSeq||error)return;
+    const rows=data||[],total=wkRosterSet().size;if(!total){box.classList.add("hidden");return}
+    box.classList.remove("hidden");
+    box.innerHTML=`<div class="wk-cap-t">요일별 배치 현황 — 생산 인원 ${total}명 (${escapeHtml(wkRange(week))}, 전체 반장 계획 기준)</div><div class="wk-cap-g">${WEEK_DAYS.map(d=>{const g=wkDayGap(rows,d);return `<div>${d} ${wkMD(wkDayDate(week,d))}<b>${g.planned} / ${g.total}</b><span class="wk-gap${g.gap<0?" over":g.gap===0?" full":""}">${wkGapLabel(g)}</span></div>`}).join("")}</div><div class="wk-cap-s">여유 = 아직 계획에 없는 인원(더 배치할 수 있음) · 초과 = 인원이 부족함(작업을 다른 요일로 나누기). 누가 남는지는 [계획 목록]에서 요일을 누르면 나옵니다.</div>`;
+  }catch(e){}
+}
+$("weeklyWeek").addEventListener("change",wkCapLoad);
+$("weeklySaveBtn").onclick=async()=>{await saveWeeklyPlans();wkCapLoad()};
 /* 작업자 명단은 화면을 연 뒤에 불러와지므로, 다 불러오면 목록을 한 번 더 그림 */
-{const o=showWeekly;showWeekly=async function(tab="input",push=true){const r=await o(tab,push);try{if(!$("weeklyListSection").classList.contains("hidden")&&weeklyListRows.length)renderWeeklyList()}catch(e){}return r}}
+{const o=showWeekly;showWeekly=async function(tab="input",push=true){const r=await o(tab,push);try{if(!$("weeklyListSection").classList.contains("hidden")&&weeklyListRows.length)renderWeeklyList()}catch(e){}wkCapLoad();return r}}
 function wkScheduleTableHtml(rows,week){
   const byWho=new Map();rows.forEach(r=>{const w=wkWho(r);if(!byWho.has(w))byWho.set(w,[]);byWho.get(w).push(r)});
   const groups=[],used=new Set();
@@ -7849,11 +7979,10 @@ function wkScheduleTableHtml(rows,week){
   const etc=[...byWho.keys()].filter(w=>!used.has(personKey(w))).sort((a,b)=>a.localeCompare(b,"ko"));
   if(etc.length)groups.push({title:shifts.length?"기타":"작성자",members:etc.map(n=>({name:n,role:""}))});
   const find=name=>{const k=personKey(name);for(const [w,list] of byWho)if(personKey(w)===k)return list;return []};
-  const roster=wkRosterSet();
   const cell=(list,d)=>{
     const day=wkSortRows(list.filter(r=>(r.work_days||[]).includes(d)));
     if(!day.length)return '<td class="none">-</td>';
-    return `<td><div class="c-h">${day.length}건 · ${wkPeopleCount(day,d)}명</div>${(()=>{const m=new Map();day.forEach(r=>{const k=`<b>${escapeHtml(r.ship_no||"")}</b> ${escapeHtml(r.area||"")} · ${escapeHtml([r.work_type,r.work_method].filter(Boolean).join(" "))}${r.is_missing?" (누락)":""}`;m.set(k,(m.get(k)||0)+1)});return [...m].map(([k,n])=>`<div class="c-l">${k}${n>1?` ×${n}`:""}</div>`).join("")})()}</td>`;
+    return `<td>${wkCellActual(list,d,week)}<div class="c-h">${day.length}건 · ${wkPeopleCount(day,d)}명</div>${(()=>{const m=new Map();day.forEach(r=>{const k=`<b>${escapeHtml(r.ship_no||"")}</b> ${escapeHtml(r.area||"")} · ${escapeHtml([r.work_type,r.work_method].filter(Boolean).join(" "))}${r.is_missing?" (누락)":""}`;m.set(k,(m.get(k)||0)+1)});return [...m].map(([k,n])=>`<div class="c-l">${k}${n>1?` ×${n}`:""}</div>`).join("")})()}</td>`;
   };
   let html=`<div class="wk-tbl-t">직 · 반장별 주간 스케줄</div><div class="wk-tbl-s">칸 = 그날 계획(호선 · 구역 · 작업, 같은 작업이 SYSTEM만 다르면 ×건수). 표가 넓으면 옆으로 밀어서 봅니다. 요일 버튼을 누르면 그날 목록만 볼 수 있습니다.</div><div class="wk-tbl-wrap"><table class="wk-tbl"><tr><th class="who">직 · 반장</th>${WEEK_DAYS.map(d=>`<th>${d} ${wkMD(wkDayDate(week,d))}<small>${rows.filter(r=>(r.work_days||[]).includes(d)).length}건 · ${wkPeopleCount(rows,d)}명</small></th>`).join("")}</tr>`;
   groups.forEach(g=>{
@@ -7861,7 +7990,7 @@ function wkScheduleTableHtml(rows,week){
     html+=`<tr class="sh"><td colspan="7">■ ${escapeHtml(g.title)} — 계획 ${glist.length}건 · ${wkPeopleCount(glist)}명</td></tr>`;
     g.members.forEach(m=>{const list=find(m.name);html+=`<tr><td class="who">${escapeHtml(m.name)}${m.role?`<small>${escapeHtml(m.role)}</small>`:""}<small>${list.length?`${list.length}건`:"미등록"}</small></td>${WEEK_DAYS.map(d=>cell(list,d)).join("")}</tr>`});
   });
-  html+=`<tr class="tot"><td class="who">등록 인원</td>${WEEK_DAYS.map(d=>{const named=wkNamedSet(rows,d);let inR=0;named.forEach(k=>{if(roster.has(k))inR++});return `<td>${roster.size?`${inR} / ${roster.size}명`:`${wkPeopleCount(rows,d)}명`}</td>`}).join("")}</tr>`;
+  html+=`<tr class="tot"><td class="who">배치 인원</td>${WEEK_DAYS.map(d=>{const g=wkDayGap(rows,d);return `<td>${g?`${g.planned} / ${g.total}명<br><span class="wk-gap${g.gap<0?" over":g.gap===0?" full":""}">${wkGapLabel(g)}</span>`:`${wkPeopleCount(rows,d)}명`}</td>`}).join("")}</tr>`;
   return html+"</table></div>";
 }
 
@@ -7949,7 +8078,39 @@ function exWeeklySvg(weekly){
     g+=`<text x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle">${aiMD(w.week)} 주</text>`});
   return `<svg class="ex-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="주별 계획 대비 실적 연인원">${g}</svg>`;
 }
-function execRenderAll(st,d,pr){
+/* 인원별 작업 분석(표): 작업 분류(결선 · 포설 · 설치 · 바인딩 · 화기 · 검사 · 시운전·A/S)별 투입 공수 */
+const EX_CATS=["결선","포설","설치","바인딩","화기","검사","시운전·A/S","기타"];
+var exPeopleSort="md",exPeopleDir=-1,exPeopleLack="";
+function exPeopleRows(pw){
+  const map=new Map();(pw.people||[]).forEach(p=>map.set(personKey(p.name),{...p,cats:p.cats||{}}));
+  (typeof weeklyProdMembers!=="undefined"?weeklyProdMembers:[]).forEach(m=>{const k=personKey(m.name);if(!map.has(k))map.set(k,{name:m.name,title:m.title||"",md:0,days:0,ships:0,recs:0,cats:{}});else if(!map.get(k).title)map.get(k).title=m.title||""});
+  return [...map.values()].map(p=>{const top=EX_CATS.filter(c=>Number(p.cats[c])>0).sort((a,b)=>p.cats[b]-p.cats[a]);return {...p,md:Number(p.md)||0,top:top[0]||"",none:EX_CATS.filter(c=>c!=="기타"&&!(Number(p.cats[c])>0))}});
+}
+function exPeopleHtml(pw){
+  if(!pw)return `<div class="ex-card"><h3>인원별 작업 분석</h3><div class="ex-empty">DATA 를 불러오지 못했습니다.</div></div>`;
+  const rows=exPeopleRows(pw),cats=EX_CATS.filter(c=>c!=="기타"||rows.some(r=>Number(r.cats[c])>0));
+  const colMax=Object.fromEntries(cats.map(c=>[c,Math.max(0.01,...rows.map(r=>Number(r.cats[c])||0))]));
+  const sum=c=>rows.reduce((a,r)=>a+(Number(r.cats[c])||0),0);
+  const tint=(v,max)=>v>0?`background:rgba(37,125,224,${(0.08+0.37*Math.min(1,v/max)).toFixed(2)})`:"";
+  /* ① 작업별 인원 현황 */
+  let h=`<div class="ex-card"><h3>작업별 투입 · 인원 현황</h3><div class="sub">${aiMD(pw.from)} ~ ${aiMD(pw.to)} 일일작업 기준. 공수 = 1명 하루 1(하루에 여러 작업이면 작업 수로 나눔). '해 본 사람'은 그 작업에 한 번이라도 이름이 올라간 사람, '많이 한 사람'은 공수가 큰 순서입니다. 작업 이름을 누르면 그 작업이 부족한 사람을 아래 표에서 봅니다.</div>
+    <div class="ex-tw"><table class="ex-tbl"><tr><th class="l">작업</th><th>투입 공수</th><th>해 본 사람</th><th>안 해 본 사람</th><th>조금만 해 봄<br>(1공수 미만)</th><th class="l">많이 한 사람</th></tr>${cats.map(c=>{
+      const did=rows.filter(r=>Number(r.cats[c])>0),few=did.filter(r=>r.cats[c]<1),top=[...did].sort((a,b)=>b.cats[c]-a.cats[c]).slice(0,3);
+      return `<tr><td class="l"><button type="button" class="ex-lk${exPeopleLack===c?" on":""}" data-ex-lack="${c}">${c}</button></td><td><b>${exNum(sum(c))}</b></td><td>${did.length}명</td><td>${rows.length-did.length}명</td><td>${few.length}명</td><td class="l s">${top.map(r=>`${escapeHtml(r.name)} ${exNum(r.cats[c])}`).join(" · ")||"-"}</td></tr>`}).join("")}</table></div></div>`;
+  /* ② 인원별 표 */
+  let list=rows;
+  if(exPeopleLack)list=rows.filter(r=>!(Number(r.cats[exPeopleLack])>=1));
+  const key=exPeopleSort,val=r=>key==="md"?r.md:key==="name"?0:(Number(r.cats[key])||0);
+  list=[...list].sort((a,b)=>key==="name"?a.name.localeCompare(b.name,"ko")*exPeopleDir:(val(a)-val(b))*exPeopleDir||b.md-a.md||a.name.localeCompare(b.name,"ko"));
+  const th=(k,t,cls="")=>`<th class="${cls}"><button type="button" class="ex-sort${exPeopleSort===k?" on":""}" data-ex-sort="${k}">${t}${exPeopleSort===k?(exPeopleDir<0?" ▼":" ▲"):""}</button></th>`;
+  const lackNote=exPeopleLack?`<div class="ex-lack"><b>${exPeopleLack}</b> 작업을 안 해 봤거나 1공수 미만인 사람 <b>${list.length}명</b>입니다(전체 ${rows.length}명 중). 합계 공수가 큰 사람일수록 다른 작업 경험은 많은데 ${exPeopleLack}만 부족한 사람입니다. <button type="button" class="ex-lk" data-ex-lack="">전체 보기</button></div>`:"";
+  h+=`<div class="ex-card"><h3>인원별 작업 투입표 (${rows.length}명)</h3><div class="sub">칸의 숫자 = 그 사람이 그 작업에 투입된 공수(파란색이 진할수록 많음, '-' = 한 번도 안 함). 제목을 누르면 많은 순 · 적은 순으로 정렬됩니다. '주 작업'은 가장 많이 한 작업, '안 해 본 작업'은 채워야 할 부분입니다.</div>
+    <div class="ex-pfilter"><span class="ex-pf-l">부족한 사람 보기:</span>${cats.filter(c=>c!=="기타").map(c=>`<button type="button" data-ex-lack="${c}" class="${exPeopleLack===c?"on":""}">${c}</button>`).join("")}${exPeopleLack?`<button type="button" data-ex-lack="">전체</button>`:""}</div>${lackNote}
+    <div class="ex-tw tall"><table class="ex-tbl people"><tr>${th("name","이름","l")}${cats.map(c=>th(c,c)).join("")}${th("md","합계")}<th class="l">주 작업</th><th class="l">안 해 본 작업</th></tr>${list.map(r=>
+      `<tr><td class="l n">${escapeHtml(r.name)}<small>${escapeHtml(r.title||"")}</small></td>${cats.map(c=>{const v=Number(r.cats[c])||0;return `<td style="${tint(v,colMax[c])}"${exPeopleLack===c?' class="hl"':""}>${v>0?exNum(v,v<1?2:1):"-"}</td>`}).join("")}<td><b>${r.md>0?exNum(r.md):"-"}</b><small>${r.days||0}일</small></td><td class="l">${r.top?`<b>${r.top}</b>`:"기록 없음"}</td><td class="l s">${r.md>0?(r.none.join(" · ")||"없음"):"전체"}</td></tr>`).join("")||`<tr><td colspan="${cats.length+4}" class="l">해당하는 사람이 없습니다.</td></tr>`}</table></div></div>`;
+  return h;
+}
+function execRenderAll(st,d,pr,pw){
   const live=st.filter(x=>x.total);const T=live.reduce((a,x)=>a+x.total,0),D=live.reduce((a,x)=>a+x.done,0),left=live.reduce((a,x)=>a+x.left,0);
   const avg=T?live.reduce((a,x)=>a+x.avg*x.total,0)/T:0;
   const lastDay=[...(d.daily||[])].reverse().find(x=>x.people>0);
@@ -7959,6 +8120,7 @@ function execRenderAll(st,d,pr){
   const wk=d.weekly||[];
   h+=`<div class="ex-card"><h3>주별 계획 대비 실적 (연인원)</h3><div class="sub">연인원 = 요일마다 투입 인원을 더한 값. 계획은 주간계획, 실적은 일일작업 등록 기준입니다. 이번 주는 아직 진행 중입니다.</div><div class="ex-leg"><span>계획</span><span class="o">실적</span></div>${exWeeklySvg(wk)}</div>`;
   h+=`<div class="ex-card"><h3>하루 투입 인원 (최근 30일)</h3><div class="sub">일일작업에 이름이 올라간 인원(같은 사람은 1명). 막대에 손을 대면 날짜와 건수가 나옵니다.</div>${exDailySvg(d.daily||[])}</div>`;
+  h+=exPeopleHtml(pw);
   const started=live.filter(x=>x.started).sort((a,b)=>b.avg-a.avg);
   h+=`<div class="ex-card"><h3>호선별 공정률</h3><div class="sub">작업이 시작된 ${started.length}개 호선(전체 ${live.length}개 중). 공정률이 높은 순서입니다.</div>`+exRows(started.map(x=>({label:`${escapeHtml(x.no)} <small>${escapeHtml(x.type)}</small>`,value:x.avg,text:`${exNum(x.avg)}% <small>${x.done}/${x.total}</small>`,title:`${x.no}호선 · 완료 ${x.done}/${x.total}건 · 미비 ${x.left}건`})),100)+`</div>`;
   const leftTop=started.filter(x=>x.left).sort((a,b)=>b.left-a.left).slice(0,10),lm=Math.max(1,...leftTop.map(x=>x.left));
@@ -7978,19 +8140,204 @@ async function showExec(tab="eff",push=true){
   try{
     if(!execState.data||Date.now()-execState.at>120000){
       status.textContent="DATA 를 모으는 중…";box.innerHTML="";
-      const [ships,dr,pr]=await Promise.all([aiShips(),supabase.rpc("exec_dashboard_data"),aiPriority().catch(()=>[])]);
+      if(typeof wkProdLoad==="function")await wkProdLoad();
+      const [ships,dr,pr,pwr]=await Promise.all([aiShips(),supabase.rpc("exec_dashboard_data"),aiPriority().catch(()=>[]),supabase.rpc("exec_people_work")]);
       if(dr.error)throw dr.error;
-      execState.data={st:exShipStats(ships),d:dr.data||{},pr};execState.at=Date.now();
+      execState.data={st:exShipStats(ships),d:dr.data||{},pr,pw:pwr.error?null:pwr.data};execState.at=Date.now();
     }
     if($("execApp").classList.contains("hidden")||execState.tab!==tab)return;
     status.textContent=`${aiMD(localToday())} 기준`;
-    box.innerHTML=tab==="eff"?execRenderEff(execState.data.st):execRenderAll(execState.data.st,execState.data.d,execState.data.pr);
+    box.innerHTML=tab==="eff"?execRenderEff(execState.data.st):execRenderAll(execState.data.st,execState.data.d,execState.data.pr,execState.data.pw);
+    const redo=()=>{const y=window.scrollY;showExec("all",false).then(()=>window.scrollTo(0,y))};
+    box.querySelectorAll("[data-ex-sort]").forEach(b=>b.onclick=()=>{const k=b.dataset.exSort;if(exPeopleSort===k)exPeopleDir=-exPeopleDir;else{exPeopleSort=k;exPeopleDir=k==="name"?1:-1}redo()});
+    box.querySelectorAll("[data-ex-lack]").forEach(b=>b.onclick=()=>{exPeopleLack=b.dataset.exLack===exPeopleLack?"":b.dataset.exLack;if(exPeopleLack){exPeopleSort="md";exPeopleDir=-1}redo()});
   }catch(e){status.textContent="불러오지 못했습니다: "+(e?.message||e)}
 }
 $("openExecEffBtn").onclick=()=>showExec("eff");
 $("openExecAllBtn").onclick=()=>showExec("all");
 $("execTabEff").onclick=()=>showExec("eff");
 $("execTabAll").onclick=()=>showExec("all");
+
+
+/* 확인요청 등록: 자주 쓰는 내용 버튼 → '확인 필요한 내용'에 바로 적힘(이미 적은 글이 있으면 다음 줄에 덧붙임, 같은 문장은 한 번만) (12-03) */
+$("reqQuick").onclick=e=>{
+  const b=e.target.closest("[data-req-quick]");if(!b)return;
+  const ta=$("reqContent"),t=b.dataset.reqQuick,cur=ta.value.replace(/\s+$/,"");
+  if(cur.split("\n").some(l=>l.trim()===t)){ta.focus();return}
+  ta.value=cur?cur+"\n"+t:t;ta.dispatchEvent(new Event("input",{bubbles:true}));ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);
+};
+
+
+/* ===== 우선작업순위: 최긴급 · 긴급 항목의 반영 여부 (2026-12-03) =====
+   · 주간계획: 이번 주 · 다음 주 계획에 그 호선(PE 블록은 그 블록 구역)이 있는지.
+   · 생산통합지표: 그 호선 STAGE(PE 블록은 그 블록 구역) 작업에 일일작업 실적이 있는지 · 공정률.
+   · 읽기만 한다. 카드 내용 · 버튼은 그대로 두고 아래에 한 줄만 덧붙인다. */
+var prRefData={at:0,plans:null,ships:null,loading:null};
+async function prRefLoad(){
+  if(prRefData.plans&&Date.now()-prRefData.at<120000)return prRefData;
+  if(prRefData.loading)return prRefData.loading;
+  prRefData.loading=(async()=>{
+    const w0=wkThis(),w1=wkAdd(w0,7);
+    const [pl,ships]=await Promise.all([fetchAllRows(()=>supabase.from(WEEKLY_TABLE).select("id,week_start,ship_no,stage,area,work_days,author_name").in("week_start",[w0,w1]).order("id",{ascending:true})),aiShips().catch(()=>[])]);
+    prRefData.plans=pl.error?[]:(pl.data||[]);prRefData.ships=ships||[];prRefData.at=Date.now();prRefData.w0=w0;prRefData.w1=w1;prRefData.loading=null;return prRefData;
+  })();
+  return prRefData.loading;
+}
+function prRefHtml(d,shipNo,block,stageName){
+  const sk=productionNormalize(shipNo),bk=block?productionNormalize(block):"";
+  const plans=d.plans.filter(p=>productionNormalize(p.ship_no)===sk&&(bk?productionNormalize(p.area)===bk:(!stageName||productionNormalize(p.stage)===productionNormalize(stageName))));
+  const n0=plans.filter(p=>String(p.week_start).slice(0,10)===d.w0).length,n1=plans.length-n0;
+  const who=[...new Set(plans.map(p=>normalizeName(p.author_name)).filter(Boolean))];
+  const wk=plans.length?`<span title="${escapeHtml(who.join(", "))}">주간계획 ✔ ${[n0?`이번 주 ${n0}건`:"",n1?`다음 주 ${n1}건`:""].filter(Boolean).join(" · ")}${who.length?` (${escapeHtml(who.slice(0,2).join(" · "))}${who.length>2?" 외":""})`:""}</span>`:`<span class="no">주간계획 ✖ 이번 주 · 다음 주 계획 없음</span>`;
+  const ship=d.ships.find(x=>productionNormalize(x.ship_no)===sk);
+  let items=[];
+  if(ship)ship.stages.forEach(st=>{if(bk){st.items.forEach(it=>{if(productionNormalize(it.area)===bk)items.push(it)})}else if(!stageName||productionNormalize(st.name)===productionNormalize(stageName))st.items.forEach(it=>items.push(it))});
+  let dash;
+  if(!ship||!items.length)dash=`<span class="na">생산통합지표 – 작업 목록에 ${bk?"이 블록이":"이 STAGE 가"} 없음</span>`;
+  else{const stt=productionItemsStats(items),started=items.some(it=>!it.norate&&!it.excluded&&(it.progress||0)>0);
+    dash=started?`<span>생산통합지표 ✔ 공정률 ${productionPercentLabel(stt.avg)} (완료 ${stt.done}/${stt.total}건)</span>`:`<span class="no">생산통합지표 ✖ 실적 없음 (작업 ${stt.total}건 · 0%)</span>`}
+  return `<div class="pr-ref">${wk}${dash}</div>`;
+}
+async function prRefDecorate(){
+  const box=$("priorityList");if(!box)return;
+  const cards=[...box.querySelectorAll(".pr-card.g1,.pr-card.g2,.pr-ms.g1,.pr-ms.g2")].filter(c=>!c.querySelector(".pr-ref"));
+  if(!cards.length)return;
+  let d;try{d=await prRefLoad()}catch(e){return}
+  cards.forEach(c=>{
+    if(!c.isConnected||c.querySelector(".pr-ref"))return;
+    let html="";
+    if(c.classList.contains("pr-card")){const r=prRows.find(x=>String(x.id)===c.dataset.id);if(!r)return;html=prRefHtml(d,r.ship_no,r.block,"")}
+    else{const stage=c.querySelector(".pr-stage")?.textContent.trim()||"";html=prRefHtml(d,c.dataset.ms,"",stage)}
+    const anchor=c.querySelector(".pr-card-dates,.pr-ms-next");
+    if(anchor)anchor.insertAdjacentHTML("afterend",html);else c.insertAdjacentHTML("beforeend",html);
+  });
+  const note=$("priorityWindowNote");
+  if(note&&!note.dataset.ref){note.dataset.ref="1"}
+  if(note&&!/반영 여부/.test(note.textContent))note.textContent+=" · 최긴급 · 긴급은 주간계획(이번 주 · 다음 주)과 생산통합지표 반영 여부를 함께 표시";
+}
+{const o=renderPriority;renderPriority=function(){const r=o.apply(this,arguments);prRefDecorate();return r}}
+
+
+/* ===== 주간계획 대비 실투입 · 미입력 · 일괄 등록 경고 (2026-12-03) =====
+   · 계획(주간계획)과 실적(일일작업)을 같은 작업(호선 · STAGE · 구역 · 작업구분 · 작업방식) · 같은 날짜로 맞춰 본다. 읽기만 한다.
+   · 미입력 = 그날 주간계획을 올린 반장인데 그 날짜 일일작업 등록이 한 건도 없는 경우(지난 날만).
+   · 일괄 등록 경고 = 일일작업을 등록할 때 한 사람이 하루 8개가 넘는 작업에 올라가거나, 2일 넘게 지난 날짜로 올릴 때 확인 창. */
+const BULK_LIMIT=8;
+/* 전체 명단 · 계획 대비 실적 표는 공정팀 · 소장 · 대표만 본다(DB: is_gap_viewer). 직/반장 본인은 자기 것만. */
+var gapView={uid:"",ok:false};
+async function gapViewCheck(){const id=currentUserId||"";if(gapView.uid===id)return gapView.ok;let ok=false;try{const {data,error}=await supabase.rpc("is_gap_viewer");ok=!error&&data===true}catch(e){}
+  if(id===(currentUserId||""))gapView={uid:id,ok};return ok}
+const gapViewOk=()=>gapView.uid===(currentUserId||"")&&gapView.ok;
+var wkActual={week:"",rows:[]};
+const wkKey=r=>[r.ship_no,r.stage,r.area,r.work_type,r.work_method].map(x=>productionNormalize(x)).join("|");
+const wkWorkLabel=r=>`${r.ship_no||""} ${r.area||""} · ${[r.work_type,r.work_method].filter(Boolean).join(" ")}`;
+async function wkActualLoad(week){
+  try{
+    const {data,error}=await fetchAllRows(()=>supabase.from("production_schedules").select("id,work_date,ship_no,stage,area,work_type,work_method,worker_names,manpower,batch_id,author_name,is_baseline").gte("work_date",week).lte("work_date",wkAdd(week,5)).order("id",{ascending:true}));
+    wkActual={week,rows:error?[]:(data||[]).filter(r=>!r.is_baseline)};
+  }catch(e){wkActual={week,rows:[]}}
+}
+function wkDayCompare(rows,week,day){
+  const date=wkDayDate(week,day),today=localToday(),plans=rows.filter(r=>(r.work_days||[]).includes(day)),acts=wkActual.week===week?wkActual.rows.filter(r=>productionDateOnly(r.work_date)===date):[];
+  const pk=new Map();plans.forEach(r=>{const k=wkKey(r);if(!pk.has(k))pk.set(k,r)});
+  const ak=new Map();acts.forEach(r=>{const k=wkKey(r);if(!ak.has(k))ak.set(k,r)});
+  const done=[...pk.keys()].filter(k=>ak.has(k)),notDone=[...pk.entries()].filter(([k])=>!ak.has(k)).map(([,r])=>r),extra=[...ak.entries()].filter(([k])=>!pk.has(k)).map(([,r])=>r);
+  const np=wkNamedSet(plans,day),na=new Set();acts.forEach(r=>(r.worker_names||[]).filter(Boolean).forEach(x=>na.add(personKey(x))));
+  const nameOf=new Map();[...plans,...acts].forEach(r=>(r.worker_names||[]).filter(Boolean).forEach(x=>nameOf.set(personKey(x),normalizeName(x))));
+  const absent=[...np].filter(k=>!na.has(k)).map(k=>nameOf.get(k)),unplanned=[...na].filter(k=>!np.has(k)).map(k=>nameOf.get(k));
+  const pAuthors=[...new Set(plans.map(wkWho))],aAuthors=new Set(acts.map(r=>normalizeName(r.author_name)));
+  const missing=pAuthors.filter(a=>!aAuthors.has(a)&&!plans.some(r=>wkWho(r)===a&&ak.has(wkKey(r))));
+  return {date,future:date>today,isToday:date===today,plans,acts,planN:pk.size,doneN:done.length,notDone,extra,np:np.size,na:na.size,absent,unplanned,missing};
+}
+function wkGapHtml(rows,week,day){
+  if(wkActual.week!==week||!gapViewOk())return "";
+  const all=WEEK_DAYS.map(d=>[d,wkDayCompare(rows,week,d)]);
+  if(!all.some(([,c])=>!c.future&&(c.planN||c.acts.length)))return "";
+  let h=`<div class="wk-gapcard"><h4>계획 대비 실적 (주간계획 ↔ 일일작업)</h4><div class="sub">같은 작업(호선 · 구역 · 작업구분 · 작업방식)을 같은 날짜로 맞춰 봅니다. 실행 = 계획한 작업 중 그날 일일작업이 등록된 것 · 미실행 = 계획했는데 실적이 없는 것 · 계획 외 = 계획에 없던 작업. 요일 버튼을 누르면 그날의 자세한 내용이 나옵니다.</div>
+    <div class="wk-gt-wrap"><table class="wk-gt"><tr><th class="l">요일</th><th>계획 작업</th><th>실행</th><th>미실행</th><th>계획 외</th><th>계획 인원</th><th>실투입</th><th class="l">일일작업 미입력 반장</th></tr>${all.map(([d,c])=>{
+      if(c.future)return `<tr class="fut"><td class="l">${d} ${wkMD(c.date)}</td><td>${c.planN}</td><td colspan="3">예정</td><td>${c.np}</td><td>-</td><td class="l">-</td></tr>`;
+      const diff=c.na-c.np;
+      return `<tr><td class="l"><b>${d} ${wkMD(c.date)}</b>${c.isToday?" (오늘)":""}</td><td>${c.planN}</td><td><b class="ok">${c.doneN}</b></td><td>${c.isToday?`${c.notDone.length} <small>(진행 중)</small>`:c.notDone.length?`<b class="bad">${c.notDone.length}</b>`:"0"}</td><td>${c.extra.length}</td><td>${c.np}명</td><td>${c.na}명${c.np?` (${diff>0?"+":""}${diff})`:""}</td><td class="l w">${c.missing.length?(c.isToday?`아직 없음: ${escapeHtml(c.missing.join(", "))}`:`<b class="bad">${escapeHtml(c.missing.join(", "))}</b>`):(c.planN?"없음":"-")}</td></tr>`}).join("")}</table></div>`;
+  if(day){
+    const c=wkDayCompare(rows,week,day);
+    if(c.future)h+=`<div class="wk-gd">${day}요일 ${wkMD(c.date)}은 아직 오지 않은 날입니다.</div>`;
+    else{
+      if(c.missing.length&&!c.isToday)h+=`<div class="wk-gd bad"><h5>일일작업 미입력 반장 ${c.missing.length}명</h5>${escapeHtml(c.missing.join(", "))} — 주간계획은 올렸는데 ${wkMD(c.date)}에 계획한 작업의 일일작업 등록이 한 건도 없습니다.</div>`;
+      const byWho=new Map();c.notDone.forEach(r=>{const w=wkWho(r);if(!byWho.has(w))byWho.set(w,[]);byWho.get(w).push(r)});
+      h+=`<div class="wk-gd${c.notDone.length?" bad":""}"><h5>미실행 계획 ${c.notDone.length}건</h5>${c.notDone.length?[...byWho].map(([w,l])=>`<div class="it"><b>${escapeHtml(w)}</b> ${l.length}건 — ${l.slice(0,8).map(r=>escapeHtml(wkWorkLabel(r))).join(" / ")}${l.length>8?` 외 ${l.length-8}건`:""}</div>`).join(""):"계획한 작업은 모두 실적이 등록됐습니다."}</div>`;
+      h+=`<div class="wk-gd"><h5>계획 외 실적 ${c.extra.length}건</h5>${c.extra.length?c.extra.slice(0,12).map(r=>`<div class="it">${escapeHtml(wkWorkLabel(r))} <small>(${escapeHtml(normalizeName(r.author_name)||"-")})</small></div>`).join("")+(c.extra.length>12?`<div class="it">외 ${c.extra.length-12}건</div>`:""):"계획에 없던 작업은 없습니다."}</div>`;
+      h+=`<div class="wk-gd"><h5>인원 차이 — 계획 ${c.np}명 · 실투입 ${c.na}명</h5><div class="it"><b>계획했는데 실적에 없는 사람 ${c.absent.length}명</b>${c.absent.length?`: ${escapeHtml(c.absent.join(", "))}`:""}</div><div class="it"><b>계획 없이 투입된 사람 ${c.unplanned.length}명</b>${c.unplanned.length?`: ${escapeHtml(c.unplanned.join(", "))}`:""}</div></div>`;
+    }
+  }
+  return h+"</div>";
+}
+function wkCellActual(list,day,week){
+  if(wkActual.week!==week||!list.length)return "";
+  const date=wkDayDate(week,day),today=localToday();if(date>today)return "";
+  if(!gapViewOk()&&wkWho(list[0])!==normalizeName(currentUserName))return "";
+  const who=wkWho(list[0]),acts=wkActual.rows.filter(r=>productionDateOnly(r.work_date)===date),keys=new Set(acts.map(wkKey));
+  const mine=list.filter(r=>(r.work_days||[]).includes(day)),n=new Set(mine.map(wkKey).filter(k=>keys.has(k))).size||acts.filter(r=>normalizeName(r.author_name)===who).length;
+  if(!mine.length)return "";
+  if(n)return `<span class="c-act">실적 ${n}건</span>`;
+  return date<today?`<span class="c-miss">실적 미입력</span>`:"";
+}
+/* --- 홈: 일일작업 미입력 알림(본인 · 대표/관리자는 전체 반장) --- */
+var homeMissSeq=0;
+async function homeMissLoad(){
+  const box=$("homeMiss"),seq=++homeMissSeq;
+  if(!box)return;
+  if(isGuest||!currentUserId){box.classList.add("hidden");return}
+  try{
+    const today=localToday(),days=[];for(let i=1;i<=7&&days.length<3;i++){const d=wkAdd(today,-i);if(wkParse(d).getDay()!==0)days.push(d)}   /* 일요일 빼고 지난 3일 */
+    const weeks=[...new Set(days.map(d=>wkMonday(d)))];
+    const [pl,ac]=await Promise.all([fetchAllRows(()=>supabase.from(WEEKLY_TABLE).select("id,week_start,work_days,author_name,leader_name,ship_no,stage,area,work_type,work_method").in("week_start",weeks).order("id",{ascending:true})),
+      fetchAllRows(()=>supabase.from("production_schedules").select("id,work_date,author_name,is_baseline,ship_no,stage,area,work_type,work_method").gte("work_date",days[days.length-1]).lte("work_date",days[0]).order("id",{ascending:true}))]);
+    if(seq!==homeMissSeq||pl.error||ac.error)return;
+    const acts=(ac.data||[]).filter(r=>!r.is_baseline),me=normalizeName(currentUserName),boss=await gapViewCheck();
+    if(seq!==homeMissSeq)return;
+    const out=[];
+    days.forEach(d=>{
+      const dow=WK_DOW[wkParse(d).getDay()],wk=wkMonday(d);
+      const planned=new Map(),hit=new Set(),dayActs=acts.filter(r=>productionDateOnly(r.work_date)===d),keys=new Set(dayActs.map(wkKey));
+      (pl.data||[]).forEach(p=>{if(String(p.week_start).slice(0,10)===wk&&(p.work_days||[]).includes(dow)){const a=wkWho(p);if(a){planned.set(a,(planned.get(a)||0)+1);if(keys.has(wkKey(p)))hit.add(a)}}});
+      const did=new Set(dayActs.map(r=>normalizeName(r.author_name)));
+      const miss=[...planned.keys()].filter(a=>!did.has(a)&&!hit.has(a));
+      if(miss.length)out.push({d,dow,miss,planned});
+    });
+    const mine=out.filter(o=>o.miss.includes(me));
+    let h="";
+    if(mine.length)h+=`<b>⚠ 일일작업 미입력</b> — ${mine.map(o=>`${wkMD(o.d)}(${o.dow}) 계획 ${o.planned.get(me)}건`).join(" · ")}<small>주간계획은 올렸는데 그 날짜 일일작업 등록이 없습니다. 생산통합지표에서 등록해 주세요.</small><button type="button" id="homeMissGo">생산통합지표로 가기</button>`;
+    if(boss&&out.length)h+=`${h?"<br>":""}<b>일일작업 미입력 반장</b><small>지난 3일(일요일 제외) · 주간계획은 있는데 그날 계획한 작업의 등록이 한 건도 없는 반장</small>${out.map(o=>`· ${wkMD(o.d)}(${o.dow}) ${escapeHtml(o.miss.join(", "))}`).join("<br>")}`;
+    box.innerHTML=h;box.classList.toggle("hidden",!h);
+    const go=$("homeMissGo");if(go)go.onclick=()=>$("openProductionDashboardBtn").click();
+  }catch(e){box.classList.add("hidden")}
+}
+{const o=showHome;showHome=function(push=true){const r=o(push);homeMissLoad();return r}}
+/* --- 일일작업 등록: 일괄 등록 경고 --- */
+async function dailyBulkWarn(payload){
+  const rows=(Array.isArray(payload)?payload:[payload]).filter(r=>r&&r.work_date&&!r.is_baseline);if(!rows.length)return "";
+  const date=productionDateOnly(rows[0].work_date),today=localToday(),msgs=[];
+  const add=new Map(),nameOf=new Map();rows.forEach(r=>(r.worker_names||[]).filter(Boolean).forEach(x=>{const k=personKey(x);add.set(k,(add.get(k)||0)+1);nameOf.set(k,normalizeName(x))}));
+  if(add.size){
+    const {data}=await fetchAllRows(()=>supabase.from("production_schedules").select("id,worker_names,is_baseline").eq("work_date",date).order("id",{ascending:true}));
+    const cur=new Map();(data||[]).filter(r=>!r.is_baseline).forEach(r=>(r.worker_names||[]).filter(Boolean).forEach(x=>{const k=personKey(x);cur.set(k,(cur.get(k)||0)+1)}));
+    const over=[...add.keys()].map(k=>({name:nameOf.get(k),n:(cur.get(k)||0)+add.get(k)})).filter(x=>x.n>BULK_LIMIT).sort((a,b)=>b.n-a.n);
+    if(over.length)msgs.push(`${wkMD(date)} 하루에 한 사람이 ${BULK_LIMIT}개가 넘는 작업에 등록됩니다.\n${over.slice(0,6).map(x=>`· ${x.name} ${x.n}개 작업`).join("\n")}${over.length>6?`\n· 외 ${over.length-6}명`:""}\n한 사람의 하루 1공수가 작업 수만큼 나뉘어 능률 · 표준 공수가 실제와 달라집니다.`);
+  }
+  const gap=Math.round((wkParse(today)-wkParse(date))/86400000);
+  if(gap>=3)msgs.push(`작업일이 ${gap}일 전(${wkMD(date)})입니다.\n지난 날짜를 한꺼번에 올리면 그날그날의 인원 · 공정률이 정확하지 않습니다.`);
+  if(gap<0)msgs.push(`작업일이 오늘보다 뒤(${wkMD(date)})입니다. 날짜를 확인해 주세요.`);
+  return msgs.length?`⚠ 등록 전 확인\n\n${msgs.join("\n\n")}\n\n실제로 그날 한 작업이 맞으면 [확인], 다시 고치려면 [취소]를 누르세요.`:"";
+}
+{const prevFrom=supabase.from;
+ supabase.from=(t)=>{const q=prevFrom(t);if(t!=="production_schedules"||isGuest)return q;
+  return new Proxy(q,{get(o,k){
+    if(k==="insert")return (payload,...rest)=>{
+      const p=(async()=>{let w="";try{w=await dailyBulkWarn(payload)}catch(e){}
+        if(w&&!confirm(w))return {data:null,error:{message:"등록을 취소했습니다. 작업일과 투입 인원을 다시 확인해 주세요."}};
+        return await o.insert(payload,...rest)})();
+      return {then:(a,b)=>p.then(a,b),catch:f=>p.catch(f),finally:f=>p.finally(f)}};
+    const v=o[k];return typeof v==="function"?v.bind(o):v}})};}
 
 initialize();
 </script>
