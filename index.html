@@ -823,6 +823,94 @@ body.guest-mode [data-mat-photo-del]{display:none!important}
 .ai-ans-body .ai-go-t{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 .ai-ans-body .ai-go-tag{flex:0 0 auto;padding:3px 8px;border-radius:999px;background:#1b3a5c;color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
 .ai-ans-tip{display:block;margin:6px 0 2px;color:#5b6b7b;font-size:12px}
+/* 표준 공수 · 능률 (12-03) */
+.pw-std{margin-top:5px;font-size:12px;font-weight:700;color:#3b4e66;line-height:1.5}
+.pw-std.none{color:#8a9199;font-weight:600}
+.std-g{color:#1d6b38;font-weight:800}.std-o{color:#b36b00;font-weight:800}.std-b{color:#a32626;font-weight:800}
+.std-tag{display:inline-block;padding:0 7px;border-radius:999px;font-size:11px;font-weight:800;vertical-align:1px}
+.std-tag.k1{background:#e7f6ec;color:#1d6b38}.std-tag.k2{background:#fff4e0;color:#8a5a00}.std-tag.k3{background:#e4eef8;color:#16324f}
+.production-major-eff{margin-top:4px;font-size:13px;font-weight:700;color:#3b4e66}
+.std-open-btn{width:auto;margin:8px 0 0;padding:8px 14px;font-size:14px;font-weight:800;border-radius:8px;border:1px solid #b9c7d6;background:#fff;color:#1b3a5c}
+.std-panel{margin-top:8px;padding:10px;border:1px solid #d5dee8;border-radius:10px;background:#fff}
+.std-panel-hint{font-size:12px;color:#5b6b7b;line-height:1.5;margin-bottom:8px}
+.std-scroll{overflow-x:auto}
+.std-table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+.std-table th{background:#1b3a5c;color:#fff;padding:6px 7px;text-align:left;white-space:nowrap}
+.std-table td{padding:5px 7px;border:0;border-bottom:1px solid #e6ecf2;vertical-align:top;text-align:left;height:auto;line-height:1.4}
+.std-table td.r,.std-table th.r{text-align:right;white-space:nowrap}
+.std-table td.basis{color:#5b6b7b;font-size:12px}
+.ai-more{background:#eef4ff;border-color:#9db8e8;color:#1b3a5c}
+.ai-more:disabled{opacity:.5}
+/* 비밀번호 변경 (12-03) */
+.pw-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+.pw-open{width:auto;margin:0;padding:6px 12px;font-size:13px;font-weight:800;border-radius:8px;border:1px solid #b9c7d6;background:#fff;color:#1b3a5c}
+.pw-warn{margin:8px 0 2px;padding:10px 12px;border:1px solid #f0c674;border-radius:10px;background:#fff8e6;color:#7a4d00;font-size:14px;font-weight:700;line-height:1.5;text-align:left}
+.pw-warn button{width:auto;margin:6px 0 0;padding:7px 14px;font-size:14px;font-weight:800;border-radius:8px;border:0;background:#b36b00;color:#fff}
+.pw-mask{position:fixed;inset:0;z-index:99990;background:rgba(15,25,40,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.pw-box{width:100%;max-width:380px;background:#fff;border-radius:14px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.pw-box h3{margin:0 0 6px;font-size:19px;color:#16324f}
+.pw-box p{margin:0 0 12px;font-size:13px;color:#5b6b7b;line-height:1.5}
+.pw-box label{display:block;margin-top:10px;font-size:14px;font-weight:800;color:#222}
+.pw-box input{width:100%;box-sizing:border-box;margin-top:4px;padding:11px 12px;font-size:16px;border:1px solid #b9c7d6;border-radius:8px}
+.pw-msg{min-height:20px;margin-top:10px;font-size:14px;font-weight:700;color:#a32626}
+.pw-msg.ok{color:#1d6b38}
+.pw-btns{display:flex;gap:8px;margin-top:8px}
+.pw-btns button{flex:1;margin:0;padding:12px;font-size:15px;font-weight:800;border-radius:8px;border:0}
+.pw-btns .go{background:#1b3a5c;color:#fff}.pw-btns .later{background:#e9edf2;color:#33485e}
+body.guest-mode #pwRow,body.guest-mode #pwWarn{display:none!important}
+/* 주간계획 목록: 요일 인원 · 스케줄 표 (12-03) */
+.wk-d .p{font-size:11px;font-weight:900;color:#1d6b38}.wk-d.on .p{color:#b9f0cd}
+.wk-sum small.reg{color:#1d6b38}
+.wk-tbl-t{margin-top:12px;font-size:15px;font-weight:900;color:#16324f}
+.wk-tbl-s{font-size:12px;color:#64748b;margin:2px 0 6px}
+.wk-tbl-wrap{overflow-x:auto;border:1px solid #cfd8df;border-radius:10px}
+.wk-tbl{border-collapse:collapse;width:100%;min-width:860px;font-size:12px;table-layout:fixed}
+.wk-tbl th,.wk-tbl td{border:1px solid #dbe2e8;padding:5px 6px;vertical-align:top;text-align:left;height:auto;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.wk-tbl th{background:#16324f;color:#fff;text-align:center;font-size:13px}
+.wk-tbl th small{display:block;font-size:11px;font-weight:700;color:#c9d6e3}
+.wk-tbl th.who,.wk-tbl td.who{width:74px;text-align:center;font-weight:900;color:#16324f;background:#f1f5f9;position:sticky;left:0}
+.wk-tbl th.who{background:#16324f;color:#fff}
+.wk-tbl td.who small{display:block;font-size:10px;font-weight:700;color:#64748b}
+.wk-tbl tr.sh td{background:#e4eef8;color:#16324f;font-weight:900;font-size:13px;text-align:left}
+.wk-tbl td.none{color:#b0b8c1;text-align:center}
+.wk-tbl .c-h{font-weight:900;color:#1d6b38;font-size:11px;margin-bottom:2px}
+.wk-tbl .c-l{padding:1px 0;border-top:1px dotted #e2e8f0}
+.wk-tbl .c-l b{color:#16324f}
+.wk-tbl tr.tot td{background:#f7f9fb;font-weight:900;text-align:center;color:#16324f}
+/* 5. 종합 분석(대표 전용) (12-03) */
+.module-exec{background:#16324f;color:#fff;border-color:#16324f}.module-exec .module-sub{color:#c9d6e3}
+.ex-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px}
+.ex-tabs button{margin:0;padding:11px;font-size:15px;font-weight:900;border-radius:9px;border:1px solid #cfd8df;background:#fff;color:#33485e}
+.ex-tabs button.on{background:#16324f;border-color:#16324f;color:#fff}
+.ex-note{font-size:12px;color:#666;line-height:1.5;margin:4px 0 10px}
+.ex-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.ex-kpi div{padding:9px 10px;border:1px solid #dbe2e8;border-radius:10px;background:#fff;font-size:12px;color:#666}
+.ex-kpi b{display:block;margin-top:2px;font-size:21px;color:#191919}.ex-kpi small{display:block;font-size:11px;color:#666}
+.ex-card{background:#fff;border:1px solid #dbe2e8;border-radius:12px;padding:12px;margin-bottom:12px}
+.ex-card h3{margin:0 0 2px;font-size:16px;color:#191919}.ex-card .sub{font-size:12px;color:#666;margin-bottom:8px;line-height:1.45}
+.ex-row{display:grid;grid-template-columns:86px minmax(0,1fr) 108px;gap:8px;align-items:center;padding:3px 0;font-size:13px;color:#191919}
+.ex-row .l{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-row .l small{font-weight:600;color:#666}
+.ex-row .t{position:relative;height:14px}
+.ex-row .t i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:#257de0;min-width:2px}
+.ex-row .t u{position:absolute;top:-2px;bottom:-2px;width:1px;background:#191919;opacity:.35}
+.ex-row .v{font-weight:800;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ex-row .v small{font-weight:600;color:#666}
+.ex-row.wide{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 96px}
+.ex-st{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#191919}
+.ex-st::before{content:"";width:8px;height:8px;border-radius:50%;background:#999}
+.ex-st.g::before{background:#0aac23}.ex-st.w::before{background:#fbb315}.ex-st.c::before{background:#dc3c3d}
+.ex-leg{display:flex;gap:12px;font-size:12px;color:#191919;margin-bottom:6px}.ex-leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;background:#257de0}.ex-leg span.o::before{background:#f47230}
+.ex-svg{width:100%;height:auto;display:block}
+.ex-svg text{font-family:inherit;fill:#666;font-size:10px}
+.ex-svg .bar{fill:#257de0}.ex-svg .bar.o{fill:#f47230}.ex-svg .bar:hover{opacity:.75}
+.ex-svg .ax{stroke:#dbe2e8;stroke-width:1}
+.ex-svg text.val{fill:#191919;font-weight:700}
+.ex-grade{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.ex-grade div{padding:8px 4px;border:1px solid #dbe2e8;border-radius:9px;text-align:center;font-size:12px;color:#191919;font-weight:800}
+.ex-grade b{display:block;font-size:20px}
+.ex-empty{padding:14px;text-align:center;color:#666;font-size:13px}
+@media(max-width:720px){.ex-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.ex-row{grid-template-columns:70px minmax(0,1fr) 92px;font-size:12px}.ex-row.wide{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) 84px}.ex-grade{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -838,6 +926,10 @@ body.guest-mode [data-mat-photo-del]{display:none!important}
 
     <label>비밀번호</label>
     <input id="loginPassword" type="password" autocomplete="current-password" placeholder="사번">
+    <div id="signupTitleBox" class="hidden">
+      <label>직책</label>
+      <select id="signupTitle"><option value="" selected>직책을 고르세요</option><optgroup label="생산직"><option>기사</option><option>기감</option><option>반원</option><option>부반장</option><option>반장</option><option>직장</option><option>소장</option></optgroup><optgroup label="관리직"><option>사원</option><option>대리</option><option>과장</option><option>차장</option><option>팀장</option><option>부장</option><option>이사</option><option>대표</option></optgroup></select>
+    </div>
 
     <div id="loginActions" class="auth-actions">
       <button id="loginBtn" class="primary" style="margin-top:0">로그인</button>
@@ -889,6 +981,8 @@ body.guest-mode [data-mat-photo-del]{display:none!important}
     <div class="home-title">HWDK 작업관리 시스템</div>
     <div class="home-subtitle">업무 메뉴</div>
     <div id="homeUser" class="home-user"></div>
+    <div id="pwRow" class="pw-row"><button id="pwOpenBtn" class="pw-open" type="button">🔑 비밀번호 변경</button></div>
+    <div id="pwWarn" class="pw-warn hidden">⚠ 지금 초기 비밀번호(사번)를 쓰고 있습니다. 다른 사람이 내 이름으로 들어오지 못하게 비밀번호를 바꿔 주세요.<br><button id="pwWarnBtn" type="button">지금 비밀번호 바꾸기</button></div>
     <div id="aiAsk" class="ai-ask">
       <div class="ai-ask-head"><span class="ai-ask-title">🤖 AI 질문하기</span><span class="ai-ask-sub">앱에 등록된 DATA로만 답합니다</span></div>
       <div class="ai-ask-row"><input id="aiAskInput" type="text" placeholder="예: 2581호선 미비작업 알려줘" autocomplete="off" enterkeyhint="send"><button id="aiAskBtn" type="button">질문</button></div>
@@ -903,7 +997,7 @@ body.guest-mode [data-mat-photo-del]{display:none!important}
         <button type="button" data-ai-q="도움말">무엇을 물어볼 수 있나요?</button>
       </div>
       <div id="aiAskAnswer" class="ai-ask-answer hidden">
-        <div class="ai-ans-top"><span id="aiAnsQ" class="ai-ans-q"></span><button id="aiCopyBtn" class="ai-copy" type="button" title="답변 전체 복사">📋 복사</button><button id="aiCloseBtn" class="ai-close" type="button" title="답변 닫기">✕ 닫기</button></div>
+        <div class="ai-ans-top"><span id="aiAnsQ" class="ai-ans-q"></span><button id="aiMoreBtn" class="ai-copy ai-more" type="button" title="같은 질문을 AI에게 자세히 묻기">🤖 AI 분석</button><button id="aiCopyBtn" class="ai-copy" type="button" title="답변 전체 복사">📋 복사</button><button id="aiCloseBtn" class="ai-close" type="button" title="답변 닫기">✕ 닫기</button></div>
         <pre id="aiAnsBody" class="ai-ans-body"></pre>
       </div>
     </div>
@@ -987,6 +1081,34 @@ body.guest-mode [data-mat-photo-del]{display:none!important}
           <button id="openEquipCardBtn" class="module-btn module-equipcard" type="button">
             <span class="module-name">자재이력카드</span>
             <span class="module-sub">점검주기 · 점검 · 고장 · 구매 · 폐기 이력</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dashboard-section">
+        <div class="dashboard-section-title">4. 안전관리</div>
+        <div class="dashboard-grid">
+          <button class="module-btn module-dev" disabled>
+            <span class="module-name">BMSW</span>
+            <span class="module-sub">개발중</span>
+          </button>
+          <button class="module-btn module-dev" disabled>
+            <span class="module-name">S등급 작업</span>
+            <span class="module-sub">개발중</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="execSection" class="dashboard-section hidden">
+        <div class="dashboard-section-title">5. 종합 분석 <span class="section-role">(대표 전용)</span></div>
+        <div class="dashboard-grid">
+          <button id="openExecEffBtn" class="module-btn module-exec" type="button">
+            <span class="module-name">능률관리</span>
+            <span class="module-sub">호선별 능률 · 표준 공수 대비 투입</span>
+          </button>
+          <button id="openExecAllBtn" class="module-btn module-exec" type="button">
+            <span class="module-name">종합 현황</span>
+            <span class="module-sub">공정 · 인원 · 계획 대비 실적 · 자재 그래프</span>
           </button>
         </div>
       </div>
@@ -1179,8 +1301,17 @@ body.guest-mode [data-mat-photo-del]{display:none!important}
 
     <div id="productionDashboardSummary" class="production-summary-grid"></div>
     <div id="productionDashboardStatus" class="status"></div>
+    <button id="productionStdBtn" class="std-open-btn" type="button">표준 공수표 보기</button>
+    <div id="productionStdPanel" class="std-panel hidden"></div>
     <div id="productionDashboardContent"></div>
   </div>
+</div>
+
+<!-- 종합 분석(대표 전용) 모듈 -->
+<div id="execApp" class="container hidden">
+  <div class="ex-tabs"><button id="execTabEff" type="button">능률관리</button><button id="execTabAll" type="button">종합 현황</button></div>
+  <div id="execStatus" class="status"></div>
+  <div id="execContent"></div>
 </div>
 
 <!-- 게시판(공지사항) 모듈 -->
@@ -1806,7 +1937,7 @@ function setAuthMode(mode){
   $("loginActions").classList.toggle("hidden",signup);
   $("signupActions").classList.toggle("hidden",!signup);
   $("authSubtitle").textContent=signup?"사용할 이름과 비밀번호를 등록하세요.":"이름과 비밀번호로 로그인합니다.";
-  $("authHint").textContent=signup?"명단에 없는 사람만 회원가입하세요. 비밀번호는 사번(출입번호)을 쓰면 됩니다(6자 이상).":"이름과 사번(출입번호)으로 로그인합니다. 계장공종 인원은 이미 등록되어 있으니 회원가입하지 않아도 됩니다.";
+  $("authHint").textContent=signup?"명단에 없는 사람만 회원가입하세요. 직책을 고르고, 비밀번호는 숫자 6자리 이상으로 정하세요.":"이름과 비밀번호로 로그인합니다. 처음 비밀번호는 사번(출입번호)이며, 로그인한 뒤 바꿀 수 있습니다. 계장공종 인원은 이미 등록되어 있으니 회원가입하지 않아도 됩니다.";
   $("authStatus").textContent="";
 }
 function showAuth(){hideAllMain();appHeader.classList.add("hidden");authScreen.classList.remove("hidden");setAuthMode("login")}
@@ -1983,6 +2114,7 @@ async function enterWorkerSession(user){
   const name=await loadMyProfile(user.id);
   if(!name)throw new Error("사용자 이름 정보를 찾지 못했습니다.");
   currentUserName=name;startNotificationPolling();showHome(true);
+  pwCheck(true);
 }
 
 $("openMaterialLedgerBtn").onclick=()=>showMaterial("out",true);
@@ -2001,7 +2133,9 @@ $("backLoginBtn").onclick=()=>{
 $("signupBtn").onclick=async()=>{
   const name=normalizeName($("loginName").value), password=$("loginPassword").value, status=$("authStatus");
   if(name.length<2){status.textContent="이름을 2자 이상 입력하세요.";return}
-  if(password.length<6){status.textContent="비밀번호는 6자 이상 입력하세요.";return}
+  if(!signupTitleValue()){status.textContent="직책을 골라 주세요.";return}
+  if(!/^\d{6,}$/.test(password)){status.textContent="비밀번호는 숫자 6자리 이상으로 입력하세요.";return}
+  pwJustSignedUp=true;
   try{
     status.textContent="회원가입 중...";
     await supabase.auth.signOut();
@@ -2014,9 +2148,9 @@ $("signupBtn").onclick=async()=>{
       data=login.data;
     }
     const user=data.user||data.session?.user;if(!user)throw new Error("회원가입 사용자 정보를 확인하지 못했습니다.");
-    const {error:profileError}=await supabase.from("user_profiles").upsert({user_id:user.id,name},{onConflict:"user_id"});
+    const {error:profileError}=await supabase.from("user_profiles").upsert({user_id:user.id,name,title:signupTitleValue()},{onConflict:"user_id"});
     if(profileError)throw profileError;
-    currentUserId=user.id;currentUserName=name;isAdmin=false;status.textContent="";startNotificationPolling();showHome(true);
+    currentUserId=user.id;currentUserName=name;isAdmin=false;status.textContent="";startNotificationPolling();showHome(true);pwCheck(false);
   }catch(e){status.textContent=/already registered|already been registered/i.test(e?.message||"")?"이미 등록된 이름입니다. 로그인 화면에서 이름과 사번으로 로그인하세요.":"회원가입 실패: "+(e?.message||"오류")}
 };
 
@@ -3800,7 +3934,7 @@ function productionStageDetailHtml(stage){
         html+=`<div class="production-work-item pw-off" data-work-key="${escapeHtml(workKey)}"><div class="production-work-head"><div class="production-work-name"><s>${escapeHtml([row.work_type,row.work_method].filter(Boolean).join(" · ")||"-")}</s>${row.system?`<span class="production-work-sys">SYSTEM ${escapeHtml(systemItems(row.system).join(" · "))}</span>`:""}</div><div><span class="pw-off-badge">제외됨</span></div></div><div class="production-work-foot"><div class="production-work-meta"><span class="pw-part">이 호선 공정률에 넣지 않음</span>${row.excluded_by?` · <span class="pw-part">${escapeHtml(row.excluded_by)}</span>`:""}</div><button type="button" class="pw-back" data-ex="0" aria-label="${escapeHtml(`${row.area} ${row.work_type} ${row.work_method} 되돌리기`)}">되돌리기</button></div></div>`;
         return html;
       }
-      html+=`<div class="production-work-item${ph?"":" go"}"${ph?"":' role="button" tabindex="0"'} data-work-key="${escapeHtml(workKey)}" aria-label="${escapeHtml(`${row.area} ${row.work_type} ${row.work_method} 일일작업등록`)}"><div class="production-work-head"><div class="production-work-name">${escapeHtml((ph?[row.work_type]:[row.work_type,row.work_method]).filter(Boolean).join(" · ")||"-")}${ph?"":`<button type="button" class="pw-ex" data-ex="1" aria-label="${escapeHtml(`${row.area} ${row.work_type} ${row.work_method} 제외`)}">제외</button>`}${row.system?`<span class="production-work-sys">SYSTEM ${systemItems(row.system).map(x=>{const t=escapeHtml(x).replace(/ /g,"&nbsp;"),n=row.sys_rates?.get(x);if(n!==undefined)return n>=100?`<span class="sys-done">${t}&nbsp;100%&nbsp;✓</span>`:`<span>${t}&nbsp;${Number(n.toFixed(1))}%</span>`;return row.sys_done&&row.sys_done.has(x)?`<span class="sys-done">${t}&nbsp;✓</span>`:`<span class="sys-todo">${t}</span>`}).join(" · ")}${row.sys_rates&&row.sys_rates.size?` <span class="sys-todo sys-basis">(${systemItems(row.system).length}개 기준)</span>`:""}</span>`:""}</div><div>${badge}</div></div>${registered?productionBarHtml(progress):""}<div class="production-work-foot"><div class="production-work-meta">${meta}</div>${ph?"":`<span class="pw-acts">${row.last_rec||row.last_base?'<button type="button" class="pw-fix" data-fix="1">수정</button>':""}<span class="production-work-go">작업등록 ›</span></span>`}</div></div>`;
+      html+=`<div class="production-work-item${ph?"":" go"}"${ph?"":' role="button" tabindex="0"'} data-work-key="${escapeHtml(workKey)}" aria-label="${escapeHtml(`${row.area} ${row.work_type} ${row.work_method} 일일작업등록`)}"><div class="production-work-head"><div class="production-work-name">${escapeHtml((ph?[row.work_type]:[row.work_type,row.work_method]).filter(Boolean).join(" · ")||"-")}${ph?"":`<button type="button" class="pw-ex" data-ex="1" aria-label="${escapeHtml(`${row.area} ${row.work_type} ${row.work_method} 제외`)}">제외</button>`}${row.system?`<span class="production-work-sys">SYSTEM ${systemItems(row.system).map(x=>{const t=escapeHtml(x).replace(/ /g,"&nbsp;"),n=row.sys_rates?.get(x);if(n!==undefined)return n>=100?`<span class="sys-done">${t}&nbsp;100%&nbsp;✓</span>`:`<span>${t}&nbsp;${Number(n.toFixed(1))}%</span>`;return row.sys_done&&row.sys_done.has(x)?`<span class="sys-done">${t}&nbsp;✓</span>`:`<span class="sys-todo">${t}</span>`}).join(" · ")}${row.sys_rates&&row.sys_rates.size?` <span class="sys-todo sys-basis">(${systemItems(row.system).length}개 기준)</span>`:""}</span>`:""}</div><div>${badge}</div></div>${registered?productionBarHtml(progress):""}${ph?"":productionStdLine(row)}<div class="production-work-foot"><div class="production-work-meta">${meta}</div>${ph?"":`<span class="pw-acts">${row.last_rec||row.last_base?'<button type="button" class="pw-fix" data-fix="1">수정</button>':""}<span class="production-work-go">작업등록 ›</span></span>`}</div></div>`;
     return html;};
   const isPh=r=>r.work_type===PROD_PLACEHOLDER,isSide=r=>!isPh(r)&&(r.norate||r.excluded);
   const bottom=[],hiddenEx=[];
@@ -3834,7 +3968,7 @@ function productionShipCard(ship){
   const shipStats=productionItemsStats(stages.flatMap(stage=>[...stage.items.values()]));
   const dates=[["K/L",ship.kl_date],["L/C",ship.lc_date],["S/T",ship.st_date],["D/L",ship.dl_date]].filter(x=>x[1]).map(x=>`${x[0]} ${escapeHtml(productionDateOnly(x[1]))}`).join(" · ");
   const sub=[ship.first_created?`최초등록 ${escapeHtml(productionDateOnly(ship.first_created))}`:"등록 전",`등록 ${ship.record_count}건`,(()=>{const ix=productionShipIndex(ship),cur=ix.cur!==null?ix.cur:(shipStats.total?shipStats.avg:null);return cur===null?"":`전체 공정률 ${productionPercentLabel(cur)}${ix.std!==null?` · 표준 ${productionPercentLabel(ix.std)}`:""}`})()].filter(Boolean).join(" · ");
-  let html=`<div class="production-ship-head"><div class="production-ship-title">${escapeHtml([ship.ship_type,ship.ship_no||"-"].filter(Boolean).join(" "))} 호선</div><div class="production-ship-progress">${sub}</div>${dates?`<div class="production-ship-progress">${dates}</div>`:""}</div>`;
+  let html=`<div class="production-ship-head"><div class="production-ship-title">${escapeHtml([ship.ship_type,ship.ship_no||"-"].filter(Boolean).join(" "))} 호선</div><div class="production-ship-progress">${sub}</div>${dates?`<div class="production-ship-progress">${dates}</div>`:""}${productionEffLine(stages.flatMap(stage=>[...stage.items.values()]),"production-ship-progress",true)}</div>`;
   if(stages.length){
     html+='<div class="production-major-grid">';
     stages.forEach((stage,index)=>{
@@ -3842,7 +3976,7 @@ function productionShipCard(ship){
       html+=`<button type="button" class="production-major-card" data-stage-index="${index}" data-stage-key="${escapeHtml(productionNormalize(stage.name))}">
         <div class="production-major-name">${escapeHtml(stage.name)}</div>
         <div class="production-major-pct">${productionPercentLabel(stats.avg)}</div>${productionBarHtml(stats.avg)}
-        <div class="production-major-count">완료 ${stats.done} / ${stats.total}건${stats.excluded?` · 제외 ${stats.excluded}`:""}</div>
+        <div class="production-major-count">완료 ${stats.done} / ${stats.total}건${stats.excluded?` · 제외 ${stats.excluded}`:""}</div>${productionEffLine([...stage.items.values()],"production-major-eff")}
         <div class="production-major-meta">
           <div><span>진행 중</span><strong>${stats.started}건</strong></div>
           <div><span>등록 건수</span><strong>${stage.record_count}건</strong></div>
@@ -3979,6 +4113,7 @@ async function productionBuildShips(shipFilter=""){
     if(b.first_created)return 1;
     return a.order-b.order;
   });
+  await productionAttachStd(shipList);
   return {shipList,recordCount,manpowerTotal};
 }
 
@@ -4594,9 +4729,10 @@ function renderWeeklyList(){
   const authors=[...new Set(rows.map(wkWho))].sort((a,b)=>a.localeCompare(b,"ko"));
   if(weeklyListAuthor&&!authors.includes(weeklyListAuthor))weeklyListAuthor="";
   const dayRows=weeklyListDay?onDay(weeklyListDay):rows,missN=rows.filter(r=>r.is_missing).length;
-  let html=`<div class="wk-sum"><div>계획<b>${rows.length}건</b>${missN?`<small>누락 ${missN} 포함</small>`:""}</div><div>작성자<b>${authors.length}명</b></div><div>호선<b>${new Set(rows.map(r=>r.ship_no)).size}척</b></div><div>총원<b>${wkPeopleCount(rows)}명</b>${wkCrewSplit(rows)?`<small class="crew">${wkCrewSplit(rows)}</small>`:""}</div></div>`;
-  html+=`<div class="wk-dbar"><button type="button" class="wk-d${weeklyListDay?"":" on"}" data-day=""><b>전체</b><span>주간</span><span class="n">${rows.length}건</span><i></i></button>`+WEEK_DAYS.map(d=>{const m=msOf(d);return `<button type="button" class="wk-d${weeklyListDay===d?" on":""}" data-day="${d}"><b>${d}</b><span>${wkMD(wkDayDate(week,d))}</span><span class="n">${onDay(d).length}건</span>${m.length?`<i class="${wkEvClass(m[0].ev)}">${m[0].ev}${m.length>1?`+${m.length-1}`:""}</i>`:"<i></i>"}</button>`}).join("")+`</div>`;
-  if(weeklyListDay){const m=msOf(weeklyListDay);html+=`<div class="wk-dhead"><span>${weeklyListDay}요일 ${wkMD(wkDayDate(week,weeklyListDay))} · ${dayRows.length}건 · ${wkPeopleCount(dayRows,weeklyListDay)}명</span>${m.length?`<span class="ms">${m.map(x=>`<span class="${wkEvClass(x.ev)}">${escapeHtml(x.ship_type)} ${escapeHtml(x.ship_no)} ${x.ev}</span>`).join("")}</span>`:""}</div>`}
+  let html=`<div class="wk-sum"><div>계획<b>${rows.length}건</b>${missN?`<small>누락 ${missN} 포함</small>`:""}</div><div>작성자<b>${authors.length}명</b></div><div>호선<b>${new Set(rows.map(r=>r.ship_no)).size}척</b></div><div>총원<b>${wkPeopleCount(rows)}명</b>${wkCrewSplit(rows)?`<small class="crew">${wkCrewSplit(rows)}</small>`:""}${wkRosterText(rows)?`<small class="reg">${wkRosterText(rows)}</small>`:""}</div></div>`;
+  html+=`<div class="wk-dbar"><button type="button" class="wk-d${weeklyListDay?"":" on"}" data-day=""><b>전체</b><span>주간</span><span class="n">${rows.length}건</span><span class="p">${wkPeopleCount(rows)}명</span><i></i></button>`+WEEK_DAYS.map(d=>{const m=msOf(d);return `<button type="button" class="wk-d${weeklyListDay===d?" on":""}" data-day="${d}"><b>${d}</b><span>${wkMD(wkDayDate(week,d))}</span><span class="n">${onDay(d).length}건</span><span class="p">${wkPeopleCount(rows,d)}명</span>${m.length?`<i class="${wkEvClass(m[0].ev)}">${m[0].ev}${m.length>1?`+${m.length-1}`:""}</i>`:"<i></i>"}</button>`}).join("")+`</div>`;
+  if(weeklyListDay){const m=msOf(weeklyListDay);html+=`<div class="wk-dhead"><span>${weeklyListDay}요일 ${wkMD(wkDayDate(week,weeklyListDay))} · ${dayRows.length}건 · ${wkPeopleCount(dayRows,weeklyListDay)}명${wkRosterText(rows,weeklyListDay)?` · ${wkRosterText(rows,weeklyListDay)}`:""}</span>${m.length?`<span class="ms">${m.map(x=>`<span class="${wkEvClass(x.ev)}">${escapeHtml(x.ship_type)} ${escapeHtml(x.ship_no)} ${x.ev}</span>`).join("")}</span>`:""}</div>`}
+  if(!weeklyListDay&&!weeklyListAuthor)html+=wkScheduleTableHtml(rows,week);
   html+=`<div class="wk-who"><button type="button" class="${weeklyListAuthor?"":"on"}" data-who="">전체</button>`+authors.map(a=>`<button type="button" class="${weeklyListAuthor===a?"on":""}" data-who="${escapeHtml(a)}">${escapeHtml(a)} ${dayRows.filter(r=>wkWho(r)===a).length}</button>`).join("")+`</div>`;
   if(!weeklyListAuthor){
     let any=false;
@@ -4635,6 +4771,8 @@ async function loadWeeklyList(){
   const {data,error}=await supabase.from(WEEKLY_TABLE).select("*").eq("week_start",weeklyListWeek).order("created_at",{ascending:true}).order("id",{ascending:true});
   if(seq!==weeklyListSeq)return;
   if(error){status.textContent="불러오지 못했습니다: "+(weeklySchemaMessage(error)||error.message);$("weeklyListContent").innerHTML="";return}
+  if(!weeklyShiftMembers.length){try{const m=await supabase.from("production_shift_members").select("name,shift,role,sort_order").eq("active",true).order("sort_order",{ascending:true});if(!m.error&&m.data)weeklyShiftMembers=m.data}catch(e){}}
+  if(seq!==weeklyListSeq)return;
   status.textContent="";weeklyListRows=data||[];renderWeeklyList();
 }
 function setWeeklyTab(tab){
@@ -7216,7 +7354,7 @@ async function renderHistoryState(state){const t=state||{screen:"auth"};if(t.scr
 addEventListener("popstate",e=>{updateAppBackButton();renderHistoryState(e.state)});
 
 /* ---------- 초기 실행 ---------- */
-async function initialize(){replaceState({screen:"auth"});$("workDate").value=localToday();setRows([],1);showAuth();const {data}=await supabase.auth.getSession();const session=data.session;if(!session)return;currentUserId=session.user.id;if(await checkCurrentUserAdmin()){isAdmin=true;currentUserName="관리자";startNotificationPolling();replaceState({screen:"home",admin:true});showHome(false);return}const name=await loadMyProfile(session.user.id);if(name){isAdmin=false;await applyGuestMode();currentUserName=name;startNotificationPolling();replaceState({screen:"home",admin:false});showHome(false)}}
+async function initialize(){replaceState({screen:"auth"});$("workDate").value=localToday();setRows([],1);showAuth();const {data}=await supabase.auth.getSession();const session=data.session;if(!session)return;currentUserId=session.user.id;if(await checkCurrentUserAdmin()){isAdmin=true;currentUserName="관리자";startNotificationPolling();replaceState({screen:"home",admin:true});showHome(false);return}const name=await loadMyProfile(session.user.id);if(name){isAdmin=false;await applyGuestMode();currentUserName=name;pwCheck("daily");startNotificationPolling();replaceState({screen:"home",admin:false});showHome(false)}}
 
 /* ===== 게스트(읽기 전용) 모드 (2026-11-27) =====
    · 게스트 계정(HW3700)은 DB 에서 모든 쓰기가 막혀 있다(트리거 zz_block_guest_write · 스토리지 정책).
@@ -7432,6 +7570,7 @@ async function aiAnswer(raw){
   if(!q)return AI_HELP;
   if(/도움말|뭘\s*물어|무엇을\s*물어|사용\s*가능|기능/.test(q))return AI_HELP;
   if(/방법|어떻게|사용법|하는\s*법|설명|안내|매뉴얼/.test(q)){const g=AI_GUIDE.find(x=>x.k.test(q));if(g)return `[${g.t}]\n${g.a}`}
+  if(aiIsApplied(q))return aiClaude(q);   /* 12-03: 응용 질문은 AI 에게 */
   if(/미비|미완료|미결|남은\s*작업|잔여|안\s*된\s*작업|미착수|못\s*한/.test(q))return aiAnsMissing(q);
   if(/우선|긴급|순위|pe\s*블록|블록/i.test(q))return aiAnsPriority(q);
   if(/주간|계획/.test(q))return aiAnsWeekly(q);
@@ -7440,7 +7579,7 @@ async function aiAnswer(raw){
   if(/일정|절점|k\/l|l\/c|s\/t|d\/l|인도|진수|착공|탑재/i.test(q))return aiAnsDates(q);
   if(/공정|진행|진척|현황|퍼센트|%/.test(q))return aiAnsProgress(q);
   if(/^\D*\d{4}\D*$/.test(q)&&/\d{4}/.test(q))return aiAnsProgress(q);   /* "2581호선" 만 적으면 공정현황 */
-  return "앱 DATA 와 관계없는 질문에는 답할 수 없습니다.\n\n"+AI_HELP;
+  return aiClaude(q);   /* 12-03: 정해진 질문이 아니면 앱 DATA 를 모아 AI(Claude)에게 */
 }
 let aiSeq=0,aiLastText="";
 function aiRender(body,ans){
@@ -7497,6 +7636,361 @@ document.querySelectorAll("[data-ai-q]").forEach(b=>b.onclick=()=>aiAsk(b.datase
 $("aiCopyBtn").onclick=aiCopy;
 /* 11-27: 답변 닫기 — 닫으면 질문 칸만 남음(조회 중이면 그 결과도 안 띄움) */
 $("aiCloseBtn").onclick=()=>{aiSeq++;$("aiAskAnswer").classList.add("hidden");$("aiAnsBody").innerHTML="";aiLastText="";$("aiAsk").scrollIntoView({block:"nearest"})};
+
+
+/* ===== 표준 공수 · 능률 (2026-12-03) =====
+   · 공수 = 1명 하루 1(하루 여러 작업은 작업 수로 나눔) — DB work_standard_data() 가 계산.
+   · 표준 공수 = 0% → 100% 를 앱에 기록한 호선 중 투입이 적은 쪽(임시 1~2척 · 확정 3척 이상 · 지정 = 직접 정한 값).
+   · 능률 = 표준 공수 × (공정률 − 기초 공정률) ÷ 실제 투입 공수. 표준 공정률 = 기초 공정률 + 투입 ÷ 표준. */
+let productionStdRows=[];
+const stdNum=v=>Number(Number(v).toFixed(2));
+async function productionAttachStd(shipList){
+  try{
+    const {data,error}=await supabase.rpc("work_standard_data");
+    if(error||!data)return;
+    const std=new Map(),md=new Map();
+    (data.std||[]).forEach(r=>std.set([productionNormalize(r[0]),productionNormalize(r[1]),productionWorkKey("","",r[2],r[3],r[4],r[5])].join("§"),{std:Number(r[6]),kind:r[7],n:r[8]}));
+    (data.works||[]).forEach(r=>md.set([productionNormalize(r[0]),productionNormalize(r[1]),productionWorkKey("","",r[2],r[3],r[4],r[5])].join("§"),{md:Number(r[6]),base:Number(r[7])||0}));
+    productionStdRows=data.std||[];
+    shipList.forEach(ship=>ship.stages.forEach(stage=>stage.items.forEach(item=>{
+      const wk=productionWorkKey("","",item.area,item.work_type,item.work_method,item.system),sk=productionNormalize(stage.name);
+      const m=md.get([productionNormalize(ship.ship_no),sk,wk].join("§")),t=std.get([productionNormalize(ship.ship_type),sk,wk].join("§"));
+      item.md=m?m.md:null;item.basepr=m?m.base:0;item.std=t?t.std:null;item.std_kind=t?t.kind:"";
+    })));
+  }catch(e){/* 표준 공수는 참고 표시 — 실패해도 지표는 그대로 */}
+}
+function productionStdCalc(item){
+  if(!item||item.norate||item.excluded||!item.std||!(item.md>=0.1))return null;
+  const gain=(item.progress||0)-(item.basepr||0);if(gain<=0)return null;
+  const earned=item.std*gain/100;
+  return {earned,md:item.md,eff:earned/item.md*100,stdPct:Math.min(100,(item.basepr||0)+item.md/item.std*100)};
+}
+const stdEffClass=v=>v>=90?"std-g":v>=70?"std-o":"std-b";
+const stdKindTag=k=>k?`<span class="std-tag ${k==="확정"?"k1":k==="지정"?"k3":"k2"}">${escapeHtml(k)}</span>`:"";
+function productionStdLine(item){
+  if(item.norate||item.excluded)return "";
+  const c=productionStdCalc(item);
+  if(c)return `<div class="pw-std">표준 ${stdNum(item.std)}공수 · 투입 ${stdNum(item.md)}공수${(item.progress||0)<100?` · 표준 공정률 ${productionPercentLabel(c.stdPct)}`:""} · 능률 <span class="${stdEffClass(c.eff)}">${Math.round(c.eff)}%</span> ${stdKindTag(item.std_kind)}</div>`;
+  if(item.std&&!(item.md>0))return `<div class="pw-std none">표준 ${stdNum(item.std)}공수 ${stdKindTag(item.std_kind)}</div>`;
+  if(item.md>0)return `<div class="pw-std none">투입 ${stdNum(item.md)}공수${item.std?` · 표준 ${stdNum(item.std)}공수 ${stdKindTag(item.std_kind)}`:" · 표준 공수 없음"}</div>`;
+  return "";
+}
+function productionEffLine(items,cls,long=false){
+  let e=0,m=0,n=0;items.forEach(it=>{const c=productionStdCalc(it);if(c){e+=c.earned;m+=c.md;n++}});
+  if(!n||!m)return "";
+  const v=e/m*100;
+  return `<div class="${cls}">능률 <span class="${long?"":stdEffClass(v)}">${Math.round(v)}%</span>${long?` (표준 ${Number(e.toFixed(1))}공수 · 투입 ${Number(m.toFixed(1))}공수 · 작업 ${n}건)`:` · ${n}건 기준`}</div>`;
+}
+function renderProductionStdPanel(){
+  const p=$("productionStdPanel"),type=typeof productionDashboardType==="string"?productionDashboardType:"";
+  let rows=productionStdRows.filter(r=>!type||r[0]===type);if(!rows.length)rows=productionStdRows;
+  const hint='<div class="std-panel-hint">공수 = 1명이 하루 일한 양(하루에 여러 작업을 하면 작업 수로 나눔). 표준 공수 = 0%부터 100%까지 앱에 기록한 호선 중 투입이 적은 쪽. <b>임시</b> 1~2척 기준 · <b>확정</b> 3척 이상 · <b>지정</b> 직접 정한 값. 능률 = 표준 공수 ÷ 실제 투입 공수.</div>';
+  if(!rows.length){p.innerHTML=hint+'<div class="empty">아직 표준 공수가 잡힌 작업이 없습니다.</div>';return}
+  p.innerHTML=hint+`<div class="std-scroll"><table class="std-table"><tr><th>선종</th><th>STAGE</th><th>구역</th><th>작업</th><th>SYSTEM</th><th class="r">표준 공수</th><th>구분</th><th>근거(호선:투입 공수)</th></tr>${rows.map(r=>`<tr><td>${escapeHtml(r[0])}</td><td>${escapeHtml(r[1])}</td><td>${escapeHtml(r[2])}</td><td>${escapeHtml([r[3],r[4]].filter(Boolean).join(" · "))}</td><td>${escapeHtml(r[5]||"")}</td><td class="r"><b>${stdNum(r[6])}</b></td><td>${stdKindTag(r[7])}${r[8]?` ${r[8]}척`:""}</td><td class="basis">${escapeHtml(r[9]||"")}</td></tr>`).join("")}</table></div>`;
+}
+$("productionStdBtn").onclick=()=>{const p=$("productionStdPanel"),open=p.classList.contains("hidden");p.classList.toggle("hidden",!open);$("productionStdBtn").textContent=open?"표준 공수표 닫기":"표준 공수표 보기";if(open)renderProductionStdPanel()};
+
+
+/* ===== AI 질문하기 확대 (2026-12-03) =====
+   · 정해진 질문(미비작업 · 공정현황 …)은 지금처럼 앱이 바로 답한다(무료).
+   · 그 밖의 응용 질문, 또는 [🤖 AI 분석]을 누르면 앱 DATA 를 모아 서버 함수 ai-ask → Claude API 로 보낸다.
+   · API 키는 서버(Supabase Secret)에만 있다. 앱 DATA 밖 질문은 AI 가 답하지 않는다. 한 사람 하루 30번. */
+/* 정해진 낱말(호선 번호 · 미비작업 · 공정현황 …)만으로 된 질문이 아니면 응용 질문 */
+function aiIsApplied(q){
+  const rest=String(q).replace(/\d{4}|\d{1,2}\s*[\/월.]\s*\d{1,2}\s*일?/g,"").replace(/호선|LNG|LPG|VLCC|CONT|DOCK|P\.?E|안벽|미비\s*작업|미비|미완료|남은\s*작업|공정\s*현황|공정률|공정|현황|우선\s*순위\s*작업|우선\s*작업\s*순위|우선\s*순위|우선\s*작업|순위|긴급|블록|절점|주간\s*계획|계획|이번\s*주|다음\s*주|지난\s*주|일일\s*작업|작업|실적|오늘|어제|불출\s*중|불출|자재|일정|전체|목록|리스트|알려\s*줘|알려\s*주세요|보여\s*줘|보여\s*주세요|좀|[은는이가을를의]|[?.!~,\s]/gi,"");
+  return rest.length>0;
+}
+const aiPlain=ans=>Array.isArray(ans)?ans.map(l=>typeof l==="string"?l:(l.t||"")).filter(x=>x!==undefined).join("\n"):String(ans??"");
+async function aiContext(q){
+  const ships=await aiShips();
+  const nos=[...new Set([...q.matchAll(/(\d{4})/g)].map(m=>m[1]))].filter(n=>ships.some(x=>productionNormalize(x.ship_no)===n)).slice(0,3);
+  const jobs=[["전체 공정현황",()=>aiAnsProgress("공정현황")]];
+  jobs.push(["호선별 능률(표준 공수 기준)",async()=>{
+    const out=[];ships.forEach(sh=>{let e=0,m=0,n=0;sh.stages.forEach(st=>st.items.forEach(it=>{const c=productionStdCalc(it);if(c){e+=c.earned;m+=c.md;n++}}));if(n&&m)out.push(`· ${sh.ship_no}(${sh.ship_type||"-"}) 능률 ${Math.round(e/m*100)}% · 표준 ${e.toFixed(1)}공수 · 투입 ${m.toFixed(1)}공수 · 작업 ${n}건`)});
+    return out.length?out.join("\n"):"표준 공수가 잡힌 작업이 아직 없습니다.";
+  }]);
+  if(nos.length){
+    nos.forEach(no=>{
+      jobs.push([`${no}호선 공정현황`,()=>aiAnsProgress(`${no}호선 공정현황`)]);
+      jobs.push([`${no}호선 미비작업`,()=>aiAnsMissing(`${no}호선 미비작업`)]);
+      jobs.push([`${no}호선 우선순위작업`,()=>aiAnsPriority(`${no}호선 우선순위`)]);
+      jobs.push([`${no}호선 이번 주 주간계획`,()=>aiAnsWeekly(`${no}호선 이번주 주간계획`)]);
+      jobs.push([`${no}호선 다음 주 주간계획`,()=>aiAnsWeekly(`${no}호선 다음주 주간계획`)]);
+      jobs.push([`${no}호선 최근 일일작업`,()=>aiAnsDaily(`${no}호선 일일작업`)]);
+      jobs.push([`${no}호선 작업별 표준 공수 · 능률`,async()=>{
+        const sh=ships.find(x=>productionNormalize(x.ship_no)===no),out=[];
+        sh.stages.forEach(st=>st.items.forEach(it=>{const c=productionStdCalc(it);if(c)out.push(`· ${st.name} ${aiWorkName(it)} — 공정률 ${aiPct(it.progress)} · 표준 ${stdNum(it.std)}공수 · 투입 ${stdNum(it.md)}공수 · 능률 ${Math.round(c.eff)}% (${it.std_kind})`)}));
+        return out.length?out.slice(0,AI_LIMIT).join("\n"):"표준 공수가 잡힌 작업이 아직 없습니다.";
+      }]);
+    });
+  }else{
+    jobs.push(["호선별 미비작업 건수",()=>aiAnsMissing("미비작업")]);
+    jobs.push(["우선순위작업",()=>aiAnsPriority("우선순위작업")]);
+    jobs.push(["이번 주 주간계획",()=>aiAnsWeekly("이번주 주간계획")]);
+    jobs.push(["다음 주 주간계획",()=>aiAnsWeekly("다음주 주간계획")]);
+    jobs.push(["최근 일일작업",()=>aiAnsDaily("오늘 일일작업")]);
+  }
+  jobs.push(["호선 일정(K/L · L/C · S/T · D/L)",()=>aiAnsDates(nos.length?`${nos[0]}호선 일정`:"일정")]);
+  if(/자재|불출|반납|장비|공구|와이어|사다리|우마|fan/i.test(q))jobs.push(["불출중 자재",()=>aiAnsLoans("불출중 자재")]);
+  const parts=await Promise.all(jobs.map(async([t,f])=>{try{return `## ${t}\n${aiPlain(await f())}`}catch(e){return `## ${t}\n(조회 실패)`}}));
+  return parts.join("\n\n").slice(0,55000);
+}
+const AI_APP_WORDS=/\d{4}|호선|공정|작업|미비|우선|계획|일정|인원|투입|공수|능률|자재|불출|반납|블록|절점|stage|dock|안벽|p\.?e|lng|lpg|vlcc|cont|반장|직장|완료|지연|진행|tube|센서|판넬|화기|결선|포설|검사|k\/l|l\/c|s\/t|d\/l|탑재|인도|현황|실적|등록|구역|system|시스템|선종|표준/i;
+async function aiClaude(q){
+  if(!AI_APP_WORDS.test(q))return "앱 DATA 와 관계없는 질문에는 답할 수 없습니다.\n\n"+AI_HELP;   /* 앱과 관계없는 질문은 AI 를 부르지 않음 */
+  const context=await aiContext(q);
+  let data=null,err=null;
+  try{const r=await supabase.functions.invoke("ai-ask",{body:{question:q,context}});data=r.data;err=r.error;
+    if(err&&err.context&&typeof err.context.json==="function"){try{data=await err.context.json()}catch(_){}}
+  }catch(e){err=e}
+  if(data&&data.answer)return `🤖 AI 답변 (앱 DATA 기준)\n\n${data.answer}${typeof data.left==="number"&&data.left<=5?`\n\n(오늘 남은 AI 답변 ${data.left}번)`:""}`;
+  const code=data&&data.code;
+  if(code==="LIMIT")return data.error;
+  if(code==="NO_KEY"||code==="BAD_KEY"||code==="NO_CREDIT")return "AI 답변은 지금 쓸 수 없습니다(AI 연결 설정 필요 — 관리자에게 알려 주세요).\n아래 질문은 AI 없이 바로 답합니다.\n\n"+AI_HELP;
+  return "AI 답변을 받지 못했습니다. 잠시 뒤 다시 질문해 주세요.\n("+((data&&data.error)||err?.message||"연결 오류")+")";
+}
+async function aiAskMore(){
+  const q=$("aiAskInput").value.trim();if(!q)return;
+  const box=$("aiAskAnswer"),body=$("aiAnsBody"),btn=$("aiMoreBtn"),seq=++aiSeq;
+  $("aiAnsQ").textContent=`Q. ${q}`;box.classList.remove("hidden");body.classList.add("loading");body.textContent="AI 가 앱 DATA 를 보고 답하는 중…";btn.disabled=true;
+  let ans;try{ans=await aiClaude(q)}catch(e){ans="AI 답변을 받지 못했습니다. 잠시 뒤 다시 질문해 주세요.\n("+(e?.message||e)+")"}
+  btn.disabled=false;if(seq!==aiSeq)return;
+  body.classList.remove("loading");aiRender(body,ans);
+}
+$("aiMoreBtn").onclick=aiAskMore;
+
+
+/* ===== 비밀번호 변경 (2026-12-03) =====
+   · 사번은 초기 비밀번호. user_profiles.password_changed_at 이 비어 있으면 아직 초기 비밀번호 → 로그인하면 바꾸라고 안내(나중에 가능).
+   · 새 비밀번호: 숫자 6자리 이상, 지금 비밀번호와 달라야 함. 게스트(HW3700)는 바꿀 수 없음. */
+var pwJustSignedUp=false,pwInitial=false;
+const PW_RULE=/^\d{6,}$/;
+function pwSetInitial(on){pwInitial=!!on;$("pwWarn").classList.toggle("hidden",!pwInitial||isGuest||isAdmin)}
+async function pwCheck(popup){
+  try{
+    if(isGuest||!currentUserId){pwSetInitial(false);return}
+    if(pwJustSignedUp){pwJustSignedUp=false;await supabase.rpc("password_mark_changed");pwSetInitial(false);return}   /* 직접 가입한 사람은 본인이 정한 비밀번호 */
+    const {data,error}=await supabase.from("user_profiles").select("password_changed_at").eq("user_id",currentUserId).maybeSingle();
+    if(error||!data){pwSetInitial(false);return}
+    pwSetInitial(!data.password_changed_at);
+    if(pwInitial&&popup==="daily"){   /* 로그인된 채로 다시 열 때는 하루 한 번만 안내 */
+      let seen="";try{seen=localStorage.getItem("hwdk.pwAsk")||""}catch(e){}
+      if(seen===localToday())popup=false;else{try{localStorage.setItem("hwdk.pwAsk",localToday())}catch(e){}}
+    }
+    if(pwInitial&&popup)pwOpen(true);
+  }catch(e){pwSetInitial(false)}
+}
+function pwClose(){document.getElementById("pwMask")?.remove()}
+function pwOpen(first=false){
+  if(isGuest){guestToast();return}
+  pwClose();
+  const m=document.createElement("div");m.id="pwMask";m.className="pw-mask";
+  m.innerHTML=`<div class="pw-box" role="dialog" aria-label="비밀번호 변경">
+    <h3>🔑 비밀번호 변경</h3>
+    <p>${first?"지금 <b>초기 비밀번호(사번)</b>를 쓰고 있습니다. 사번을 아는 사람이 내 이름으로 들어올 수 있으니 나만 아는 비밀번호로 바꿔 주세요.<br>":""}새 비밀번호는 <b>숫자 6자리 이상</b>입니다.</p>
+    <label>지금 비밀번호${first?" (사번)":""}<input id="pwCur" type="password" inputmode="numeric" autocomplete="current-password"></label>
+    <label>새 비밀번호 (숫자 6자리 이상)<input id="pwNew" type="password" inputmode="numeric" autocomplete="new-password"></label>
+    <label>새 비밀번호 한 번 더<input id="pwNew2" type="password" inputmode="numeric" autocomplete="new-password"></label>
+    <div id="pwMsg" class="pw-msg"></div>
+    <div class="pw-btns"><button id="pwLater" class="later" type="button">${first?"나중에":"취소"}</button><button id="pwSave" class="go" type="button">변경</button></div>
+  </div>`;
+  document.body.appendChild(m);
+  m.querySelector("#pwLater").onclick=pwClose;
+  m.querySelector("#pwSave").onclick=pwSave;
+  m.querySelectorAll("input").forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")pwSave()}));
+  setTimeout(()=>m.querySelector("#pwCur")?.focus(),50);
+}
+async function pwSave(){
+  const cur=$("pwCur").value,nw=$("pwNew").value,nw2=$("pwNew2").value,msg=$("pwMsg"),btn=$("pwSave");
+  const say=(t,ok=false)=>{msg.textContent=t;msg.classList.toggle("ok",ok)};
+  if(!cur){say("지금 비밀번호를 입력하세요.");return}
+  if(!PW_RULE.test(nw)){say("새 비밀번호는 숫자만 6자리 이상으로 입력하세요.");return}
+  if(nw!==nw2){say("새 비밀번호 두 칸이 서로 다릅니다.");return}
+  if(nw===cur){say("지금 비밀번호와 다른 번호로 정해 주세요.");return}
+  if(/^(\d)\1+$/.test(nw)||"0123456789012345".includes(nw)||"9876543210987654".includes(nw)){say("같은 숫자 반복이나 123456 같은 번호는 쓸 수 없습니다.");return}
+  btn.disabled=true;say("변경 중…",true);
+  try{
+    const {data:s}=await supabase.auth.getSession();const email=s?.session?.user?.email;
+    if(!email)throw new Error("로그인 정보를 찾지 못했습니다. 다시 로그인해 주세요.");
+    const chk=await supabase.auth.signInWithPassword({email,password:cur});
+    if(chk.error){say("지금 비밀번호가 맞지 않습니다.");btn.disabled=false;return}
+    const up=await supabase.auth.updateUser({password:nw});
+    if(up.error)throw up.error;
+    await supabase.rpc("password_mark_changed");
+    pwSetInitial(false);
+    say("비밀번호를 바꿨습니다. 다음 로그인부터 새 비밀번호를 쓰세요.",true);
+    setTimeout(pwClose,1800);
+  }catch(e){say("변경 실패: "+(e?.message||e));btn.disabled=false}
+}
+$("pwOpenBtn").onclick=()=>pwOpen(pwInitial);
+$("pwWarnBtn").onclick=()=>pwOpen(true);
+{const o=showHome;showHome=function(push=true){const r=o(push);$("pwRow").classList.toggle("hidden",isAdmin&&currentUserName==="관리자");$("pwWarn").classList.toggle("hidden",!pwInitial||isGuest||isAdmin);return r}}
+
+
+/* ===== 주간계획 목록 보강 (2026-12-03) ===== */
+var weeklyShiftMembers=[];
+/* 작업자 명단(조직도 production_crews) 총원 */
+function wkRosterSet(){const set=new Set();(scheduleCrews||[]).forEach(c=>(c.people||[]).forEach(p=>set.add(personKey(p))));return set}
+/* 계획에 이름으로 올라간 사람(요일을 주면 그 요일만) */
+function wkNamedSet(list,day=null){const set=new Set();list.forEach(r=>{if(day&&!(r.work_days||[]).includes(day))return;(Array.isArray(r.worker_names)?r.worker_names:[]).filter(Boolean).forEach(x=>set.add(personKey(x)))});return set}
+function wkRosterText(list,day=null){
+  const roster=wkRosterSet();if(!roster.size)return "";
+  const named=wkNamedSet(list,day);let inR=0;named.forEach(k=>{if(roster.has(k))inR++});
+  const out=named.size-inR;
+  return `작업자 ${roster.size}명 중 ${inR}명 등록${out?` (명단 밖 ${out}명)`:""}`;
+}
+/* 작업자 명단은 화면을 연 뒤에 불러와지므로, 다 불러오면 목록을 한 번 더 그림 */
+{const o=showWeekly;showWeekly=async function(tab="input",push=true){const r=await o(tab,push);try{if(!$("weeklyListSection").classList.contains("hidden")&&weeklyListRows.length)renderWeeklyList()}catch(e){}return r}}
+function wkScheduleTableHtml(rows,week){
+  const byWho=new Map();rows.forEach(r=>{const w=wkWho(r);if(!byWho.has(w))byWho.set(w,[]);byWho.get(w).push(r)});
+  const groups=[],used=new Set();
+  const shifts=[...new Set(weeklyShiftMembers.map(m=>m.shift))];
+  shifts.forEach(sh=>{const mem=weeklyShiftMembers.filter(m=>m.shift===sh);groups.push({title:sh,members:mem.map(m=>({name:m.name,role:m.role}))});mem.forEach(m=>used.add(personKey(m.name)))});
+  const etc=[...byWho.keys()].filter(w=>!used.has(personKey(w))).sort((a,b)=>a.localeCompare(b,"ko"));
+  if(etc.length)groups.push({title:shifts.length?"기타":"작성자",members:etc.map(n=>({name:n,role:""}))});
+  const find=name=>{const k=personKey(name);for(const [w,list] of byWho)if(personKey(w)===k)return list;return []};
+  const roster=wkRosterSet();
+  const cell=(list,d)=>{
+    const day=wkSortRows(list.filter(r=>(r.work_days||[]).includes(d)));
+    if(!day.length)return '<td class="none">-</td>';
+    return `<td><div class="c-h">${day.length}건 · ${wkPeopleCount(day,d)}명</div>${(()=>{const m=new Map();day.forEach(r=>{const k=`<b>${escapeHtml(r.ship_no||"")}</b> ${escapeHtml(r.area||"")} · ${escapeHtml([r.work_type,r.work_method].filter(Boolean).join(" "))}${r.is_missing?" (누락)":""}`;m.set(k,(m.get(k)||0)+1)});return [...m].map(([k,n])=>`<div class="c-l">${k}${n>1?` ×${n}`:""}</div>`).join("")})()}</td>`;
+  };
+  let html=`<div class="wk-tbl-t">직 · 반장별 주간 스케줄</div><div class="wk-tbl-s">칸 = 그날 계획(호선 · 구역 · 작업, 같은 작업이 SYSTEM만 다르면 ×건수). 표가 넓으면 옆으로 밀어서 봅니다. 요일 버튼을 누르면 그날 목록만 볼 수 있습니다.</div><div class="wk-tbl-wrap"><table class="wk-tbl"><tr><th class="who">직 · 반장</th>${WEEK_DAYS.map(d=>`<th>${d} ${wkMD(wkDayDate(week,d))}<small>${rows.filter(r=>(r.work_days||[]).includes(d)).length}건 · ${wkPeopleCount(rows,d)}명</small></th>`).join("")}</tr>`;
+  groups.forEach(g=>{
+    const glist=g.members.flatMap(m=>find(m.name));
+    html+=`<tr class="sh"><td colspan="7">■ ${escapeHtml(g.title)} — 계획 ${glist.length}건 · ${wkPeopleCount(glist)}명</td></tr>`;
+    g.members.forEach(m=>{const list=find(m.name);html+=`<tr><td class="who">${escapeHtml(m.name)}${m.role?`<small>${escapeHtml(m.role)}</small>`:""}<small>${list.length?`${list.length}건`:"미등록"}</small></td>${WEEK_DAYS.map(d=>cell(list,d)).join("")}</tr>`});
+  });
+  html+=`<tr class="tot"><td class="who">등록 인원</td>${WEEK_DAYS.map(d=>{const named=wkNamedSet(rows,d);let inR=0;named.forEach(k=>{if(roster.has(k))inR++});return `<td>${roster.size?`${inR} / ${roster.size}명`:`${wkPeopleCount(rows,d)}명`}</td>`}).join("")}</tr>`;
+  return html+"</table></div>";
+}
+
+
+/* ===== 직책 표시 (2026-12-03) =====
+   · user_profiles.title(직책)은 화면 표시용. 이름(name)은 기록 작성자와 맞춰 쓰므로 바꾸지 않는다. 직책은 권한과 관계없다. */
+var userTitleCache={id:null,title:""};
+function signupTitleValue(){return String($("signupTitle").value||"").trim()}
+{const o=setAuthMode;setAuthMode=function(mode){const r=o(mode);$("signupTitleBox").classList.toggle("hidden",mode!=="signup");return r}}
+function userNameWithTitle(){const t=!isGuest&&userTitleCache.id===currentUserId?userTitleCache.title:"";return `${currentUserName||"-"}${t?" "+t:""}`}
+function userTitleApply(){
+  if(isAdmin&&currentUserName==="관리자")return;
+  $("homeUser").textContent=`현재 사용자: ${userNameWithTitle()}${isGuest?" (게스트 · 조회 전용)":""}`;
+  if(!isAdmin&&!isGuest)$("userBadge").textContent=userNameWithTitle();
+}
+async function userTitleLoad(){
+  const id=currentUserId;if(!id||isGuest||userTitleCache.id===id)return;
+  try{const {data,error}=await supabase.from("user_profiles").select("title").eq("user_id",id).maybeSingle();
+    if(error||id!==currentUserId)return;userTitleCache={id,title:(data&&data.title)||""};userTitleApply()}catch(e){}
+}
+{const o=showHome;showHome=function(push=true){const r=o(push);userTitleApply();userTitleLoad();return r}}
+{const o=updateHeader;updateHeader=function(){const r=o();if(!isAdmin&&!isGuest&&currentUserName)$("userBadge").textContent=userNameWithTitle();return r}}
+
+
+/* ===== 5. 종합 분석(대표 전용) (2026-12-03) =====
+   · 볼 수 있는 사람은 DB 명단(private.exec_users)으로 정한다 — 직책 글자만 '대표'로 바꿔서는 열리지 않는다.
+   · 능률 · 공정률은 생산통합지표와 같은 계산(aiShips), 나머지는 exec_dashboard_data() 가 모아 준다. 읽기만 한다. */
+var execState={uid:null,ok:false,tab:"eff",data:null,at:0};
+async function execCheck(){
+  const id=currentUserId;
+  if(!id||isGuest){$("execSection").classList.add("hidden");return}
+  if(execState.uid!==id){execState={uid:id,ok:false,tab:"eff",data:null,at:0};try{const {data,error}=await supabase.rpc("is_exec_user");if(id!==currentUserId)return;execState.ok=!error&&data===true}catch(e){execState.ok=false}}
+  $("execSection").classList.toggle("hidden",!execState.ok);
+}
+{const o=showHome;showHome=function(push=true){const r=o(push);$("execSection").classList.toggle("hidden",!(execState.ok&&execState.uid===currentUserId));execCheck();return r}}
+{const o=hideAllMain;hideAllMain=function(){const r=o();$("execApp")?.classList.add("hidden");return r}}
+{const o=renderHistoryState;renderHistoryState=async function(state){if(state&&state.screen==="exec"){if(execState.ok)showExec(state.tab||"eff",false);else showHome(false);return}return o(state)}}
+const exNum=(v,d=1)=>Number(Number(v).toFixed(d)).toLocaleString("ko-KR");
+const exEffSt=v=>v>=90?["g","양호"]:v>=70?["w","주의"]:["c","부진"];
+function exRows(rows,max,opt={}){
+  if(!rows.length)return '<div class="ex-empty">표시할 DATA 가 없습니다.</div>';
+  return rows.map(r=>`<div class="ex-row${opt.wide?" wide":""}" title="${escapeHtml(r.title||"")}"><span class="l">${r.label}</span><span class="t"><i style="width:${Math.max(0,Math.min(100,r.value/max*100))}%${r.color?`;background:${r.color}`:""}"></i>${opt.mark?`<u style="left:${Math.min(100,opt.mark/max*100)}%"></u>`:""}</span><span class="v">${r.text}</span></div>`).join("");
+}
+function exShipStats(ships){
+  return ships.map(sh=>{
+    const items=[...sh.stages.values()].flatMap(st=>[...st.items.values()]);
+    const stt=productionItemsStats(items);let e=0,m=0,n=0;const works=[];
+    sh.stages.forEach(st=>st.items.forEach(it=>{const c=productionStdCalc(it);if(c){e+=c.earned;m+=c.md;n++;works.push({ship:sh.ship_no,stage:st.name,name:aiWorkName(it),std:it.std,md:it.md,eff:c.eff,kind:it.std_kind,earned:c.earned})}}));
+    const live=items.filter(it=>!it.norate&&!it.excluded);
+    return {no:sh.ship_no,type:sh.ship_type||"-",avg:stt.avg||0,total:stt.total,done:stt.done,left:live.filter(it=>(it.progress||0)<100).length,started:live.some(it=>(it.progress||0)>0),e,m,n,eff:m?e/m*100:null,works};
+  });
+}
+function execRenderEff(st){
+  const withEff=st.filter(x=>x.eff!==null).sort((a,b)=>a.eff-b.eff);
+  const E=withEff.reduce((a,x)=>a+x.e,0),M=withEff.reduce((a,x)=>a+x.m,0),N=withEff.reduce((a,x)=>a+x.n,0);
+  const all=M?E/M*100:null,low=withEff.filter(x=>x.eff<70).length,good=withEff.filter(x=>x.eff>=90).length;
+  let h=`<div class="ex-kpi"><div>전체 능률<b>${all===null?"-":Math.round(all)+"%"}</b><small>표준 ${exNum(E)}공수 ÷ 투입 ${exNum(M)}공수</small></div><div>능률을 볼 수 있는 작업<b>${N}건</b><small>${withEff.length}개 호선</small></div><div>양호(90% 이상)<b>${good}척</b></div><div>부진(70% 미만)<b>${low}척</b></div></div>`;
+  h+=`<div class="ex-card"><h3>호선별 능률</h3><div class="sub">능률 = 표준 공수 ÷ 실제 투입 공수. 100%(세로 선)보다 길면 표준보다 적은 인원으로 끝낸 것입니다. 능률이 낮은 호선부터 보여 줍니다.</div>`+
+    exRows(withEff.map(x=>{const s=exEffSt(x.eff);return {label:`${escapeHtml(x.no)} <small>${escapeHtml(x.type)}</small>`,value:x.eff,text:`${Math.round(x.eff)}% <span class="ex-st ${s[0]}">${s[1]}</span>`,title:`${x.no}호선 · 표준 ${exNum(x.e)}공수 · 투입 ${exNum(x.m)}공수 · 작업 ${x.n}건`}}),150,{mark:100})+`</div>`;
+  const works=st.flatMap(x=>x.works).filter(w=>w.md>=0.5).sort((a,b)=>(a.earned-a.md)-(b.earned-b.md)).slice(0,10);
+  h+=`<div class="ex-card"><h3>표준보다 인원이 많이 들어간 작업 TOP 10</h3><div class="sub">표준 공수보다 더 들어간 공수가 큰 순서입니다(투입 0.5공수 이상 작업만).</div>`+
+    exRows(works.map(w=>({label:`${escapeHtml(w.ship)} <small>${escapeHtml(w.stage)} · ${escapeHtml(w.name)}</small>`,value:w.eff,text:`${Math.round(w.eff)}% <small>+${exNum(w.md-w.earned)}공수</small>`,title:`표준 ${exNum(w.std,2)}공수(${w.kind}) · 투입 ${exNum(w.md,2)}공수`})),150,{wide:true,mark:100})+`</div>`;
+  h+=`<div class="ex-note">표준 공수는 0%부터 100%까지 앱에 기록한 호선 중 투입이 적은 쪽으로 잡습니다. 아직 대부분 1~2척 기준의 '임시' 표준이라, 호선이 쌓일수록 정확해집니다. 표준이 없는 작업은 능률 계산에서 빠집니다.</div>`;
+  return h;
+}
+function exDailySvg(daily){
+  const W=640,H=170,L=26,B=22,T=14,n=daily.length,max=Math.max(10,...daily.map(d=>d.people)),bw=(W-L-6)/n;
+  const y=v=>T+(H-T-B)*(1-v/max);
+  let g=`<line class="ax" x1="${L}" y1="${H-B}" x2="${W}" y2="${H-B}"/>`;
+  [0,.5,1].forEach(f=>{const v=Math.round(max*f);g+=`<line class="ax" x1="${L}" y1="${y(v)}" x2="${W}" y2="${y(v)}" stroke-dasharray="${f?"2 3":""}"/><text x="${L-4}" y="${y(v)+3}" text-anchor="end">${v}</text>`});
+  const top=Math.max(...daily.map(d=>d.people));
+  daily.forEach((d,i)=>{const x=L+i*bw+1,h=Math.max(0,(H-B)-y(d.people));
+    g+=`<rect class="bar" x="${x.toFixed(1)}" y="${y(d.people).toFixed(1)}" width="${Math.max(2,bw-2).toFixed(1)}" height="${h.toFixed(1)}" rx="2"><title>${aiMD(d.d)} · ${d.people}명 · 등록 ${d.recs}건</title></rect>`;
+    if(i%5===0||i===n-1)g+=`<text x="${(x+bw/2).toFixed(1)}" y="${H-7}" text-anchor="middle">${aiMD(d.d)}</text>`;
+    if(d.people===top&&top>0)g+=`<text class="val" x="${(x+bw/2).toFixed(1)}" y="${(y(d.people)-3).toFixed(1)}" text-anchor="middle">${d.people}</text>`});
+  return `<svg class="ex-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="최근 30일 하루 투입 인원">${g}</svg>`;
+}
+function exWeeklySvg(weekly){
+  const W=640,H=180,L=30,B=24,T=16,n=weekly.length,max=Math.max(10,...weekly.flatMap(w=>[w.plan,w.actual])),gw=(W-L-6)/n,bw=Math.min(46,gw/2-8);
+  const y=v=>T+(H-T-B)*(1-v/max);
+  let g=`<line class="ax" x1="${L}" y1="${H-B}" x2="${W}" y2="${H-B}"/>`;
+  weekly.forEach((w,i)=>{const cx=L+i*gw+gw/2;
+    [["plan",""],["actual"," o"]].forEach(([k,c],j)=>{const v=w[k],x=cx+(j?2:-bw-2);
+      g+=`<rect class="bar${c}" x="${x.toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0,(H-B)-y(v)).toFixed(1)}" rx="3"><title>${aiMD(w.week)} 주 · ${j?"실적":"계획"} ${v}명</title></rect><text class="val" x="${(x+bw/2).toFixed(1)}" y="${(y(v)-3).toFixed(1)}" text-anchor="middle">${v}</text>`});
+    g+=`<text x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle">${aiMD(w.week)} 주</text>`});
+  return `<svg class="ex-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="주별 계획 대비 실적 연인원">${g}</svg>`;
+}
+function execRenderAll(st,d,pr){
+  const live=st.filter(x=>x.total);const T=live.reduce((a,x)=>a+x.total,0),D=live.reduce((a,x)=>a+x.done,0),left=live.reduce((a,x)=>a+x.left,0);
+  const avg=T?live.reduce((a,x)=>a+x.avg*x.total,0)/T:0;
+  const lastDay=[...(d.daily||[])].reverse().find(x=>x.people>0);
+  const cnt={};(pr||[]).forEach(r=>{cnt[r["등급"]]=(cnt[r["등급"]]||0)+1});
+  let h=`<div class="ex-kpi"><div>전체 공정률<b>${exNum(avg)}%</b><small>완료 ${D.toLocaleString("ko-KR")} / ${T.toLocaleString("ko-KR")}건</small></div><div>미비작업<b>${left.toLocaleString("ko-KR")}건</b><small>${live.length}개 호선</small></div><div>최근 하루 투입<b>${lastDay?lastDay.people+"명":"-"}</b><small>${lastDay?aiMD(lastDay.d)+" 일일작업 기준":"등록 없음"}</small></div><div>불출중 자재<b>${d.loans?.open??0}건</b><small>7일 넘게 미반납 ${d.loans?.over7??0}건</small></div></div>`;
+  h+=`<div class="ex-card"><h3>우선순위 작업 (D-day 등급)</h3><div class="sub">PE 블록 · 절점을 목표일 기준으로 나눈 건수입니다.</div><div class="ex-grade">${[["최긴급","c"],["긴급","w"],["보통","g"],["인도지연","c"],["여유",""]].map(([g,c])=>`<div><span class="ex-st ${c}">${g}</span><b>${cnt[g]||0}</b></div>`).join("")}</div></div>`;
+  const wk=d.weekly||[];
+  h+=`<div class="ex-card"><h3>주별 계획 대비 실적 (연인원)</h3><div class="sub">연인원 = 요일마다 투입 인원을 더한 값. 계획은 주간계획, 실적은 일일작업 등록 기준입니다. 이번 주는 아직 진행 중입니다.</div><div class="ex-leg"><span>계획</span><span class="o">실적</span></div>${exWeeklySvg(wk)}</div>`;
+  h+=`<div class="ex-card"><h3>하루 투입 인원 (최근 30일)</h3><div class="sub">일일작업에 이름이 올라간 인원(같은 사람은 1명). 막대에 손을 대면 날짜와 건수가 나옵니다.</div>${exDailySvg(d.daily||[])}</div>`;
+  const started=live.filter(x=>x.started).sort((a,b)=>b.avg-a.avg);
+  h+=`<div class="ex-card"><h3>호선별 공정률</h3><div class="sub">작업이 시작된 ${started.length}개 호선(전체 ${live.length}개 중). 공정률이 높은 순서입니다.</div>`+exRows(started.map(x=>({label:`${escapeHtml(x.no)} <small>${escapeHtml(x.type)}</small>`,value:x.avg,text:`${exNum(x.avg)}% <small>${x.done}/${x.total}</small>`,title:`${x.no}호선 · 완료 ${x.done}/${x.total}건 · 미비 ${x.left}건`})),100)+`</div>`;
+  const leftTop=started.filter(x=>x.left).sort((a,b)=>b.left-a.left).slice(0,10),lm=Math.max(1,...leftTop.map(x=>x.left));
+  h+=`<div class="ex-card"><h3>미비작업이 많은 호선 TOP 10</h3><div class="sub">작업이 시작된 호선 중 공정률 100% 미만 작업 수입니다.</div>`+exRows(leftTop.map(x=>({label:`${escapeHtml(x.no)} <small>${escapeHtml(x.type)}</small>`,value:x.left,text:`${x.left}건 <small>${exNum(x.avg)}%</small>`,title:`${x.no}호선 · 미비 ${x.left}건 / 전체 ${x.total}건`})),lm)+`</div>`;
+  const au=d.authors||[],am=Math.max(1,...au.map(a=>a.recs));
+  h+=`<div class="ex-card"><h3>직 · 반장별 일일작업 등록 (최근 14일)</h3><div class="sub">누가 얼마나 꾸준히 입력하는지 봅니다. 오른쪽은 등록 건수와 등록한 날 수입니다.</div>`+exRows(au.map(a=>({label:escapeHtml(a.name),value:a.recs,text:`${a.recs}건 <small>${a.days}일</small>`,title:`${a.name} · 마지막 등록 ${aiMD(a.last)}`})),am)+`</div>`;
+  const lb=d.loans?.by||[],bm=Math.max(1,...lb.map(x=>x.n));
+  h+=`<div class="ex-card"><h3>불출중 자재 (종류별)</h3><div class="sub">오른쪽 작은 글씨는 7일 넘게 반납되지 않은 건수입니다.</div>`+exRows(lb.map(x=>({label:escapeHtml(x.cat),value:x.n,text:`${x.n}건 <small>7일↑ ${x.over7}</small>`,title:`${x.cat} · 불출중 ${x.n}건`})),bm)+`</div>`;
+  return h;
+}
+async function showExec(tab="eff",push=true){
+  if(!execState.ok){showHome(false);return}
+  hideAllMain();showHeader();$("execApp").classList.remove("hidden");execState.tab=tab;
+  $("execTabEff").classList.toggle("on",tab==="eff");$("execTabAll").classList.toggle("on",tab!=="eff");
+  if(push)pushState({screen:"exec",tab,admin:isAdmin});
+  const status=$("execStatus"),box=$("execContent");
+  try{
+    if(!execState.data||Date.now()-execState.at>120000){
+      status.textContent="DATA 를 모으는 중…";box.innerHTML="";
+      const [ships,dr,pr]=await Promise.all([aiShips(),supabase.rpc("exec_dashboard_data"),aiPriority().catch(()=>[])]);
+      if(dr.error)throw dr.error;
+      execState.data={st:exShipStats(ships),d:dr.data||{},pr};execState.at=Date.now();
+    }
+    if($("execApp").classList.contains("hidden")||execState.tab!==tab)return;
+    status.textContent=`${aiMD(localToday())} 기준`;
+    box.innerHTML=tab==="eff"?execRenderEff(execState.data.st):execRenderAll(execState.data.st,execState.data.d,execState.data.pr);
+  }catch(e){status.textContent="불러오지 못했습니다: "+(e?.message||e)}
+}
+$("openExecEffBtn").onclick=()=>showExec("eff");
+$("openExecAllBtn").onclick=()=>showExec("all");
+$("execTabEff").onclick=()=>showExec("eff");
+$("execTabAll").onclick=()=>showExec("all");
 
 initialize();
 </script>
