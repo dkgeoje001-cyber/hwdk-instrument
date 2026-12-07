@@ -3961,8 +3961,8 @@ function productionZoneOf(t,stage,area){
   return PROD_ZONE.get(`${t}|${productionNormalize(stage)}|${productionNormalize(area)}`)||"";
 }
 const PROD_ZONE_W={LNG:{"P/D":0.1,"기장":0.3,"선장":0.4,"선수":0.2},LPG:{"P/D":0.1,"기장":0.3,"선장":0.4,"선수":0.2},VLCC:{"기장":0.3,"선장":0.5,"선수":0.2}};
-/* 표준 공정률: P.E 는 K/L 40일 전 0% → 매일 0.5%씩 → K/L 날 20%(20일 전 10%, 11-13) · DOCK 은 K/L ~ L/C 를 n 등분해 10%씩 · 안벽은 L/C 날 base, per 일마다 inc (최대 100) */
-const PROD_PE_DAYS=40,PROD_PE_STD=20;
+/* 표준 공정률: P.E 는 K/L 14일(2주) 전 0% → 매일 약 1.4%씩 → K/L 날 20%(7일 전 10%, 12-04 · 전에는 40일) · DOCK 은 K/L ~ L/C 를 n 등분해 10%씩 · 안벽은 L/C 날 base, per 일마다 inc (최대 100) */
+const PROD_PE_DAYS=14,PROD_PE_STD=20;
 const PROD_STD_RULE={LNG:{n:5,base:70,per:30,inc:10},LPG:{n:7,base:90,per:10,inc:10/3},VLCC:{n:8,base:100,per:0,inc:0}};
 function productionDays(a,b){return Math.round((Date.parse(b+"T00:00:00Z")-Date.parse(a+"T00:00:00Z"))/86400000)}
 function productionStdRate(ship){
@@ -4160,6 +4160,7 @@ async function productionBuildShips(shipFilter=""){
   /* 함께 등록한 묶음(batch_id)의 투입 인원은 합계에 한 번만 더합니다. */
   let manpowerTotal=0;const countedBatches=new Set(),corr=productionCorrIndex(schedules);   /* 11-27 [수정] */
   schedules.forEach(r=>{
+    if(r.is_baseline&&!ships.has(productionNormalize(r.ship_no)))return;   /* 12-04: 인도 호선(마스터 비활성)은 기초 공정률 기록만 남아도 안 보임 */
     const ship=getShip(r.ship_no,r.ship_type||""),manpower=Number(r.manpower||0)||0,workDate=productionDateOnly(r.work_date);
     /* 기초 공정률 기록: 그 작업의 공정률(가장 높은 값)에만 반영 */
     if(r.is_baseline){
