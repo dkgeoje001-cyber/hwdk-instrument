@@ -8224,6 +8224,7 @@ async function prRefDecorate(){
    · 미입력 = 그날 주간계획을 올린 반장인데 그 날짜 일일작업 등록이 한 건도 없는 경우(지난 날만).
    · 일괄 등록 경고 = 일일작업을 등록할 때 한 사람이 하루 8개가 넘는 작업에 올라가거나, 2일 넘게 지난 날짜로 올릴 때 확인 창. */
 const BULK_LIMIT=8;
+const DAILY_BULK_CONFIRM=false;   /* 12-08: 등록 전 확인 창 끔(사용자 요청). 다시 켜려면 true */
 /* 전체 명단 · 계획 대비 실적 표는 공정팀 · 소장 · 대표만 본다(DB: is_gap_viewer). 직/반장 본인은 자기 것만. */
 var gapView={uid:"",ok:false};
 async function gapViewCheck(){const id=currentUserId||"";if(gapView.uid===id)return gapView.ok;let ok=false;try{const {data,error}=await supabase.rpc("is_gap_viewer");ok=!error&&data===true}catch(e){}
@@ -8334,7 +8335,7 @@ async function dailyBulkWarn(payload){
  supabase.from=(t)=>{const q=prevFrom(t);if(t!=="production_schedules"||isGuest)return q;
   return new Proxy(q,{get(o,k){
     if(k==="insert")return (payload,...rest)=>{
-      const p=(async()=>{let w="";try{w=await dailyBulkWarn(payload)}catch(e){}
+      const p=(async()=>{let w="";if(DAILY_BULK_CONFIRM){try{w=await dailyBulkWarn(payload)}catch(e){}}
         if(w&&!confirm(w))return {data:null,error:{message:"등록을 취소했습니다. 작업일과 투입 인원을 다시 확인해 주세요."}};
         return await o.insert(payload,...rest)})();
       return {then:(a,b)=>p.then(a,b),catch:f=>p.catch(f),finally:f=>p.finally(f)}};
