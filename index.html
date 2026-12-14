@@ -8341,6 +8341,45 @@ async function dailyBulkWarn(payload){
       return {then:(a,b)=>p.then(a,b),catch:f=>p.catch(f),finally:f=>p.finally(f)}};
     const v=o[k];return typeof v==="function"?v.bind(o):v}})};}
 
+
+/* ===== AI 질문하기 DATA 추가 (2026-12-14) =====
+   · 요일별 계획 인원 · 생산 인원 대비 여유/초과: 누구나(주간계획 목록에 이미 보이는 내용).
+   · 계획 대비 실적 · 일일작업 미입력 반장: 공정팀 · 소장 · 대표만(is_gap_viewer).
+   · 인원별 작업 투입: 5번 종합 분석을 볼 수 있는 사람만(DB 함수가 막는다). */
+async function aiExtraContext(q){
+  const out=[];
+  try{
+    const wkWords=/인원|명|부족|여유|초과|남|배치|계획|실적|미입력|미실행|투입|주간|이번\s*주|다음\s*주|지난\s*주/.test(q);
+    if(wkWords){
+      const base=wkThis(),weeks=/다음\s*주/.test(q)?[wkAdd(base,7)]:/지난\s*주|저번\s*주/.test(q)?[wkAdd(base,-7)]:[base,wkAdd(base,7)];
+      await wkProdLoad();const total=wkRosterSet().size,viewer=await gapViewCheck();
+      for(const week of weeks){
+        const {data,error}=await supabase.from(WEEKLY_TABLE).select("*").eq("week_start",week).order("id",{ascending:true});
+        if(error)continue;const rows=data||[];
+        const head=`${wkRange(week)} (${week===base?"이번 주":week>base?"다음 주":"지난 주"})`;
+        if(!rows.length){out.push(`## ${head} 요일별 계획 인원\n등록된 주간계획이 없습니다.`);continue}
+        const lines=WEEK_DAYS.map(d=>{const day=rows.filter(r=>(r.work_days||[]).includes(d)),g=wkDayGap(rows,d);
+          return `· ${d} ${wkMD(wkDayDate(week,d))}: 계획 ${day.length}건 · 계획 인원 ${g?g.planned:wkPeopleCount(day,d)}명${g?` · 생산 인원 ${g.total}명 중 ${g.gap>0?`여유 ${g.gap}명`:g.gap<0?`초과 ${-g.gap}명`:"딱 맞음"}`:""}`});
+        out.push(`## ${head} 요일별 계획 인원과 생산 인원 대비 여유/초과\n생산 인원 총원 ${total}명(기사 · 기감 · 반원 · 부반장 · 반장 · 직장). 여유 = 계획에 이름이 없는 인원, 초과 = 총원보다 많이 잡힌 인원.\n${lines.join("\n")}`);
+        if(viewer&&week<=base){
+          const keep=wkActual;await wkActualLoad(week);
+          const cmp=WEEK_DAYS.map(d=>[d,wkDayCompare(rows,week,d)]).filter(([,c])=>!c.future);wkActual=keep;
+          if(cmp.length)out.push(`## ${head} 계획 대비 실적(주간계획 ↔ 일일작업)\n같은 작업(호선 · STAGE · 구역 · 작업구분 · 작업방식)을 같은 날짜로 맞춘 결과.\n${cmp.map(([d,c])=>`· ${d} ${wkMD(c.date)}${c.isToday?"(오늘, 진행 중)":""}: 계획 작업 ${c.planN}건 · 실행 ${c.doneN}건 · 미실행 ${c.notDone.length}건 · 계획 외 실적 ${c.extra.length}건 · 계획 인원 ${c.np}명 · 실투입 ${c.na}명 · 일일작업 미입력 반장: ${c.missing.length?c.missing.join(", "):"없음"}${c.absent.length?` · 계획했는데 실적에 없는 사람 ${c.absent.length}명(${c.absent.slice(0,25).join(", ")}${c.absent.length>25?" 외":""})`:""}`).join("\n")}`);
+        }
+      }
+    }
+    if(/누가|누구|사람|인원별|개인|배워|배우|부족한 사람|많이\s*한|적게\s*한|경험|숙련|투입\s*현황/.test(q)){
+      const {data,error}=await supabase.rpc("exec_people_work");
+      if(!error&&data&&Array.isArray(data.people)&&data.people.length){
+        const cats=(data.cats||[]).map(c=>c.cat);
+        out.push(`## 인원별 작업 투입 현황 (${data.from} ~ ${data.to}, 단위 공수)\n작업 종류: ${cats.join(" · ")}\n${data.people.slice(0,110).map(p=>`· ${p.name}(${p.title||"-"}) 합계 ${p.md} · ${cats.map(c=>`${c} ${(p.cats&&p.cats[c])||0}`).join(" · ")} · 근무 ${p.days}일`).join("\n")}`);
+      }
+    }
+  }catch(e){}
+  return out.join("\n\n");
+}
+{const o=aiContext;aiContext=async function(q){const [a,b]=await Promise.all([aiExtraContext(q),o(q)]);return a?(a+"\n\n"+b).slice(0,60000):b}}
+
 initialize();
 </script>
 </body>
