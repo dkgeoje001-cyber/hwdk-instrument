@@ -891,6 +891,38 @@ body.guest-mode #pwRow,body.guest-mode #pwWarn{display:none!important}
 .wk-tbl .c-l{padding:1px 0;border-top:1px dotted #e2e8f0}
 .wk-tbl .c-l b{color:#16324f}
 .wk-tbl tr.tot td{background:#f7f9fb;font-weight:900;text-align:center;color:#16324f}
+/* 12-17: 주간계획 수정 */
+.wk-it-m .edit{margin-left:auto;padding:4px 9px;font-size:12px;background:#dbe9f6;color:#16324f}
+.wk-it-m .edit+.del{margin-left:0}
+.wk-tbl .c-l.ed{cursor:pointer;border-radius:4px}
+.wk-tbl .c-l.ed:hover{background:#fff4c2}
+.wk-tbl .c-l.ed:active{background:#fde68a}
+.wk-tbl .c-l .c-e{float:right;margin:1px 0 0 4px;padding:0 5px;border-radius:4px;background:#dbe9f6;color:#16324f;font-size:10px;font-weight:900;font-style:normal;line-height:15px;white-space:nowrap}
+.wk-tbl .c-l.ed::after{content:"";display:block;clear:both}
+.wk-ed-mask{position:fixed;inset:0;z-index:9200;background:rgba(15,25,40,.55);display:flex;align-items:flex-start;justify-content:center;padding:18px 10px 40px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wk-ed-box{width:100%;max-width:520px;background:#fff;border-radius:14px;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.wk-ed-box>label{display:block;margin:12px 0 5px;font-size:13px;font-weight:800;color:#334155}
+.wk-ed-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.wk-ed-h b{font-size:19px;color:#16324f}
+.wk-ed-h button{width:auto;flex:none;margin:0;padding:8px 12px;font-size:13px}
+.wk-ed-work{padding:10px 12px;border:1px solid #cfd8df;border-radius:10px;background:#f8fafc}
+.wk-ed-work small{display:block;margin-top:4px;font-size:12px;color:#64748b}
+.wk-ed-lock{margin-top:6px;font-size:12px;line-height:1.5;color:#7a8794}
+.wk-ed-sys{display:flex;flex-wrap:wrap;gap:6px}
+.wk-ed-sys button{width:auto;margin:0;padding:9px 13px;border:1px solid #cfd8df;border-radius:8px;background:#fff;color:#475569;font-size:14px;font-weight:900}
+.wk-ed-sys button.on{background:#16324f;border-color:#16324f;color:#fff}
+.wk-ed-box .wk-note{width:100%;box-sizing:border-box}
+.wk-ed-box>label.wk-ed-mate{display:flex;align-items:flex-start;gap:8px;margin-top:10px;padding:9px 10px;border-radius:8px;background:#f1f6fb;font-size:13px;line-height:1.45;color:#16324f;cursor:pointer}
+.wk-ed-mate input{width:18px;height:18px;flex:none;margin:1px 0 0}
+.wk-ed-mate small{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:#64748b}
+.wk-ed-msg{min-height:20px;margin-top:10px;font-size:14px;font-weight:800;color:#a32626}
+.wk-ed-btns{display:flex;gap:8px;margin-top:6px}
+.wk-ed-btns button{flex:1;width:auto;margin:0;padding:13px;font-size:16px;font-weight:800;border-radius:8px;border:0}
+.wk-ed-btns .wk-ed-save{flex:2;background:#16324f;color:#fff}
+.wk-ed-btns .wk-ed-save:disabled{opacity:.55}
+.wk-ed-list{margin-top:8px;border:1px solid #dbe2e8;border-radius:10px;overflow:hidden}
+.wk-ed-list .del{display:none}
+#wkEditToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99980;max-width:90vw;padding:12px 18px;border-radius:10px;background:#1d6b38;color:#fff;font-size:15px;font-weight:700;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.25);display:none}
 /* 5. 종합 분석(대표 전용) (12-03) */
 .module-exec{background:#16324f;color:#fff;border-color:#16324f}.module-exec .module-sub{color:#c9d6e3}
 .ex-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px}
@@ -4801,7 +4833,7 @@ function weeklyItemHtml(r,hl=""){
   const sys=items.length?items.join(" · "):(r.system&&systemItems(r.system).length>1?"SYSTEM 전체":(r.system||""));
   const meta=[dayText,wkCrewText(r),r.leader_name?`반장 ${escapeHtml(r.leader_name)}${r.team_name?` (${escapeHtml(r.team_name)})`:""}`:""].filter(Boolean).join(" · ");
   const canDelete=isAdmin||r.created_by===currentUserId;
-  return `<div class="wk-it${r.is_missing?" miss":""}"><div class="wk-it-t"><span class="wk-ship">${escapeHtml(`${r.ship_type||""} ${r.ship_no||""}`.trim())}</span><span class="wk-work">${r.is_missing?'<span class="wk-mtag">누락</span>':""}${escapeHtml(`${r.area} · ${r.work_type} ${r.work_method}`)}${sys?` <span class="wk-sub">(${escapeHtml(sys)})</span>`:""}</span><span class="wk-stg ${wkStageClass(r.stage)}">${escapeHtml(r.stage||"-")}</span></div><div class="wk-it-m"><span>${meta}</span>${canDelete?`<button type="button" class="del" data-wk-del="${escapeHtml(r.id)}">삭제</button>`:""}</div>${Array.isArray(r.worker_names)&&r.worker_names.filter(Boolean).length?`<div class="wk-it-p">투입 · ${escapeHtml(r.worker_names.filter(Boolean).join(", "))}</div>`:""}${r.note?`<div class="wk-it-n">비고 · ${escapeHtml(r.note)}</div>`:""}</div>`;
+  return `<div class="wk-it${r.is_missing?" miss":""}"><div class="wk-it-t"><span class="wk-ship">${escapeHtml(`${r.ship_type||""} ${r.ship_no||""}`.trim())}</span><span class="wk-work">${r.is_missing?'<span class="wk-mtag">누락</span>':""}${escapeHtml(`${r.area} · ${r.work_type} ${r.work_method}`)}${sys?` <span class="wk-sub">(${escapeHtml(sys)})</span>`:""}</span><span class="wk-stg ${wkStageClass(r.stage)}">${escapeHtml(r.stage||"-")}</span></div><div class="wk-it-m"><span>${meta}</span>${wkCanEdit(r)?`<button type="button" class="edit" data-wk-edit="${escapeHtml(r.id)}">수정</button>`:""}${canDelete?`<button type="button" class="del" data-wk-del="${escapeHtml(r.id)}">삭제</button>`:""}</div>${Array.isArray(r.worker_names)&&r.worker_names.filter(Boolean).length?`<div class="wk-it-p">투입 · ${escapeHtml(r.worker_names.filter(Boolean).join(", "))}</div>`:""}${r.note?`<div class="wk-it-n">비고 · ${escapeHtml(r.note)}</div>`:""}</div>`;
 }
 function renderWeeklyList(){
   const box=$("weeklyListContent"),week=weeklyListWeek,rows=weeklyListRows;
@@ -7983,9 +8015,9 @@ function wkScheduleTableHtml(rows,week){
   const cell=(list,d)=>{
     const day=wkSortRows(list.filter(r=>(r.work_days||[]).includes(d)));
     if(!day.length)return '<td class="none">-</td>';
-    return `<td>${wkCellActual(list,d,week)}<div class="c-h">${day.length}건 · ${wkPeopleCount(day,d)}명</div>${(()=>{const m=new Map();day.forEach(r=>{const k=`<b>${escapeHtml(r.ship_no||"")}</b> ${escapeHtml(r.area||"")} · ${escapeHtml([r.work_type,r.work_method].filter(Boolean).join(" "))}${r.is_missing?" (누락)":""}`;m.set(k,(m.get(k)||0)+1)});return [...m].map(([k,n])=>`<div class="c-l">${k}${n>1?` ×${n}`:""}</div>`).join("")})()}</td>`;
+    return `<td>${wkCellActual(list,d,week)}<div class="c-h">${day.length}건 · ${wkPeopleCount(day,d)}명</div>${(()=>{const m=new Map();day.forEach(r=>{const k=`<b>${escapeHtml(r.ship_no||"")}</b> ${escapeHtml(r.area||"")} · ${escapeHtml([r.work_type,r.work_method].filter(Boolean).join(" "))}${r.is_missing?" (누락)":""}`;const v=m.get(k)||{n:0,ids:[]};v.n++;if(wkCanEdit(r))v.ids.push(r.id);m.set(k,v)});return [...m].map(([k,v])=>`<div class="c-l${v.ids.length?" ed":""}"${v.ids.length?` data-wk-edit="${escapeHtml(v.ids.join(","))}" role="button" tabindex="0" title="눌러서 수정"`:""}>${v.ids.length?'<i class="c-e">수정</i>':""}${k}${v.n>1?` ×${v.n}`:""}</div>`).join("")})()}</td>`;   /* 12-17: 고칠 수 있는 줄은 [수정] → 수정 창 */
   };
-  let html=`<div class="wk-tbl-t">직 · 반장별 주간 스케줄</div><div class="wk-tbl-s">칸 = 그날 계획(호선 · 구역 · 작업, 같은 작업이 SYSTEM만 다르면 ×건수). 표가 넓으면 옆으로 밀어서 봅니다. 요일 버튼을 누르면 그날 목록만 볼 수 있습니다.</div><div class="wk-tbl-wrap"><table class="wk-tbl"><tr><th class="who">직 · 반장</th>${WEEK_DAYS.map(d=>`<th>${d} ${wkMD(wkDayDate(week,d))}<small>${rows.filter(r=>(r.work_days||[]).includes(d)).length}건 · ${wkPeopleCount(rows,d)}명</small></th>`).join("")}</tr>`;
+  let html=`<div class="wk-tbl-t">직 · 반장별 주간 스케줄</div><div class="wk-tbl-s">칸 = 그날 계획(호선 · 구역 · 작업, 같은 작업이 SYSTEM만 다르면 ×건수). 표가 넓으면 옆으로 밀어서 봅니다. 요일 버튼을 누르면 그날 목록만 볼 수 있습니다.${rows.some(wkCanEdit)?" <b>[수정]</b>이 붙은 줄을 누르면 그 계획을 바로 고칩니다.":""}</div><div class="wk-tbl-wrap"><table class="wk-tbl"><tr><th class="who">직 · 반장</th>${WEEK_DAYS.map(d=>`<th>${d} ${wkMD(wkDayDate(week,d))}<small>${rows.filter(r=>(r.work_days||[]).includes(d)).length}건 · ${wkPeopleCount(rows,d)}명</small></th>`).join("")}</tr>`;
   groups.forEach(g=>{
     const glist=g.members.flatMap(m=>find(m.name));
     html+=`<tr class="sh"><td colspan="7">■ ${escapeHtml(g.title)} — 계획 ${glist.length}건 · ${wkPeopleCount(glist)}명</td></tr>`;
@@ -8379,6 +8411,120 @@ async function aiExtraContext(q){
   return out.join("\n\n");
 }
 {const o=aiContext;aiContext=async function(q){const [a,b]=await Promise.all([aiExtraContext(q),o(q)]);return a?(a+"\n\n"+b).slice(0,60000):b}}
+
+/* ===== 주간계획 수정 (2026-12-17) =====
+   · 계획 목록의 [수정] · [전체] 스케줄 표 작업 줄의 [수정] → 수정 창. 작성자 본인 · 관리자만(삭제와 같음 · DB 정책 production_weekly_plans_update_owner_admin).
+   · 고치는 것: 작업 요일 · SYSTEM · 투입 인원(이름) · 본/지원 인원 · 비고. 호선 · STAGE · 구역 · 작업 · 계획 주는 잠금(바꾸려면 삭제 후 새로 등록).
+   · 그 계획 1건이 바뀐다(새 등록 아님). 체크하면 함께 등록한 계획(같은 batch)의 투입 인원도 같이 바꾼다.
+   · 이름 없이 인원 수만 적은 옛 계획에서 인원 수를 고치면 묶음에서 떼어(batch_id 새로) 따로 센다 — 묶음 인원 한 번 세기가 어긋나지 않게. */
+function wkCanEdit(r){return !!r&&!isGuest&&(isAdmin||r.created_by===currentUserId)}
+function wkEditClose(){const m=document.getElementById("wkEditMask");if(!m)return;m.remove();document.body.style.overflow=wkEditClose._ov||""}
+function wkEditMask(inner,label){
+  wkEditClose();
+  const m=document.createElement("div");m.id="wkEditMask";m.className="wk-ed-mask";
+  m.innerHTML=`<div class="wk-ed-box" role="dialog" aria-modal="true" aria-label="${escapeHtml(label)}">${inner}</div>`;
+  wkEditClose._ov=document.body.style.overflow;document.body.style.overflow="hidden";document.body.appendChild(m);
+  m.querySelectorAll(".wk-ed-x").forEach(b=>{b.onclick=wkEditClose});
+  return m;
+}
+function wkEditToast(text){
+  let t=document.getElementById("wkEditToast");
+  if(!t){t=document.createElement("div");t.id="wkEditToast";document.body.appendChild(t)}
+  t.textContent=text;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>{t.style.display="none"},2500);
+}
+/* 본 · 지원 나누기 — 그 계획을 올린 사람(반장)의 반 기준(관리자가 남의 계획을 고칠 때도 같게) */
+function wkEditSplit(names,author){
+  const mk=personKey(author),mine=scheduleCrews.filter(c=>personKey(c.leader)===mk);
+  if(!mine.length)return {own:false,main:[...names],support:[]};
+  const keys=new Set([mk]);mine.forEach(c=>c.people.forEach(p=>keys.add(personKey(p))));
+  const main=[],support=[];names.forEach(n=>(keys.has(personKey(n))?main:support).push(n));
+  return {own:true,main,support};
+}
+/* 스케줄 표의 한 줄에 계획이 여러 건(SYSTEM만 다름)이면 먼저 고르게 한다 */
+function wkEditPick(ids){
+  const list=ids.map(id=>weeklyListRows.find(x=>String(x.id)===String(id))).filter(wkCanEdit);
+  if(!list.length)return;
+  if(list.length===1){wkEditOpen(list[0].id);return}
+  const m=wkEditMask(`<div class="wk-ed-h"><b>수정할 계획 고르기</b><button type="button" class="wk-ed-x secondary">닫기</button></div><div class="wk-ed-lock">같은 작업으로 등록된 계획이 ${list.length}건입니다. 고칠 계획의 [수정]을 누르세요.</div><div class="wk-ed-list">${wkSortRows(list).map(r=>weeklyItemHtml(r)).join("")}</div>`,"수정할 계획 고르기");
+  m.querySelectorAll("[data-wk-edit]").forEach(b=>{b.onclick=()=>wkEditOpen(b.dataset.wkEdit)});
+}
+function wkEditOpen(id){
+  const r=weeklyListRows.find(x=>String(x.id)===String(id));
+  if(!r)return;
+  if(!wkCanEdit(r)){$("weeklyListStatus").textContent="작성자 본인과 관리자만 수정할 수 있습니다.";return}
+  const all=systemItems(r.system),multi=all.length>1;
+  const picked=new Set((Array.isArray(r.system_items)?r.system_items:[]).map(normalizeName).filter(x=>all.includes(x)));
+  const days=new Set(WEEK_DAYS.filter(d=>(r.work_days||[]).includes(d)));
+  const names0=(Array.isArray(r.worker_names)?r.worker_names:[]).map(normalizeName).filter(Boolean);
+  const mates=r.batch_id?weeklyListRows.filter(x=>x.id!==r.id&&x.batch_id===r.batch_id&&wkCanEdit(x)):[];
+  const numText=v=>v===null||v===undefined?"":String(v);
+  const m=wkEditMask(`<div class="wk-ed-h"><b>주간계획 수정</b><button type="button" class="wk-ed-x secondary">닫기</button></div>
+    <div class="wk-ed-work"><div class="wk-it-t"><span class="wk-ship">${escapeHtml(`${r.ship_type||""} ${r.ship_no||""}`.trim())}</span><span class="wk-work">${r.is_missing?'<span class="wk-mtag">누락</span>':""}${escapeHtml(`${r.area} · ${r.work_type} ${r.work_method}`)}${!multi&&r.system?` <span class="wk-sub">(${escapeHtml(r.system)})</span>`:""}</span><span class="wk-stg ${wkStageClass(r.stage)}">${escapeHtml(r.stage||"-")}</span></div><small>${escapeHtml(wkRange(r.week_start))} · 작성 ${escapeHtml(wkWho(r))}</small></div>
+    <div class="wk-ed-lock">호선 · 구역 · 작업은 여기서 바꿀 수 없습니다. 바꾸려면 [삭제] 후 새로 등록해 주세요.</div>
+    ${multi?`<label>SYSTEM <span class="wk-sub">· 여러 개 선택 · 안 고르면 전체</span></label><div class="wk-ed-sys">${all.map(x=>`<button type="button" data-sys="${escapeHtml(x)}" class="${picked.has(x)?"on":""}" aria-pressed="${picked.has(x)?"true":"false"}">${escapeHtml(x)}</button>`).join("")}</div>`:""}
+    <label>작업 요일</label><div class="wk-days">${weeklyDaysHtml()}</div>
+    <label>투입 인원 <span class="wk-sub">· 반장을 눌러 인원 선택</span></label><div class="wk-people"></div><div class="wk-split hidden"></div>
+    <div class="wk-grid3"><div><label>본 인원(명)<span class="wk-req">필수</span></label><input class="wk-main" type="number" min="0" step="1" inputmode="numeric" value="${escapeHtml(numText(r.main_manpower??r.manpower))}"></div><div><label>지원 인원(명)</label><input class="wk-support" type="number" min="0" step="1" inputmode="numeric" placeholder="비워도 됨" value="${escapeHtml(numText(r.support_manpower))}"></div><div><label>총원 <span class="wk-sub">· 자동</span></label><div class="wk-total empty">-</div></div></div>
+    ${mates.length?`<label class="wk-ed-mate"><input type="checkbox" class="wk-ed-mates"><span>함께 등록한 계획 ${mates.length}건도 같은 투입 인원으로 바꾸기<small>${escapeHtml(wkSortRows(mates).map(x=>`${x.area} · ${x.work_type} ${x.work_method}`).filter((x,i,a)=>a.indexOf(x)===i).join(", "))}</small></span></label>`:""}
+    <label>비고</label><input class="wk-note" autocomplete="off" placeholder="예) L/C 전 마무리, 자재 확인 필요" value="${escapeHtml(r.note||"")}">
+    <div class="wk-ed-msg" role="status"></div>
+    <div class="wk-ed-btns"><button type="button" class="wk-ed-x secondary">취소</button><button type="button" class="wk-ed-save">수정 저장</button></div>`,"주간계획 수정");
+  const mainEl=m.querySelector(".wk-main"),supEl=m.querySelector(".wk-support"),totalEl=m.querySelector(".wk-total"),msg=m.querySelector(".wk-ed-msg"),btn=m.querySelector(".wk-ed-save");
+  const say=t=>{msg.textContent=t};
+  weeklyBindDays(m.querySelector(".wk-days"),days);
+  m.querySelectorAll(".wk-days .wk-day").forEach(b=>{const on=days.has(b.dataset.day);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
+  m.querySelectorAll(".wk-ed-sys button").forEach(b=>{b.onclick=()=>{const x=b.dataset.sys;if(picked.has(x))picked.delete(x);else picked.add(x);b.classList.toggle("on",picked.has(x));b.setAttribute("aria-pressed",picked.has(x)?"true":"false")}});
+  weeklyBindTotal(mainEl,supEl,totalEl);
+  /* 이름을 바꾸면 본 · 지원 인원을 다시 나눈다. 열었을 때는 저장돼 있던 숫자 그대로 둔다. */
+  let ready=false,field=null;
+  const applyPeople=()=>{
+    if(!ready||!field)return;
+    const names=field.read().names,box=m.querySelector(".wk-split");
+    if(!names.length){box.classList.add("hidden");box.innerHTML="";return}
+    const sp=wkEditSplit(names,r.author_name);
+    mainEl.value=String(sp.main.length);supEl.value=sp.support.length?String(sp.support.length):"";totalEl._upd?.();
+    box.innerHTML=`<b>본 ${sp.main.length}명</b>${sp.own?` (${escapeHtml(wkWho(r))} 반)`:""}${sp.support.length?` · <span class="sup"><b>지원 ${sp.support.length}명</b></span>`:""}<span class="wk-auto">← 자동 · 숫자는 고칠 수 있음</span>`;
+    box.classList.remove("hidden");
+  };
+  field=createPeopleField(names0,null,{blockedReason:()=>"",onChange:applyPeople});
+  m.querySelector(".wk-people").appendChild(field);ready=true;
+  loadScheduleData().then(()=>{try{if(document.body.contains(field))field.recheck?.()}catch(e){}}).catch(()=>{});
+  btn.onclick=async()=>{
+    if(!days.size){say("작업 요일을 하나 이상 고르세요.");return}
+    const pr=field.read();
+    if(pr.pending){say(pr.pending);return}
+    const crew=weeklyReadCrew(mainEl,supEl);
+    if(crew.error){say(crew.error);return}
+    const hadNone=r.manpower===null||r.manpower===undefined;
+    if(crew.main===null&&!(hadNone&&crew.support===null)){say("본 인원을 적어 주세요(필수).");mainEl.focus();return}
+    const pnames=pr.names,now=new Date().toISOString();
+    const crewPart={manpower:crew.total,main_manpower:crew.main,support_manpower:crew.support,worker_names:pnames};
+    const upd={work_days:WEEK_DAYS.filter(d=>days.has(d)),...crewPart,note:normalizeName(m.querySelector(".wk-note").value)||null,updated_at:now};
+    if(multi)upd.system_items=all.filter(x=>picked.has(x));
+    const withMates=mates.length>0&&!!m.querySelector(".wk-ed-mates")?.checked;
+    const crewChanged=crew.total!==(r.manpower??null)||crew.main!==(r.main_manpower??null)||crew.support!==(r.support_manpower??null)||names0.length>0;
+    if(!withMates&&!pnames.length&&crewChanged&&r.batch_id&&weeklyListRows.some(x=>x.id!==r.id&&x.batch_id===r.batch_id))upd.batch_id=newScheduleBatchId();
+    btn.disabled=true;say("수정 저장 중...");
+    try{
+      const {data,error}=await supabase.from(WEEKLY_TABLE).update(upd).eq("id",r.id).select("id");
+      if(error)throw error;
+      if(!data||!data.length)throw new Error("수정 권한이 없거나 이미 삭제된 계획입니다. 목록을 새로 열어 주세요.");
+      let mateN=0;
+      if(withMates){const res=await supabase.from(WEEKLY_TABLE).update({...crewPart,updated_at:now}).in("id",mates.map(x=>x.id)).select("id");if(res.error)throw res.error;mateN=(res.data||[]).length}
+      const wrap=document.querySelector("#weeklyListContent .wk-tbl-wrap"),sx=wrap?wrap.scrollLeft:0,sy=window.scrollY;
+      wkEditClose();
+      await loadWeeklyList();
+      const w2=document.querySelector("#weeklyListContent .wk-tbl-wrap");if(w2)w2.scrollLeft=sx;window.scrollTo(0,sy);
+      const done=`수정했습니다 · ${r.ship_no} ${r.area} ${r.work_type} ${r.work_method}${mateN?` · 함께 등록한 ${mateN}건 인원도 변경`:""}`;
+      $("weeklyListStatus").textContent=done;wkEditToast(done);
+      try{wkCapLoad()}catch(e){}
+    }catch(e){btn.disabled=false;say("수정 실패: "+(weeklySchemaMessage(e)||e?.message||"오류"))}
+  };
+}
+$("weeklyListContent").addEventListener("click",e=>{const b=e.target.closest?.("[data-wk-edit]");if(!b)return;e.preventDefault();wkEditPick(String(b.dataset.wkEdit||"").split(",").filter(Boolean))});
+$("weeklyListContent").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const b=e.target.closest?.(".c-l[data-wk-edit]");if(!b)return;e.preventDefault();wkEditPick(String(b.dataset.wkEdit||"").split(",").filter(Boolean))});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("wkEditMask")&&!document.querySelector("#wkEditMask .people-field.open"))wkEditClose()});
+addEventListener("popstate",wkEditClose);
 
 initialize();
 </script>
