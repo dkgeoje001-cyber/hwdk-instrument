@@ -797,6 +797,12 @@ body.guest-mode [data-ec-ev-del],
 body.guest-mode [data-ec-photo-del],
 body.guest-mode [data-mat-photo-del]{display:none!important}
 .user-badge.guest{background:#fff4e0;color:#8a5a00;border:1px solid #f0c674}
+/* 12-28: 제한 모드 — 전체 사용 명단에 없는 사람은 2. 품질관리 · 3. 자재관리만 */
+body.limited-mode .lim-hide,body.limited-mode #aiAsk,body.limited-mode #homeMiss,body.limited-mode #homeBoard,body.limited-mode #moduleHome .quick-work-grid,body.limited-mode #execSection,body.limited-mode #fieldAddBanner,body.limited-mode #notificationBtn{display:none!important}
+.lim-note{display:none;margin:12px 0 2px;padding:11px 13px;border:1px solid #cfdbe6;border-radius:10px;background:#eef4f8;color:#16324f;font-size:14px;font-weight:700;line-height:1.5}
+body.limited-mode .lim-note{display:block}
+@media(max-width:720px){body.limited-mode .header-right{grid-template-columns:minmax(92px,1fr) minmax(76px,.8fr)}}
+@media(max-width:360px){body.limited-mode .header-right{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 #guestToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;max-width:90vw;padding:12px 18px;border-radius:10px;background:#333;color:#fff;font-size:15px;font-weight:700;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.25);display:none}
 /* AI 질문하기 */
 .ai-ask{margin:12px 0 4px;padding:12px;border:1px solid #c9d8ea;border-radius:12px;background:#f4f8fd;text-align:left}
@@ -8525,6 +8531,43 @@ $("weeklyListContent").addEventListener("click",e=>{const b=e.target.closest?.("
 $("weeklyListContent").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const b=e.target.closest?.(".c-l[data-wk-edit]");if(!b)return;e.preventDefault();wkEditPick(String(b.dataset.wkEdit||"").split(",").filter(Boolean))});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("wkEditMask")&&!document.querySelector("#wkEditMask .people-field.open"))wkEditClose()});
 addEventListener("popstate",wkEditClose);
+
+/* ===== 제한 모드 (2026-12-28) =====
+   · DB 의 '전체 사용 명단'(private.full_access_users)에 없는 사람은 2. 품질관리 · 3. 자재관리만 쓴다(관리자 계정은 늘 전체).
+   · 자료는 DB 에서 막혀 있다(정책 zz_limited_block · 트리거 zz_block_limited_write · 조회 함수의 확인 줄 · 사진 폴더 정책).
+     여기서는 홈에서 다른 칸을 숨기고, 다른 화면으로 가는 길을 한 번 더 막는다.
+   · 확인(rpc is_limited_user)이 실패하면 화면은 그대로 두고(전체 사용자를 잘못 막지 않게) DB 가 막는다. */
+var isLimited=false;
+const LIM_MSG="이 계정은 품질관리 · 자재관리만 사용할 수 있습니다.";
+function limToast(){
+  let t=document.getElementById("guestToast");
+  if(!t){t=document.createElement("div");t.id="guestToast";document.body.appendChild(t)}
+  t.textContent=LIM_MSG;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>{t.style.display="none"},2500);
+}
+function setLimitedMode(on){isLimited=!!on;document.body.classList.toggle("limited-mode",isLimited)}
+async function applyLimitedMode(){
+  let v=false;
+  try{const {data,error}=await _guestRawRpc("is_limited_user");v=!error&&data===true}catch(e){v=false}
+  setLimitedMode(v);
+}
+/* 로그인 · 다시 열기 때 게스트 확인 뒤에 이어서 확인. 로그아웃 · 관리자 로그인 때는 풀기 */
+{const o=setGuestMode;setGuestMode=function(on){const r=o(on);if(!on)setLimitedMode(false);return r}}
+{const o=applyGuestMode;applyGuestMode=async function(){await o();await applyLimitedMode()}}
+/* 홈: 2 · 3 구역이 아닌 칸에 표시를 붙여 둔다(제한 모드일 때만 숨겨짐) */
+document.querySelectorAll("#moduleHome .dashboard-section").forEach(s=>{const t=(s.querySelector(".dashboard-section-title")?.textContent||"").trim();if(!/^[23]\./.test(t))s.classList.add("lim-hide")});
+{const st=document.querySelector("#moduleHome .dashboard-stack");if(st){const n=document.createElement("div");n.id="limNote";n.className="lim-note";n.textContent="이 계정은 2. 품질관리 · 3. 자재관리만 사용할 수 있습니다.";st.parentNode.insertBefore(n,st)}}
+/* 다른 화면으로 가는 길 막기(뒤로가기로 돌아오는 경우 포함) */
+function limBack(){limToast();showHome(false);try{replaceState({screen:"home",admin:false})}catch(e){}}
+{const o=showScheduleTab;showScheduleTab=function(...a){if(isLimited)return limBack();return o.apply(this,a)}}
+{const o=showProductionDashboard;showProductionDashboard=function(...a){if(isLimited)return limBack();return o.apply(this,a)}}
+{const o=showPriority;showPriority=function(...a){if(isLimited)return limBack();return o.apply(this,a)}}
+{const o=showWeekly;showWeekly=function(...a){if(isLimited)return limBack();return o.apply(this,a)}}
+{const o=showBoard;showBoard=function(...a){if(isLimited)return limBack();return o.apply(this,a)}}
+{const o=showTk;showTk=function(...a){if(isLimited)return limBack();return o.apply(this,a)}}
+{const o=showRequestTab;showRequestTab=function(...a){if(isLimited)return limBack();return o.apply(this,a)}}
+{const o=showMyWork;showMyWork=function(...a){if(isLimited)return limBack();return o.apply(this,a)}}
+{const o=showExec;showExec=function(...a){if(isLimited)return limBack();return o.apply(this,a)}}
+{const o=renderRequestDetail;renderRequestDetail=function(...a){if(isLimited)return limBack();return o.apply(this,a)}}
 
 initialize();
 </script>
