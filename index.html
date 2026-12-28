@@ -803,6 +803,154 @@ body.limited-mode .lim-hide,body.limited-mode #aiAsk,body.limited-mode #homeMiss
 body.limited-mode .lim-note{display:block}
 @media(max-width:720px){body.limited-mode .header-right{grid-template-columns:minmax(92px,1fr) minmax(76px,.8fr)}}
 @media(max-width:360px){body.limited-mode .header-right{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* 12-28: 자재 생산관리 (3. 자재관리) — 선종 · 선사 · 호선 · STAGE · 구역별 자재, 입고 신청 · 출고 확인 */
+.module-matprod{background:#2f5f6b;color:#fff}
+#matProdApp{max-width:1240px}
+#matProdApp button{width:auto;margin:0}
+#matProdApp .prod-type-tab,#matProdApp .prod-hull-chip,#matProdApp .production-major-card{width:100%}
+#matProdApp label,.mp-modal label{display:block;margin:10px 0 4px;font-size:13px;line-height:18px;font-weight:800;color:#33404d}
+#matProdApp input[type=text],#matProdApp input[type=search],#matProdApp input[type=date],.mp-modal input,.mp-modal select{width:100%;min-width:0;height:auto;margin:0;padding:10px 11px;border:1px solid #c9d2db;border-radius:8px;font-size:15px;font-family:inherit;background:#fff;color:#222}
+.mp-search{margin-top:10px;max-width:320px}
+.mp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-top:12px}
+.mp-tile{padding:10px 12px;border:1px solid #dfe5ea;border-radius:10px;background:#f8fafc}
+.mp-tile span{display:block;font-size:12px;font-weight:700;color:#5b6b7b}
+.mp-tile b{display:block;margin-top:2px;font-size:20px;font-weight:900;color:#16324f}
+.mp-tile.o b{color:#2e5a16}.mp-tile.w b{color:#1d4f86}.mp-tile.r b{color:#9b1c1c}
+#matProdApp .mp-chip.mp-none{background:#f6f8fa}
+#matProdApp .mp-chip.mp-none .prod-hull-no,#matProdApp .mp-chip.mp-none .prod-hull-meta{color:#7b8794}
+.mp-major-sub{margin-top:6px;font-size:12px;font-weight:700;color:#4a5560;text-align:left}
+.mp-major-sub b{color:#9b1c1c}
+.mp-areas{padding:2px 12px 14px}
+.mp-areas-title{font-size:15px;font-weight:900;color:#16324f}
+.mp-areas-title span{margin-left:6px;font-size:12px;font-weight:700;color:#64748b}
+.mp-areas-empty{margin-top:8px;padding:14px;border:1px dashed #cbd5e1;border-radius:10px;color:#64748b;font-size:14px;text-align:center}
+.mp-area-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px}
+#matProdApp .mp-area-card{display:flex;flex-direction:column;align-items:stretch;gap:5px;width:100%;min-width:0;padding:12px;border:1px solid #cfd8df;border-radius:10px;background:#fff;color:#1f2933;text-align:left;font-weight:700}
+#matProdApp .mp-area-card:hover{border-color:#315f8c}
+#matProdApp .mp-area-card.over{border-color:#e99b9b;background:#fffafa}
+.mp-ac-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mp-ac-name{font-size:17px;font-weight:900;color:#16324f}
+.mp-ac-n{font-size:14px;font-weight:900;color:#16324f;white-space:nowrap}
+.mp-ac-tag{align-self:flex-start;padding:2px 8px;border-radius:999px;background:#eef4f8;color:#2f5f6b;font-size:12px;font-weight:800}
+.mp-ac-sub{font-size:12px;line-height:1.45;color:#4a5560}
+.mp-ac-cnt{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:13px;font-weight:800}
+.mp-ac-cnt .o{color:#2e5a16}.mp-ac-cnt .w{color:#1d4f86}.mp-ac-cnt .r{color:#9b1c1c}
+.mp-none-title{margin-top:14px;font-size:13px;font-weight:800;color:#64748b}
+.mp-none-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#matProdApp .mp-none-chip{padding:7px 11px;border:1px solid #dfe5ea;border-radius:999px;background:#f6f8fa;color:#52606d;font-size:13px;font-weight:700}
+.mp-none-chip span{color:#9aa5b1}
+#mpArea{display:flex;flex-wrap:wrap;gap:15px;align-items:flex-start}
+#mpArea .card{margin-bottom:0}
+.mp-main{flex:999 1 560px;min-width:0}
+.mp-side{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:15px}
+.mp-area-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
+.mp-area-head h2{margin:0;font-size:19px;color:#16324f}
+#matProdApp .mp-back{padding:8px 12px;border:1px solid #c9d2db;background:#fff;color:#16324f;font-size:13px}
+.mp-owner{padding:3px 10px;border-radius:999px;background:var(--oc,#475569);color:#fff;font-size:12px;font-weight:800}
+.mp-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#matProdApp .mp-pill{padding:9px 13px;border:1px solid #c9d2db;border-radius:999px;background:#fff;color:#33404d;font-size:13px;font-weight:800}
+#matProdApp .mp-pill.o{border-color:#b9d9a6;background:#e8f3e0;color:#2e5a16}
+#matProdApp .mp-pill.w{border-color:#b3cdea;background:#ddeaf7;color:#1d4f86}
+#matProdApp .mp-pill.r{border-color:#e99b9b;background:#fde8e8;color:#9b1c1c}
+#matProdApp .mp-pill.n{border-style:dashed;border-color:#8a96a3}
+#matProdApp .mp-pill.x{background:#f3f5f7;color:#4a5560}
+#matProdApp .mp-pill.active{background:#16324f;border-color:#16324f;border-style:solid;color:#fff}
+.mp-outbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border:2px solid #f2b04a;border-radius:10px;background:#fffaf0}
+.mp-outbar b{font-size:14px;font-weight:900;color:#16324f}
+.mp-outbar .mp-small{flex:1 1 200px}
+#matProdApp .mp-go,.mp-modal .mp-go{padding:10px 15px;border:1px solid #2e6b22;background:#2e6b22;color:#fff;font-size:14px}
+#matProdApp .mp-go.line{background:#fff;color:#2e6b22}
+.mp-tablewrap{overflow-x:auto;margin-top:12px}
+.mp-t{width:100%;min-width:700px;border-collapse:separate;border-spacing:0;border:1px solid #dfe5ea;border-radius:10px;overflow:clip;font-size:14px}
+.mp-t th,.mp-t td{border:0;border-bottom:1px solid #e6ebf0;padding:10px 9px;text-align:left;vertical-align:middle;background:#fff;white-space:normal}
+.mp-t thead th{background:#16324f;color:#fff;font-size:13px;font-weight:800;white-space:nowrap}
+.mp-t thead th.q{background:#2f5f6b}
+.mp-t tbody tr:last-child th,.mp-t tbody tr:last-child td{border-bottom:0}
+.mp-t tbody th{font-weight:900;color:#16324f;word-break:break-word}
+.mp-t .c{text-align:center}
+.mp-t .k-author,.mp-t .k-st,.mp-t .k-type{white-space:nowrap}
+.mp-t small{display:block;font-size:12px;font-weight:500;color:#5b6b7b}
+.mp-t tr.out th,.mp-t tr.out td{background:#f7fbf4}
+.mp-t tr.over th,.mp-t tr.over td{background:#fff6f6}
+.mp-t tr.ex th,.mp-t tr.ex td{background:#f6f7f8;color:#7b8794}
+#matProdApp .mp-t input[type=checkbox]{width:22px;height:22px;margin:0;padding:0;vertical-align:middle;accent-color:#2e6b22;cursor:pointer}
+.mp-t .mp-ok{color:#2e5a16;font-weight:900}
+.mp-mob{display:none}
+.mp-sug{display:inline-block;padding:2px 7px;border:1px dashed #8a96a3;border-radius:6px;color:#4a5560;font-size:13px;white-space:nowrap}
+.mp-st{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.mp-st.out{background:#e8f3e0;color:#2e5a16}.mp-st.req{background:#ddeaf7;color:#1d4f86}.mp-st.over{background:#fde8e8;color:#9b1c1c}.mp-st.wait{background:#eef1f4;color:#4a5560}.mp-st.ex{background:#e6e9ec;color:#52606d}
+#matProdApp .mp-edit{padding:8px 12px;border:1px solid #e0b25a;border-radius:999px;background:#fff4dc;color:#7a4a00;font-size:13px;white-space:nowrap}
+.mp-small{font-size:12px;line-height:1.5;color:#4a5560}
+.mp-side h3{margin:0;font-size:16px;font-weight:900;color:#16324f}
+.mp-side h3 span{margin-left:6px;font-size:12px;font-weight:700;color:#64748b}
+.mp-p{margin:8px 0 0;font-size:13px;line-height:1.5;color:#4a5560}
+.mp-loc{margin-top:8px;padding:8px 10px;border-radius:8px;background:#f3f5f7;font-size:14px;font-weight:800;color:#33404d}
+.mp-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mp-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#matProdApp .mp-primary{width:100%;margin-top:12px;padding:13px;background:#16324f;color:#fff}
+#matProdApp .mp-secondary{width:100%;margin-top:12px;padding:13px;background:#2f5f6b;color:#fff}
+.mp-msg{margin-top:8px;font-size:13px;font-weight:700;color:#9b1c1c}
+.mp-msg:empty{display:none}
+.mp-msg.ok{color:#2e5a16}
+.mp-view-only{padding:11px 13px;border:1px solid #cfdbe6;border-radius:10px;background:#eef4f8;color:#16324f;font-size:14px;font-weight:700;line-height:1.5}
+.mp-mask{position:fixed;inset:0;z-index:9000;background:rgba(20,28,38,.55);display:flex;justify-content:center;align-items:flex-start;padding:20px 12px;overflow-y:auto}
+.mp-modal{width:100%;max-width:560px;background:#fff;border-radius:14px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.mp-modal button{width:auto;margin:0}
+.mp-m-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mp-m-head h3{margin:0;font-size:19px;font-weight:900;color:#16324f}
+.mp-modal .mp-x{padding:9px 13px;border:1px solid #c9d2db;background:#fff;color:#33404d;font-size:13px}
+.mp-m-info{margin-top:10px;padding:10px 12px;border:1px solid #cfd8df;border-radius:10px;background:#f8fafc;font-size:14px;line-height:1.6}
+.mp-m-info b{color:#16324f}
+.mp-m-info small{display:block;font-size:13px;color:#4a5560}
+.mp-m-num{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:14px;font-weight:900;color:#16324f}
+.mp-m-num i{flex:none;width:22px;height:22px;border-radius:999px;background:#16324f;color:#fff;font-size:12px;font-style:normal;display:flex;align-items:center;justify-content:center}
+.mp-m-num span{font-size:12px;font-weight:700;color:#64748b}
+.mp-m-out{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;margin-top:8px;padding:10px 12px;border:1px solid #dfe5ea;border-radius:10px;font-size:14px;color:#33404d}
+.mp-modal .mp-m-out input{width:auto;flex:1 1 150px}
+.mp-modal .mp-undo{padding:10px 13px;border:1px solid #c9d2db;background:#fff;color:#33404d;font-size:13px}
+.mp-m-btns{display:flex;gap:8px;margin-top:14px}
+.mp-modal .mp-ex{flex:0 0 96px;padding:13px 6px;border:1px solid #b89a5a;background:#fffaf0;color:#6b4a00}
+.mp-modal .mp-cancel{flex:0 0 84px;padding:13px 6px;border:1px solid #c9d2db;background:#fff;color:#33404d}
+.mp-modal .mp-primary{flex:1 1 0;padding:13px;background:#16324f;color:#fff}
+.mp-m-note{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#f3f8f9;font-size:13px;line-height:1.6;color:#33404d}
+#mpToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;max-width:90vw;padding:12px 18px;border-radius:10px;background:#333;color:#fff;font-size:15px;font-weight:700;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.25);display:none}
+/* 좁은 화면: 표 대신 자재 한 건을 카드 한 장으로 */
+@media(max-width:720px){
+.mp-tablewrap{overflow:visible}
+.mp-t{display:block;min-width:0;border:0;border-radius:0;overflow:visible}
+.mp-t thead{display:none}
+.mp-t tbody{display:block}
+.mp-t tbody tr{display:grid;grid-template-columns:30px minmax(0,1.6fr) minmax(0,1fr) max-content;gap:6px 8px;align-items:center;margin-top:8px;padding:10px;border:1px solid #dfe5ea;border-radius:10px;background:#fff}
+.mp-t.ro tbody tr{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) max-content}
+.mp-t tbody tr.out{background:#f7fbf4}.mp-t tbody tr.over{background:#fff6f6}.mp-t tbody tr.ex{background:#f6f7f8}
+.mp-t tbody th,.mp-t tbody td{display:block;min-width:0;padding:0;border:0;background:transparent!important;white-space:normal}
+.mp-t .k-type,.mp-t .k-maker,.mp-t .k-author{display:none}
+.mp-t .k-sel{grid-column:1;grid-row:1 / span 2;align-self:start;text-align:left}
+.mp-t tbody th{grid-column:2 / span 2;grid-row:1;font-size:15px}
+.mp-t .k-st{grid-column:4;grid-row:1;justify-self:end;align-self:start}
+.mp-t .k-req{grid-column:2;grid-row:2;font-size:13px}
+.mp-t .k-req::before{content:"입고 요청 ";color:#5b6b7b}
+.mp-t .k-out{grid-column:3;grid-row:2;font-size:13px}
+.mp-t .k-out::before{content:"출고 ";color:#5b6b7b}
+.mp-t .k-edit{grid-column:4;grid-row:2;justify-self:end}
+.mp-t.ro tbody th{grid-column:1 / span 2}
+.mp-t.ro .k-st{grid-column:3}
+.mp-t.ro .k-req{grid-column:1}
+.mp-t.ro .k-out{grid-column:2}
+.mp-t td small{display:inline;margin-left:4px}
+.mp-t .mp-mob{display:block;margin-top:2px;font-size:13px;font-weight:500;color:#4a5560}
+.mp-three{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mp-three>div:last-child{grid-column:1 / -1}
+}
+/* 생산통합지표 · 주간계획에 붙는 자재 줄 */
+.mp-line{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin-top:7px;padding:6px 9px;border:1px solid #d6e2ea;border-radius:8px;background:#f3f8fa;font-size:12.5px;font-weight:800;line-height:1.4;color:#33404d;text-align:left;cursor:pointer}
+.mp-line:empty{display:none}
+.mp-line-t{color:#2f5f6b}.mp-line-o{color:#2e5a16}.mp-line-w{color:#1d4f86}.mp-line-r{color:#9b1c1c}
+.mp-line-g{padding:0 6px;border-radius:999px;background:#e3edf2;color:#2f5f6b;font-size:11.5px}
+.mp-line-go{margin-left:auto;color:#16324f;white-space:nowrap}
+.production-area>.mp-line{margin:6px 0 0}
+.mp-wk-lines:empty{display:none}
+.wk-it .mp-line{margin:6px 0 2px}
 #guestToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;max-width:90vw;padding:12px 18px;border-radius:10px;background:#333;color:#fff;font-size:15px;font-weight:700;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.25);display:none}
 /* AI 질문하기 */
 .ai-ask{margin:12px 0 4px;padding:12px;border:1px solid #c9d8ea;border-radius:12px;background:#f4f8fd;text-align:left}
@@ -1193,6 +1341,10 @@ body.guest-mode #pwRow,body.guest-mode #pwWarn{display:none!important}
             <span class="module-name">자재이력카드</span>
             <span class="module-sub">점검주기 · 점검 · 고장 · 구매 · 폐기 이력</span>
           </button>
+          <button id="openMatProdBtn" class="module-btn module-matprod" type="button">
+            <span class="module-name">자재 생산관리</span>
+            <span class="module-sub">호선 · 블록별 자재 입고 신청 · 출고 현황</span>
+          </button>
         </div>
       </div>
 
@@ -1454,6 +1606,67 @@ body.guest-mode #pwRow,body.guest-mode #pwWarn{display:none!important}
 </div>
 
 <!-- 자재관리대장 모듈 -->
+<div id="matProdApp" class="container hidden">
+  <div id="mpHome">
+    <div class="card">
+      <div class="section-heading">
+        <h2>자재 생산관리</h2>
+        <button id="mpRefreshBtn" class="refresh" type="button">새로고침</button>
+      </div>
+      <div class="hint">생산통합지표와 같은 순서(선종 → 선사 → 호선 → STAGE → 구역)로 자재의 입고 신청 · 출고 현황을 봅니다.</div>
+      <div class="mp-search"><input id="mpShipSearch" type="search" inputmode="numeric" autocomplete="off" placeholder="호선 번호 검색 (예: 2608)" aria-label="호선 번호 검색"></div>
+      <div id="mpStatus" class="hint"></div>
+      <div id="mpSummary" class="mp-tiles"></div>
+      <div id="mpContent"></div>
+    </div>
+  </div>
+  <div id="mpArea" class="hidden">
+    <div class="card mp-main">
+      <div class="mp-area-head">
+        <button id="mpAreaBack" type="button" class="mp-back">← 구역 목록</button>
+        <h2 id="mpAreaTitle"></h2>
+        <span id="mpAreaOwner" class="mp-owner hidden"></span>
+      </div>
+      <div id="mpAreaSub" class="hint"></div>
+      <div id="mpAreaBody"></div>
+    </div>
+    <div id="mpSide" class="mp-side"></div>
+  </div>
+</div>
+<div id="mpEditMask" class="mp-mask hidden" role="dialog" aria-modal="true" aria-label="자재 수정">
+  <div class="mp-modal">
+    <div class="mp-m-head"><h3>자재 수정</h3><button id="mpEditClose" type="button" class="mp-x">닫기 ✕</button></div>
+    <div id="mpEditInfo" class="mp-m-info"></div>
+    <div class="mp-m-num"><i>1</i>자재 내용</div>
+    <label for="mpETag">TAG NO.</label><input id="mpETag" type="text" maxlength="60" autocomplete="off">
+    <div class="mp-two">
+      <div><label for="mpEType">TYPE</label><input id="mpEType" type="text" list="mpTypeList" maxlength="30" autocomplete="off"></div>
+      <div><label for="mpEMaker">MAKER</label><input id="mpEMaker" type="text" maxlength="40" autocomplete="off"></div>
+    </div>
+    <div class="mp-m-num"><i>2</i>위치 <span>블록을 잘못 넣었을 때 옮기기</span></div>
+    <div class="mp-three">
+      <div><label for="mpEShip">호선</label><select id="mpEShip"></select></div>
+      <div><label for="mpEStage">STAGE</label><select id="mpEStage"></select></div>
+      <div><label for="mpEArea">구역</label><select id="mpEArea"></select></div>
+    </div>
+    <div class="mp-m-num"><i>3</i>입고 요청일</div>
+    <label for="mpEReq">입고 요청일</label><input id="mpEReq" type="date">
+    <div id="mpEReqHint" class="mp-small"></div>
+    <label for="mpEMemo">메모</label><input id="mpEMemo" type="text" maxlength="100" autocomplete="off" placeholder="예: P.E 시작 전에 설치">
+    <div class="mp-m-num"><i>4</i>출고 확인 <span>출고일정</span></div>
+    <div id="mpEOut" class="mp-m-out"></div>
+    <div id="mpEOutHint" class="mp-small"></div>
+    <div class="mp-m-btns">
+      <button id="mpEEx" type="button" class="mp-ex">제외</button>
+      <button id="mpECancel" type="button" class="mp-cancel">취소</button>
+      <button id="mpESave" type="button" class="mp-primary">수정 저장</button>
+    </div>
+    <div id="mpEMsg" class="mp-msg"></div>
+    <p class="mp-m-note"><b>삭제는 없습니다.</b> 필요 없는 자재는 [제외]로 뺍니다. 제외한 자재는 목록과 건수에서 빠지고, 기록은 남아서 목록의 [제외] 묶음에서 다시 넣을 수 있습니다.<br>처음 등록한 사람(작성자)은 바뀌지 않고, 수정 · 제외한 사람과 시간이 따로 기록됩니다.</p>
+  </div>
+</div>
+<datalist id="mpTypeList"><option value="TT"><option value="PT"><option value="PS"><option value="LS"><option value="LG"><option value="TI"><option value="PI"><option value="PANEL"><option value="SENSOR"><option value="GB"><option value="VALVE"><option value="FILTER"><option value="HORN"></datalist>
+
 <div id="materialApp" class="container hidden">
   <div class="tabs mat-tabs">
     <button id="matOutTab" class="active" type="button">불출중<span id="matOutCount" class="mat-count">0</span></button>
@@ -8568,6 +8781,608 @@ function limBack(){limToast();showHome(false);try{replaceState({screen:"home",ad
 {const o=showMyWork;showMyWork=function(...a){if(isLimited)return limBack();return o.apply(this,a)}}
 {const o=showExec;showExec=function(...a){if(isLimited)return limBack();return o.apply(this,a)}}
 {const o=renderRequestDetail;renderRequestDetail=function(...a){if(isLimited)return limBack();return o.apply(this,a)}}
+
+/* ===== 자재 생산관리 (2026-12-28) =====
+   · 표 production_materials — 호선 · STAGE · 구역별 자재. 입고 신청(req_*) · 출고 확인(out_*) · 제외(excluded). 삭제는 없다.
+   · 쓰기(자재 등록 · 입고 신청 · 출고 확인 · 수정 · 제외)는 전체 사용 명단과 관리자만. 제한 계정 · 게스트는 보기만
+     — DB 정책이 막고, 화면은 mp_meta().can_write 로 버튼을 숨긴다.
+   · 누가 · 언제 는 DB 트리거(private.mp_stamp)가 적는다. 화면은 날짜 · 내용만 보낸다.
+   · 분류는 생산통합지표와 같다: 선종 → 선사 → 호선(진수 순) → STAGE → 구역.
+   · 입고 요청일은 P.E 시작일(pe_start)을 '제안 일정'으로 보여 줄 뿐이고, 담당자가 [신청]을 눌러야 요청이 된다.
+   · 출고일정은 [출고 확인]을 누른 날짜.
+   · DOCK 의 T/D · P/W · C/D 처럼 번호 · 좌우 구분 없이 적힌 자재는 '공통' 묶음으로 두고,
+     본데이터의 NO.1 T/D … 구역에서도 같은 묶음을 보여 준다. */
+const MP_COLS="id,ship_type,ship_no,stage,area,tag_no,mat_type,maker,src_loc,note,memo,sort_no,pe_start,author_name,created_at,req_date,req_name,req_at,out_date,out_name,out_at,excluded,excluded_name,excluded_at,updated_name,updated_at";
+const MP_STAGES=["P.E","DOCK","안벽"];
+let mpRows=[],mpMeta={ships:[],areas:[],can_write:false},mpLoadedAt=0,mpLoading=null,mpErr="",mpByKey=new Map(),mpShipMap=new Map();
+let mpType=(()=>{try{return localStorage.getItem("hwdk.mpType")||""}catch(e){return ""}})(),mpShip="",mpStage="",mpCur=null,mpFilter="all",mpSel=new Set(),mpEditId="",mpBusy=false;
+const mpN=v=>productionNormalize(v);
+const mpKey=(ship,stage,area)=>mpN(ship)+"|"+mpN(stage)+"|"+mpN(area);
+const mpMD=d=>d?String(d).slice(5,10):"";
+function mpToast(text){
+  let t=document.getElementById("mpToast");
+  if(!t){t=document.createElement("div");t.id="mpToast";t.setAttribute("role","status");document.body.appendChild(t)}
+  t.textContent=text;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>{t.style.display="none"},3000);
+}
+function mpErrMsg(e){
+  const m=String(e?.message||e||"오류");
+  if(e?.code==="42P01"||e?.code==="PGRST205"||e?.code==="PGRST202"||(/production_materials|mp_meta/.test(m)&&/not exist|schema cache|could not find/i.test(m)))return "자재 생산관리 자료가 아직 준비되지 않았습니다.";
+  if(/게스트/.test(m))return m;
+  if(e?.code==="42501"||/row-level security|permission denied/i.test(m))return "권한이 없습니다. 자재 등록 · 입고 신청 · 출고 확인 · 수정은 전체 권한이 있는 사람만 할 수 있습니다.";
+  return m;
+}
+async function mpLoad(force=false){
+  if(mpLoading)return mpLoading;
+  if(!force&&mpLoadedAt&&Date.now()-mpLoadedAt<15000)return true;
+  mpLoading=(async()=>{
+    try{
+      const rows=[];
+      for(let from=0;;from+=1000){
+        const {data,error}=await supabase.from("production_materials").select(MP_COLS).order("sort_no",{ascending:true,nullsFirst:false}).order("created_at",{ascending:true}).order("id",{ascending:true}).range(from,from+999);
+        if(error)throw error;
+        rows.push(...(data||[]));
+        if(!data||data.length<1000)break;
+      }
+      const {data:meta,error:me}=await supabase.rpc("mp_meta");
+      if(me)throw me;
+      mpRows=rows;
+      mpMeta={ships:Array.isArray(meta?.ships)?meta.ships:[],areas:Array.isArray(meta?.areas)?meta.areas:[],can_write:meta?.can_write===true};
+      mpIndex();mpErr="";mpLoadedAt=Date.now();
+      return true;
+    }catch(e){mpErr="자재 자료를 불러오지 못했습니다: "+mpErrMsg(e);return false}
+    finally{mpLoading=null}
+  })();
+  return mpLoading;
+}
+function mpIndex(){
+  mpByKey=new Map();mpShipMap=new Map();
+  mpMeta.ships.forEach(s=>{
+    if(!s||!s.ship_no)return;
+    mpShipMap.set(mpN(s.ship_no),{ship_no:String(s.ship_no).trim(),ship_type:String(s.ship_type||"").trim()||"기타",owner:s.owner?String(s.owner).trim():"",kl_date:s.kl_date||"",lc_date:s.lc_date||""});
+  });
+  mpRows.forEach(r=>{
+    const k=mpKey(r.ship_no,r.stage,r.area);
+    if(!mpByKey.has(k))mpByKey.set(k,[]);
+    mpByKey.get(k).push(r);
+    const sk=mpN(r.ship_no);
+    if(!mpShipMap.has(sk))mpShipMap.set(sk,{ship_no:String(r.ship_no).trim(),ship_type:String(r.ship_type||"").trim()||"기타",owner:"",kl_date:"",lc_date:""});
+  });
+}
+function mpStats(rows){
+  const t=localToday(),s={total:0,out:0,wait:0,over:0,noreq:0,reqAll:0,ex:0};
+  rows.forEach(r=>{
+    if(r.excluded){s.ex++;return}
+    s.total++;if(r.req_date)s.reqAll++;
+    if(r.out_date){s.out++;return}
+    s.wait++;
+    if(r.req_date){if(r.req_date<t)s.over++}else s.noreq++;
+  });
+  return s;
+}
+function mpRowsAt(ship,stage,area){return mpByKey.get(mpKey(ship,stage,area))||[]}
+function mpRowsShip(ship){const k=mpN(ship);return mpRows.filter(r=>mpN(r.ship_no)===k)}
+function mpRowsStage(ship,stage){const k=mpN(ship),t=mpN(stage);return mpRows.filter(r=>mpN(r.ship_no)===k&&mpN(r.stage)===t)}
+/* 본데이터의 NO.1 T/D · P/W(P) 같은 구역 → 자재 쪽 공통 묶음 이름(T/D · P/W · C/D). 해당 없으면 "" */
+function mpGroupOf(area){
+  const a=String(area||"").trim();
+  const m=a.match(/^NO\.?\s*\d+\s*(C\/D|T\/D)$/i);
+  if(m)return m[1].toUpperCase();
+  if(/^P\/W\s*\(\s*[PS]\s*\)$/i.test(a))return "P/W";
+  return "";
+}
+function mpMembersLabel(members){
+  if(!members||!members.length)return "";
+  const p=members.map(m=>String(m).match(/^NO\.?\s*(\d+)\s*(.+)$/i));
+  if(p.every(Boolean)&&new Set(p.map(x=>x[2].trim())).size===1){
+    const n=p.map(x=>Number(x[1])).sort((a,b)=>a-b);
+    return n.length>1?`NO.${n[0]} ~ ${n[n.length-1]} ${p[0][2].trim()} 공통`:`${members[0]} 공통`;
+  }
+  return members.join(" · ")+" 공통";
+}
+function mpStagesOf(ship){
+  const k=mpN(ship),seen=new Map(MP_STAGES.map(s=>[mpN(s),s]));
+  mpMeta.areas.forEach(a=>{if(mpN(a[0])===k&&a[1]&&!seen.has(mpN(a[1])))seen.set(mpN(a[1]),String(a[1]))});
+  mpRows.forEach(r=>{if(mpN(r.ship_no)===k&&r.stage&&!seen.has(mpN(r.stage)))seen.set(mpN(r.stage),String(r.stage))});
+  return [...seen.values()];
+}
+/* 그 호선 · STAGE 의 구역 목록: 자재가 있는 구역 + 본데이터의 구역(자재 0건). 공통 묶음에 든 번호 구역은 묶음 하나로 */
+function mpAreaList(ship,stage){
+  const S=mpN(ship),T=mpN(stage),out=new Map();
+  mpRows.forEach(r=>{
+    if(mpN(r.ship_no)!==S||mpN(r.stage)!==T)return;
+    const k=mpN(r.area);
+    if(!out.has(k))out.set(k,{area:r.area,so:null,rows:[],members:[]});
+    out.get(k).rows.push(r);
+  });
+  mpMeta.areas.forEach(a=>{
+    if(mpN(a[0])!==S||mpN(a[1])!==T||!a[2])return;
+    const k=mpN(a[2]),so=Number(a[3])||0;
+    let o=out.get(k);
+    if(!o){
+      const g=mpGroupOf(a[2]),go=g?out.get(mpN(g)):null;
+      if(go&&go.rows.length){go.members.push(String(a[2]));if(go.so===null||so<go.so)go.so=so;return}
+      o={area:String(a[2]),so:null,rows:[],members:[]};out.set(k,o);
+    }
+    if(o.so===null||so<o.so)o.so=so;
+  });
+  return [...out.values()].map(o=>({...o,st:mpStats(o.rows),label:mpMembersLabel(o.members),pe:(o.rows.find(r=>r.pe_start)||{}).pe_start||""}))
+    .sort((a,b)=>((a.so===null)-(b.so===null))||((a.so||0)-(b.so||0))||String(a.area).localeCompare(String(b.area),"ko",{numeric:true}));
+}
+function mpDayDiff(from,to){return Math.round((Date.parse(to+"T00:00:00")-Date.parse(from+"T00:00:00"))/86400000)}
+function mpStatusOf(r,today){
+  if(r.excluded)return ["ex","제외"];
+  if(r.out_date)return ["out","출고 완료"];
+  if(r.req_date){const d=mpDayDiff(today,r.req_date);return d<0?["over",`요청보다 ${-d}일 늦음`]:["req",d===0?"입고 요청 D-day":`입고 요청 D-${d}`]}
+  return ["wait","미출고"];
+}
+
+/* ---------- 현황(선종 · 선사 · 호선 · STAGE · 구역) ---------- */
+function mpRenderHome(){
+  const status=$("mpStatus"),summary=$("mpSummary"),content=$("mpContent");
+  if(!mpLoadedAt){status.textContent=mpErr||"자재 자료를 불러오는 중...";summary.innerHTML="";content.innerHTML="";return}
+  const q=$("mpShipSearch").value.trim().toLowerCase();
+  let all=[...mpShipMap.values()];
+  if(q)all=all.filter(s=>String(s.ship_no).toLowerCase().includes(q));
+  if(!all.length){status.textContent=mpErr||"";summary.innerHTML="";content.innerHTML=`<div class="empty">${q?"검색한 호선이 없습니다.":"등록된 호선이 없습니다."}</div>`;return}
+  const typeOf=s=>s.ship_type||"기타";
+  const stOf=new Map(all.map(s=>[mpN(s.ship_no),mpStats(mpRowsShip(s.ship_no))]));
+  const types=[...SHIP_TYPES.filter(t=>all.some(s=>typeOf(s)===t)),...[...new Set(all.map(typeOf))].filter(t=>!SHIP_TYPES.includes(t))];
+  if(q&&all.length===1){
+    mpType=typeOf(all[0]);
+    if(mpShip!==mpN(all[0].ship_no)){mpShip=mpN(all[0].ship_no);mpStage=mpFirstStage(all[0].ship_no)}
+  }
+  if(!types.includes(mpType))mpType=types.find(t=>all.some(s=>typeOf(s)===t&&stOf.get(mpN(s.ship_no)).total))||types[0];
+  const ships=all.filter(s=>typeOf(s)===mpType).sort((a,b)=>{
+    const la=productionDateOnly(a.lc_date)||"9999",lb=productionDateOnly(b.lc_date)||"9999";
+    return la<lb?-1:la>lb?1:String(a.ship_no).localeCompare(String(b.ship_no),"ko",{numeric:true});
+  });
+  if(!ships.some(s=>mpN(s.ship_no)===mpShip)){mpShip="";mpStage=""}
+  const sum={total:0,out:0,wait:0,over:0,noreq:0};
+  ships.forEach(s=>{const x=stOf.get(mpN(s.ship_no));Object.keys(sum).forEach(k=>{sum[k]+=x[k]})});
+  summary.innerHTML=[["",`${mpType} 자재`,sum.total+"건"],["o","출고 완료",sum.out+"건"],["w","미출고",sum.wait+"건"],["r","요청일 지남",sum.over+"건"],["","입고 신청 전",sum.noreq+"건"]]
+    .map(x=>`<div class="mp-tile${x[0]?" "+x[0]:""}"><span>${escapeHtml(x[1])}</span><b>${escapeHtml(x[2])}</b></div>`).join("");
+  const tabs=types.map(t=>{
+    const list=all.filter(s=>typeOf(s)===t),n=list.reduce((a,s)=>a+stOf.get(mpN(s.ship_no)).total,0);
+    return `<button type="button" class="prod-type-tab${t===mpType?" active":""}" data-type="${escapeHtml(t)}" aria-pressed="${t===mpType}"><span class="prod-type-name">${escapeHtml(t)}</span><span class="prod-type-sub">${list.length}척 · 자재 ${n}건</span></button>`;
+  }).join("");
+  const chipOf=s=>{
+    const k=mpN(s.ship_no),st=stOf.get(k);
+    return `<button type="button" class="prod-hull-chip mp-chip${k===mpShip?" active":""}${st.total?"":" mp-none"}" data-ship="${escapeHtml(k)}" aria-pressed="${k===mpShip}"><div class="prod-hull-top"><span class="prod-hull-no">${escapeHtml(s.ship_no)}</span><span class="prod-hull-pct">${st.total?st.total+"건":"-"}</span></div>${productionBarHtml(st.total?st.out/st.total*100:0)}<div class="prod-hull-meta">${st.total?`<span class="nw">출고 ${st.out}</span> · <span class="nw">미출고 ${st.wait}</span>`:"자재 없음"}</div></button>`;
+  };
+  const byOwner=ships.some(s=>s.owner),groups=[];
+  ships.forEach(s=>{const o=byOwner?(s.owner||"선사 미정"):"";let g=groups.find(x=>x.owner===o);if(!g){g={owner:o,ships:[]};groups.push(g)}g.ships.push(s)});
+  if(byOwner){const i=groups.findIndex(g=>g.owner==="선사 미정");if(i>=0)groups.push(groups.splice(i,1)[0])}
+  const sel=ships.find(s=>mpN(s.ship_no)===mpShip),selGroup=sel?groups.find(g=>g.ships.includes(sel)):null;
+  const detail=sel?mpShipCardHtml(sel):'<div class="prod-hull-empty">호선을 누르면 STAGE별 자재가 여기에 열립니다.</div>';
+  const chips=groups.map(g=>{
+    const n=g.ships.reduce((a,s)=>a+stOf.get(mpN(s.ship_no)).total,0);
+    const head=byOwner?`<div class="prod-own-head" style="--oc:${PROD_OWNER_COLOR[g.owner]||"#475569"}"><b>${escapeHtml(g.owner)}</b><span>${g.ships.length}척 · 자재 ${n}건</span><em>진수(L/C) 순</em></div>`:"";
+    return head+`<div class="prod-hull-grid">${g.ships.map(chipOf).join("")}</div>`+(g===selGroup?`<div class="prod-hull-detail">${detail}</div>`:"");
+  }).join("")+(selGroup?"":`<div class="prod-hull-detail">${detail}</div>`);
+  content.innerHTML=`<div class="prod-type-tabs">${tabs}</div><div class="prod-hull-head">${escapeHtml(mpType)} 호선 ${ships.length}척 <span>${byOwner?"선사별 · 선사 안은 진수(L/C) 순":"진수(L/C) 순"} · 호선을 누르면 STAGE별 자재가 열립니다</span></div>${chips}`;
+  status.textContent=mpErr||(mpMeta.can_write?"":"이 계정은 보기만 할 수 있습니다. 자재 등록 · 입고 신청 · 출고 확인은 전체 권한이 있는 사람이 합니다.");
+}
+function mpFirstStage(ship){return mpStagesOf(ship).find(x=>mpStats(mpRowsStage(ship,x)).total)||""}
+function mpShipCardHtml(s){
+  const st=mpStats(mpRowsShip(s.ship_no));
+  const dates=[["K/L",s.kl_date],["L/C",s.lc_date]].filter(x=>x[1]).map(x=>`${x[0]} ${escapeHtml(productionDateOnly(x[1]))}`).join(" · ");
+  let html=`<div class="production-ship-card mp-ship-card" data-ship="${escapeHtml(mpN(s.ship_no))}"><div class="production-ship-head"><div class="production-ship-title">${escapeHtml([s.ship_type,s.ship_no].filter(Boolean).join(" "))} 호선</div><div class="production-ship-progress">${st.total?`자재 ${st.total}건 · 출고 완료 ${st.out} · 미출고 ${st.wait}${st.over?` · 요청일 지남 ${st.over}`:""}`:"등록된 자재 없음"}</div>${dates?`<div class="production-ship-progress">${dates}</div>`:""}</div><div class="production-major-grid">`;
+  let cur="";
+  mpStagesOf(s.ship_no).forEach(stg=>{
+    const ss=mpStats(mpRowsStage(s.ship_no,stg)),act=!!mpStage&&mpN(stg)===mpN(mpStage);
+    if(act)cur=stg;
+    html+=`<button type="button" class="production-major-card${act?" active":""}" data-stage="${escapeHtml(stg)}" aria-pressed="${act}"><div class="production-major-name">${escapeHtml(stg)}</div><div class="production-major-pct">${ss.total}건</div>${productionBarHtml(ss.total?ss.out/ss.total*100:0)}<div class="production-major-count">${ss.total?`출고 완료 ${ss.out} · 미출고 ${ss.wait}`:"자재 없음"}</div>${ss.total?`<div class="mp-major-sub">입고 신청 ${ss.reqAll} / ${ss.total}${ss.over?` · <b>요청일 지남 ${ss.over}</b>`:""}</div>`:""}</button>`;
+  });
+  html+=`</div><div class="mp-areas">${cur?mpAreasHtml(s,cur):'<div class="mp-areas-empty">STAGE 를 누르면 구역별 자재가 열립니다.</div>'}</div></div>`;
+  return html;
+}
+function mpAreasHtml(s,stage){
+  const list=mpAreaList(s.ship_no,stage),has=list.filter(a=>a.st.total||a.st.ex),none=list.filter(a=>!a.st.total&&!a.st.ex);
+  let html=`<div class="mp-areas-title">${escapeHtml(stage)} 구역별 자재 <span>구역을 누르면 자재 목록이 열립니다</span></div>`;
+  if(has.length)html+=`<div class="mp-area-grid">${has.map(a=>{
+    const sub=[a.pe?`P.E 시작 ${mpMD(a.pe)}`:"",`입고 신청 ${a.st.reqAll} / ${a.st.total}`].filter(Boolean).join(" · ");
+    return `<button type="button" class="mp-area-card${a.st.over?" over":""}" data-area="${escapeHtml(a.area)}"><div class="mp-ac-top"><span class="mp-ac-name">${escapeHtml(a.area)}</span><span class="mp-ac-n">${a.st.total}건</span></div>${a.label?`<div class="mp-ac-tag">${escapeHtml(a.label)}</div>`:""}<div class="mp-ac-sub">${sub}</div>${productionBarHtml(a.st.total?a.st.out/a.st.total*100:0)}<div class="mp-ac-cnt"><span class="o">출고 완료 ${a.st.out}</span><span class="w">미출고 ${a.st.wait}</span>${a.st.over?`<span class="r">요청일 지남 ${a.st.over}</span>`:""}</div></button>`;
+  }).join("")}</div>`;
+  else html+='<div class="mp-areas-empty">이 STAGE 에 등록된 자재가 없습니다.</div>';
+  if(none.length)html+=`<div class="mp-none-title">자재 없는 구역 ${none.length}곳</div><div class="mp-none-grid">${none.map(a=>`<button type="button" class="mp-none-chip" data-area="${escapeHtml(a.area)}">${escapeHtml(a.area)} <span>0건</span></button>`).join("")}</div>`;
+  return html;
+}
+
+/* ---------- 구역 자재 목록 ---------- */
+function mpAreaRows(){
+  const c=mpCur;if(!c)return {all:[],live:[],ex:[],rows:[]};
+  const all=mpRowsAt(c.ship,c.stage,c.area),live=all.filter(r=>!r.excluded),ex=all.filter(r=>r.excluded),t=localToday();
+  const rows=mpFilter==="ex"?ex:mpFilter==="out"?live.filter(r=>r.out_date):mpFilter==="wait"?live.filter(r=>!r.out_date):mpFilter==="over"?live.filter(r=>!r.out_date&&r.req_date&&r.req_date<t):mpFilter==="noreq"?live.filter(r=>!r.out_date&&!r.req_date):live;
+  return {all,live,ex,rows};
+}
+function mpRenderArea(){
+  const c=mpCur;if(!c)return;
+  const s=mpShipMap.get(mpN(c.ship))||{ship_no:c.ship,ship_type:"",owner:""};
+  const {all,live,rows}=mpAreaRows(),st=mpStats(all),today=localToday(),can=mpMeta.can_write;
+  const first=all[0];if(first){c.stage=first.stage;c.area=first.area}
+  $("mpAreaTitle").textContent=[[s.ship_type,s.ship_no].filter(Boolean).join(" "),c.stage,c.area].join(" · ");
+  const ow=$("mpAreaOwner");ow.textContent=s.owner||"";ow.classList.toggle("hidden",!s.owner);ow.style.setProperty("--oc",PROD_OWNER_COLOR[s.owner]||"#475569");
+  const pe=(all.find(r=>r.pe_start)||{}).pe_start||"";
+  const label=(mpAreaList(c.ship,c.stage).find(a=>mpN(a.area)===mpN(c.area))||{}).label||"";
+  $("mpAreaSub").textContent=[pe?`P.E 시작 ${pe} (입고 요청 제안 일정)`:"",label,mpErr].filter(Boolean).join(" · ");
+  const sel=new Set(rows.filter(r=>!r.out_date&&!r.excluded).map(r=>r.id));
+  mpSel=new Set([...mpSel].filter(id=>sel.has(id)));
+  const pills=[["all","전체",st.total,""],["out","출고 완료",st.out,"o"],["wait","미출고",st.wait,"w"],["over","요청일 지남",st.over,"r"],["noreq","입고 신청 전",st.noreq,"n"],["ex","제외",st.ex,"x"]]
+    .map(p=>`<button type="button" class="mp-pill ${p[3]}${p[0]===mpFilter?" active":""}" data-mp-filter="${p[0]}" aria-pressed="${p[0]===mpFilter}">${p[1]} ${p[2]}</button>`).join("");
+  const bar=can&&mpFilter!=="ex"?`<div class="mp-outbar"><b>출고 확인</b><span id="mpOutSel" class="mp-small"></span><button id="mpOutSelBtn" type="button" class="mp-go"></button><button id="mpOutAllBtn" type="button" class="mp-go line"></button><span class="mp-small">실제로 내보낸 뒤 누릅니다. 누른 날짜가 출고일정으로, 누른 사람이 확인자로 기록됩니다.</span></div>`:"";
+  const head=`<tr>${can?`<th scope="col" class="c" style="width:44px">${mpFilter==="ex"?"":'<input type="checkbox" data-mp-all="1" aria-label="전체 선택">'}</th>`:""}<th scope="col">TAG NO.</th><th scope="col">TYPE</th><th scope="col">MAKER</th><th scope="col" class="q">입고 요청일</th><th scope="col">출고일정</th><th scope="col">작성자</th><th scope="col">상태</th>${can?'<th scope="col" class="c">수정</th>':""}</tr>`;
+  const body=rows.map(r=>{
+    const sx=mpStatusOf(r,today),pick=!r.out_date&&!r.excluded;
+    const req=r.req_date?`<b title="${escapeHtml(r.req_date)}">${escapeHtml(mpMD(r.req_date))}</b>${r.req_name?`<small>${escapeHtml(r.req_name)} 신청</small>`:""}`:(r.pe_start&&pick?`<span class="mp-sug" title="${escapeHtml(r.pe_start)} P.E 시작 · 아직 신청 전">제안 ${escapeHtml(mpMD(r.pe_start))}</span>`:"-");
+    const out=r.out_date?`<b title="${escapeHtml(r.out_date)}">${escapeHtml(mpMD(r.out_date))}</b>${r.out_name?`<small>${escapeHtml(r.out_name)} 확인</small>`:""}`:"-";
+    return `<tr class="${sx[0]}">${can?`<td class="c k-sel">${pick?`<input type="checkbox" data-mp-sel="${escapeHtml(r.id)}"${mpSel.has(r.id)?" checked":""} aria-label="${escapeHtml(r.tag_no)} 선택">`:(r.out_date?'<span class="mp-ok" aria-label="출고 완료">✓</span>':"")}</td>`:""}<th scope="row">${escapeHtml(r.tag_no)}<span class="mp-mob">${escapeHtml([r.mat_type,r.maker,r.author_name?"작성 "+r.author_name:""].filter(Boolean).join(" · "))}</span>${r.memo?`<small>메모 · ${escapeHtml(r.memo)}</small>`:""}</th><td class="k-type">${escapeHtml(r.mat_type||"-")}</td><td class="k-maker">${escapeHtml(r.maker||"-")}</td><td class="k-req">${req}</td><td class="k-out">${out}</td><td class="k-author">${escapeHtml(r.author_name||"-")}</td><td class="k-st"><span class="mp-st ${sx[0]}">${escapeHtml(sx[1])}</span></td>${can?`<td class="c k-edit"><button type="button" class="mp-edit" data-mp-edit="${escapeHtml(r.id)}">수정</button></td>`:""}</tr>`;
+  }).join("");
+  const empty=!all.length?(can?"이 구역에 등록된 자재가 없습니다. [자재 등록]에서 추가할 수 있습니다.":"이 구역에 등록된 자재가 없습니다."):"이 묶음에 해당하는 자재가 없습니다.";
+  $("mpAreaBody").innerHTML=`<div class="mp-pills">${pills}</div>${bar}${rows.length?`<div class="mp-tablewrap"><table class="mp-t${can?"":" ro"}"><thead>${head}</thead><tbody>${body}</tbody></table></div>`:`<div class="empty">${empty}</div>`}<div class="hint">${mpFilter==="ex"?"제외한 자재입니다. [수정]을 눌러 [다시 넣기]를 하면 목록으로 돌아옵니다.":`${live.length}건 중 ${rows.length}건 표시 · 입고 요청일의 '제안'은 P.E 시작일이며, [신청]을 눌러야 요청이 됩니다. 출고일정은 [출고 확인]을 누른 날짜입니다.`}</div>`;
+  mpSyncSel();
+}
+function mpSyncSel(){
+  const c=mpCur;if(!c)return;
+  const {live,rows}=mpAreaRows(),n=mpSel.size,remain=live.filter(r=>!r.out_date).length,noreq=live.filter(r=>!r.out_date&&!r.req_date).length;
+  const t=$("mpOutSel"),b1=$("mpOutSelBtn"),b2=$("mpOutAllBtn");
+  if(t)t.textContent=`선택 ${n}건`;
+  if(b1){b1.textContent=`선택한 ${n}건 출고 확인`;b1.disabled=!n}
+  if(b2){b2.textContent=`전체 출고 확인 (남은 ${remain}건)`;b2.disabled=!remain}
+  const all=$("mpAreaBody").querySelector("[data-mp-all]");
+  if(all){const pick=rows.filter(r=>!r.out_date&&!r.excluded);all.checked=pick.length>0&&pick.every(r=>mpSel.has(r.id));all.disabled=!pick.length}
+  const rb=$("mpReqBtn"),rs=$("mpReqScope");
+  if(rb){rb.textContent=n?`선택한 ${n}건 입고 신청`:`${noreq}건 입고 신청`;rb.disabled=!(n||noreq)}
+  if(rs)rs.textContent=n?"체크한 자재만 신청합니다(이미 신청한 자재는 날짜가 바뀝니다).":"입고 신청 전인 자재 전체를 신청합니다. 일부만 신청하려면 목록에서 체크하세요.";
+}
+function mpRenderSide(){
+  const c=mpCur,box=$("mpSide");if(!c||!box)return;
+  if(!mpMeta.can_write){box.innerHTML='<div class="mp-view-only">이 계정은 보기만 할 수 있습니다. 자재 등록 · 입고 신청 · 출고 확인 · 수정은 전체 권한이 있는 사람이 합니다.</div>';return}
+  const s=mpShipMap.get(mpN(c.ship))||{ship_no:c.ship,ship_type:""},all=mpRowsAt(c.ship,c.stage,c.area),pe=(all.find(r=>r.pe_start)||{}).pe_start||"";
+  box.innerHTML=`<div class="card"><h3>입고 신청 <span>검토 후 신청</span></h3>
+    <p class="mp-p">${pe?`P.E 시작일(${escapeHtml(pe)})은 <b>제안 일정</b>입니다. 확인하고 [신청]을 눌러야 입고 요청이 됩니다.`:"입고 요청일을 정하고 [신청]을 누르면 입고 요청이 됩니다."}</p>
+    <label for="mpReqDate">입고 요청일</label><input id="mpReqDate" type="date" value="${escapeHtml(pe)}">
+    <label for="mpReqMemo">메모</label><input id="mpReqMemo" type="text" maxlength="100" autocomplete="off" placeholder="예: P.E 시작 전에 설치">
+    <div class="mp-small" style="margin-top:6px">${pe?"제안 일정이 미리 들어 있습니다. 맞으면 그대로, 다르면 날짜를 바꿔서 신청합니다. ":""}신청자는 로그인한 이름이 자동으로 들어갑니다.</div>
+    <div id="mpReqScope" class="mp-small"></div>
+    <button id="mpReqBtn" type="button" class="mp-primary"></button><div id="mpReqMsg" class="mp-msg"></div></div>
+  <div class="card"><h3>자재 등록 <span>목록에 없는 자재 추가</span></h3>
+    <div class="mp-loc">${escapeHtml([[s.ship_type,s.ship_no].filter(Boolean).join(" "),c.stage,c.area].join(" · "))}</div>
+    <label for="mpRegTag">TAG NO.</label><input id="mpRegTag" type="text" maxlength="60" autocomplete="off" placeholder="예: FW004.01">
+    <div class="mp-two"><div><label for="mpRegType">TYPE</label><input id="mpRegType" type="text" list="mpTypeList" maxlength="30" autocomplete="off" placeholder="예: TT"></div><div><label for="mpRegMaker">MAKER</label><input id="mpRegMaker" type="text" maxlength="40" autocomplete="off"></div></div>
+    <div class="mp-small" style="margin-top:6px">작성자는 로그인한 이름이 자동으로 들어갑니다. 출고일정은 적지 않습니다 — [출고 확인]을 누른 날짜로 기록됩니다.</div>
+    <button id="mpRegBtn" type="button" class="mp-secondary">저장</button><div id="mpRegMsg" class="mp-msg"></div></div>`;
+  $("mpReqBtn").onclick=mpDoReq;$("mpRegBtn").onclick=mpDoReg;
+  mpSyncSel();
+}
+function mpRender(){
+  if($("matProdApp").classList.contains("hidden"))return;
+  const area=!!mpCur;
+  $("mpHome").classList.toggle("hidden",area);$("mpArea").classList.toggle("hidden",!area);
+  if(!area){mpRenderHome();return}
+  if(!mpLoadedAt){$("mpAreaTitle").textContent=[mpCur.ship,mpCur.stage,mpCur.area].join(" · ");$("mpAreaSub").textContent=mpErr||"자재 자료를 불러오는 중...";$("mpAreaBody").innerHTML="";$("mpSide").innerHTML="";return}
+  mpRenderArea();mpRenderSide();
+}
+async function mpReload(){await mpLoad(true);mpRender()}
+async function showMatProd(o={},push=true){
+  hideAllMain();showHeader();$("matProdApp").classList.remove("hidden");
+  const area=o.view==="area"&&o.ship&&o.stage&&o.area;
+  if(area){mpCur={ship:String(o.ship),stage:String(o.stage),area:String(o.area)};mpFilter="all";mpSel=new Set()}
+  else{mpCur=null;if(o.ship){mpShip=mpN(o.ship);mpStage=o.stage?String(o.stage):""}}
+  if(push)pushState({screen:"matprod",view:area?"area":"home",ship:area?mpCur.ship:"",stage:area?mpCur.stage:"",area:area?mpCur.area:"",fromHome:!!o.fromHome,admin:isAdmin});
+  mpRender();window.scrollTo(0,0);
+  await mpLoad(false);
+  if($("matProdApp").classList.contains("hidden"))return;
+  if(!area&&o.ship){const s=mpShipMap.get(mpShip);if(s){mpType=s.ship_type||"기타";if(!mpStage)mpStage=mpFirstStage(s.ship_no)}}
+  mpRender();
+  if(!area&&mpShip)$("mpContent").querySelector(".mp-ship-card")?.scrollIntoView({block:"start"});
+}
+
+/* ---------- 쓰기: 출고 확인 · 입고 신청 · 자재 등록 ---------- */
+async function mpWrite(fn){
+  if(mpBusy)return false;
+  mpBusy=true;
+  try{await fn();return true}catch(e){mpToast(mpErrMsg(e));return false}finally{mpBusy=false}
+}
+async function mpUpdateRows(ids,patch,extra){
+  let n=0;
+  for(let i=0;i<ids.length;i+=100){
+    let q=supabase.from("production_materials").update(patch).in("id",ids.slice(i,i+100));
+    if(extra)q=extra(q);
+    const {data,error}=await q.select("id");
+    if(error)throw error;
+    n+=(data||[]).length;
+  }
+  return n;
+}
+async function mpDoOut(ids){
+  if(!ids.length||!mpMeta.can_write)return;
+  await mpWrite(async()=>{
+    const n=await mpUpdateRows(ids,{out_date:localToday()},q=>q.is("out_date",null).eq("excluded",false));
+    mpSel=new Set();await mpReload();
+    mpToast(n===ids.length?`${n}건 출고 확인했습니다.`:n?`${n}건 출고 확인했습니다. 나머지 ${ids.length-n}건은 이미 바뀌었거나 권한이 없습니다.`:"출고 확인하지 못했습니다. 이미 바뀌었거나 권한이 없습니다.");
+  });
+}
+async function mpDoReq(){
+  const c=mpCur;if(!c||!mpMeta.can_write)return;
+  const date=$("mpReqDate").value,memo=$("mpReqMemo").value.trim(),msg=$("mpReqMsg");
+  msg.textContent="";
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){msg.textContent="입고 요청일을 정해 주세요.";$("mpReqDate").focus();return}
+  const live=mpRowsAt(c.ship,c.stage,c.area).filter(r=>!r.excluded&&!r.out_date);
+  const ids=(mpSel.size?live.filter(r=>mpSel.has(r.id)):live.filter(r=>!r.req_date)).map(r=>r.id);
+  if(!ids.length){msg.textContent="신청할 자재가 없습니다.";return}
+  if(date<localToday()&&!confirm(`입고 요청일(${date})이 오늘보다 앞입니다. 그대로 신청할까요?`))return;
+  await mpWrite(async()=>{
+    const patch={req_date:date};if(memo)patch.memo=memo;
+    const n=await mpUpdateRows(ids,patch,q=>q.is("out_date",null).eq("excluded",false));
+    mpSel=new Set();await mpReload();
+    mpToast(n?`${n}건 입고 신청했습니다. (요청일 ${date})`:"신청하지 못했습니다. 권한을 확인해 주세요.");
+  });
+}
+async function mpDoReg(){
+  const c=mpCur;if(!c||!mpMeta.can_write)return;
+  const s=mpShipMap.get(mpN(c.ship)),tag=$("mpRegTag").value.trim(),type=$("mpRegType").value.trim(),maker=$("mpRegMaker").value.trim(),msg=$("mpRegMsg");
+  msg.textContent="";
+  if(!tag){msg.textContent="TAG NO. 를 적어 주세요.";$("mpRegTag").focus();return}
+  const same=mpRowsAt(c.ship,c.stage,c.area).find(r=>mpN(r.tag_no)===mpN(tag));
+  if(same){msg.textContent=same.excluded?"제외한 자재에 같은 TAG NO. 가 있습니다. [제외] 묶음에서 다시 넣어 주세요.":"같은 TAG NO. 가 이미 이 구역에 있습니다.";return}
+  await mpWrite(async()=>{
+    const {error}=await supabase.from("production_materials").insert({ship_type:(s&&s.ship_type)||"기타",ship_no:(s&&s.ship_no)||c.ship,stage:c.stage,area:c.area,tag_no:tag,mat_type:type||null,maker:maker||null});
+    if(error)throw error;
+    await mpReload();mpToast(`${tag} 자재를 등록했습니다.`);
+  });
+}
+
+/* ---------- 수정 창 ---------- */
+function mpEditRow(){return mpRows.find(x=>x.id===mpEditId)||null}
+function mpEditAreas(keep){
+  const ship=$("mpEShip").value,stage=$("mpEStage").value,seen=new Map();
+  mpAreaList(ship,stage).forEach(a=>{seen.set(mpN(a.area),a.area);a.members.forEach(m=>{if(!seen.has(mpN(m)))seen.set(mpN(m),m)})});
+  if(keep&&!seen.has(mpN(keep)))seen.set(mpN(keep),keep);
+  const sel=$("mpEArea");
+  sel.innerHTML=[...seen.values()].map(a=>`<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join("");
+  if(keep)sel.value=seen.get(mpN(keep))||"";
+}
+function mpEditStages(keep){
+  const list=mpStagesOf($("mpEShip").value),sel=$("mpEStage");
+  if(keep&&!list.some(x=>mpN(x)===mpN(keep)))list.push(keep);
+  sel.innerHTML=list.map(x=>`<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`).join("");
+  if(keep)sel.value=list.find(x=>mpN(x)===mpN(keep))||list[0]||"";
+}
+function mpEditOutHtml(r){
+  const box=$("mpEOut"),hint=$("mpEOutHint");
+  if(r.excluded){box.innerHTML="<span>제외한 자재입니다.</span>";hint.textContent="";return}
+  if(r.out_date){
+    box.innerHTML=`<input id="mpEOutDate" type="date" value="${escapeHtml(r.out_date)}" aria-label="출고일정"><button id="mpEOutUndo" type="button" class="mp-undo">출고 확인 취소</button>`;
+    hint.textContent=`${r.out_name?r.out_name+" 확인 · ":""}출고일정을 고치면 [수정 저장]을 눌러야 바뀝니다.`;
+    $("mpEOutUndo").onclick=()=>mpEditOut(false);
+  }else{
+    box.innerHTML='<span>아직 출고 안 됨</span><button id="mpEOutBtn" type="button" class="mp-go">출고 확인</button>';
+    hint.textContent="누르면 오늘 날짜가 출고일정으로 기록됩니다.";
+    $("mpEOutBtn").onclick=()=>mpEditOut(true);
+  }
+}
+function mpOpenEdit(id){
+  const r=mpRows.find(x=>x.id===id);if(!r||!mpMeta.can_write)return;
+  mpEditId=id;
+  const info=[r.author_name?`등록 ${escapeHtml(r.author_name)}`:"",r.req_date?`입고 신청 ${escapeHtml(r.req_name||"")} ${escapeHtml(r.req_date)}`:"",r.out_date?`출고 확인 ${escapeHtml(r.out_name||"")} ${escapeHtml(r.out_date)}`:"아직 출고 안 됨",r.updated_name?`마지막 수정 ${escapeHtml(r.updated_name)}`:"",r.excluded?`제외 ${escapeHtml(r.excluded_name||"")}`:""].filter(Boolean).join(" · ");
+  $("mpEditInfo").innerHTML=`<b>${escapeHtml(r.tag_no)}</b> · ${escapeHtml([[r.ship_type,r.ship_no].filter(Boolean).join(" "),r.stage,r.area].join(" · "))}<small>${info}</small>${r.note?`<small>비고 · ${escapeHtml(r.note)}</small>`:""}`;
+  $("mpETag").value=r.tag_no||"";$("mpEType").value=r.mat_type||"";$("mpEMaker").value=r.maker||"";
+  const ships=[...mpShipMap.values()].sort((a,b)=>String(a.ship_no).localeCompare(String(b.ship_no),"ko",{numeric:true}));
+  $("mpEShip").innerHTML=ships.map(s=>`<option value="${escapeHtml(s.ship_no)}">${escapeHtml(s.ship_no)}</option>`).join("");
+  $("mpEShip").value=(mpShipMap.get(mpN(r.ship_no))||{}).ship_no||r.ship_no;
+  mpEditStages(r.stage);mpEditAreas(r.area);
+  $("mpEReq").value=r.req_date||"";
+  $("mpEReqHint").textContent=[r.req_date?`${r.req_name||""} 신청`.trim():"아직 신청 전",r.pe_start?`제안 일정 ${r.pe_start}(P.E 시작)`:""].filter(Boolean).join(" · ");
+  $("mpEMemo").value=r.memo||"";
+  mpEditOutHtml(r);
+  $("mpEEx").textContent=r.excluded?"다시 넣기":"제외";
+  $("mpEMsg").textContent="";
+  const mask=$("mpEditMask");mask.classList.remove("hidden");mask.scrollTop=0;document.body.style.overflow="hidden";
+}
+function mpCloseEdit(){
+  const mask=$("mpEditMask");if(!mask||mask.classList.contains("hidden"))return;
+  mask.classList.add("hidden");document.body.style.overflow="";mpEditId="";
+}
+async function mpEditSave(){
+  const r=mpEditRow();if(!r)return;
+  const msg=$("mpEMsg");msg.textContent="";
+  const tag=$("mpETag").value.trim(),shipNo=$("mpEShip").value,stage=$("mpEStage").value,area=$("mpEArea").value,s=mpShipMap.get(mpN(shipNo));
+  if(!tag){msg.textContent="TAG NO. 를 적어 주세요.";$("mpETag").focus();return}
+  if(!shipNo||!stage||!area){msg.textContent="호선 · STAGE · 구역을 골라 주세요.";return}
+  const patch={tag_no:tag,mat_type:$("mpEType").value.trim()||null,maker:$("mpEMaker").value.trim()||null,ship_no:shipNo,ship_type:(s&&s.ship_type)||r.ship_type,stage,area,req_date:$("mpEReq").value||null,memo:$("mpEMemo").value.trim()||null};
+  const od=$("mpEOutDate");
+  if(od){if(!od.value){msg.textContent="출고일정을 비우려면 [출고 확인 취소]를 눌러 주세요.";return}patch.out_date=od.value}
+  const moved=mpKey(shipNo,stage,area)!==mpKey(r.ship_no,r.stage,r.area);
+  if((moved||mpN(tag)!==mpN(r.tag_no))&&mpRowsAt(shipNo,stage,area).some(x=>x.id!==r.id&&!x.excluded&&mpN(x.tag_no)===mpN(tag))){msg.textContent="그 구역에 같은 TAG NO. 가 이미 있습니다.";return}
+  await mpWrite(async()=>{
+    const n=await mpUpdateRows([r.id],patch);
+    if(!n)throw {message:"수정하지 못했습니다.",code:"42501"};
+    mpCloseEdit();await mpReload();
+    mpToast(moved?`${tag} 자재를 ${shipNo} · ${stage} · ${area} (으)로 옮겼습니다.`:`${tag} 자재를 수정했습니다.`);
+  });
+}
+async function mpEditExclude(){
+  const r=mpEditRow();if(!r)return;
+  const on=!r.excluded;
+  if(on&&!confirm(`${r.tag_no} 자재를 목록에서 제외할까요?\n[제외] 묶음에서 다시 넣을 수 있습니다.`))return;
+  await mpWrite(async()=>{
+    const n=await mpUpdateRows([r.id],{excluded:on});
+    if(!n)throw {message:"바꾸지 못했습니다.",code:"42501"};
+    if(!on)mpFilter="all";
+    mpCloseEdit();await mpReload();
+    mpToast(on?`${r.tag_no} 자재를 제외했습니다.`:`${r.tag_no} 자재를 다시 넣었습니다.`);
+  });
+}
+async function mpEditOut(on){
+  const r=mpEditRow();if(!r)return;
+  if(!on&&!confirm(`${r.tag_no} 출고 확인을 취소할까요?\n출고일정이 지워집니다.`))return;
+  await mpWrite(async()=>{
+    const n=on?await mpUpdateRows([r.id],{out_date:localToday()},q=>q.is("out_date",null)):await mpUpdateRows([r.id],{out_date:null});
+    if(!n)throw {message:on?"이미 출고 확인된 자재이거나 권한이 없습니다.":"바꾸지 못했습니다.",code:on?"":"42501"};
+    mpCloseEdit();await mpReload();
+    mpToast(on?`${r.tag_no} 출고 확인했습니다.`:`${r.tag_no} 출고 확인을 취소했습니다.`);
+  });
+}
+
+/* ---------- 버튼 연결 ---------- */
+$("openMatProdBtn").onclick=()=>{$("mpShipSearch").value="";showMatProd({view:"home"},true)};
+$("mpRefreshBtn").onclick=async()=>{$("mpStatus").textContent="자재 자료를 불러오는 중...";await mpReload()};
+$("mpShipSearch").oninput=()=>mpRenderHome();
+$("mpContent").addEventListener("click",e=>{
+  const tab=e.target.closest(".prod-type-tab");
+  if(tab){if(tab.dataset.type===mpType)return;mpType=tab.dataset.type;mpShip="";mpStage="";try{localStorage.setItem("hwdk.mpType",mpType)}catch(x){}mpRenderHome();return}
+  const chip=e.target.closest(".prod-hull-chip");
+  if(chip){
+    const s=mpShipMap.get(chip.dataset.ship);
+    if(chip.dataset.ship===mpShip){mpShip="";mpStage=""}else{mpShip=chip.dataset.ship;mpStage=s?mpFirstStage(s.ship_no):""}
+    mpRenderHome();
+    if(mpShip)$("mpContent").querySelector(".mp-ship-card")?.scrollIntoView({behavior:"smooth",block:"start"});
+    return;
+  }
+  const stg=e.target.closest(".production-major-card");
+  if(stg){mpStage=mpStage&&mpN(stg.dataset.stage)===mpN(mpStage)?"":stg.dataset.stage;mpRenderHome();return}
+  const ar=e.target.closest("[data-area]");
+  if(ar){const s=mpShipMap.get(mpShip);if(s&&mpStage)showMatProd({view:"area",ship:s.ship_no,stage:mpStage,area:ar.dataset.area,fromHome:true},true)}
+});
+$("mpAreaBody").addEventListener("click",e=>{
+  const p=e.target.closest("[data-mp-filter]");
+  if(p){mpFilter=p.dataset.mpFilter;mpRenderArea();return}
+  const ed=e.target.closest("[data-mp-edit]");
+  if(ed){mpOpenEdit(ed.dataset.mpEdit);return}
+  if(e.target.closest("#mpOutSelBtn")){mpDoOut([...mpSel]);return}
+  if(e.target.closest("#mpOutAllBtn")){
+    const c=mpCur;if(!c)return;
+    const ids=mpRowsAt(c.ship,c.stage,c.area).filter(r=>!r.excluded&&!r.out_date).map(r=>r.id);
+    if(ids.length&&confirm(`남은 ${ids.length}건을 모두 출고 확인할까요?\n오늘 날짜가 출고일정으로 기록됩니다.`))mpDoOut(ids);
+  }
+});
+$("mpAreaBody").addEventListener("change",e=>{
+  const t=e.target;
+  if(t.matches?.("[data-mp-sel]")){if(t.checked)mpSel.add(t.dataset.mpSel);else mpSel.delete(t.dataset.mpSel);mpSyncSel();return}
+  if(t.matches?.("[data-mp-all]")){
+    const ids=mpAreaRows().rows.filter(r=>!r.out_date&&!r.excluded).map(r=>r.id);
+    ids.forEach(id=>{if(t.checked)mpSel.add(id);else mpSel.delete(id)});
+    $("mpAreaBody").querySelectorAll("[data-mp-sel]").forEach(b=>{b.checked=mpSel.has(b.dataset.mpSel)});
+    mpSyncSel();
+  }
+});
+$("mpAreaBack").onclick=()=>{
+  const st=history.state||{};
+  if(st.screen==="matprod"&&st.view==="area"&&st.fromHome&&history.length>1){history.back();return}
+  const c=mpCur;
+  if(c){mpShip=mpN(c.ship);mpStage=c.stage;const s=mpShipMap.get(mpShip);if(s)mpType=s.ship_type||"기타"}
+  replaceState({screen:"matprod",view:"home",ship:"",stage:"",area:"",fromHome:false,admin:isAdmin});
+  showMatProd({view:"home"},false);
+};
+$("mpEditClose").onclick=mpCloseEdit;$("mpECancel").onclick=mpCloseEdit;
+$("mpESave").onclick=mpEditSave;$("mpEEx").onclick=mpEditExclude;
+$("mpEditMask").addEventListener("click",e=>{if(e.target===e.currentTarget)mpCloseEdit()});
+$("mpEShip").onchange=()=>{mpEditStages($("mpEStage").value);mpEditAreas("")};
+$("mpEStage").onchange=()=>mpEditAreas("");
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mpEditMask").classList.contains("hidden"))mpCloseEdit()});
+
+/* ---------- 화면 전환 연결 ---------- */
+{const o=hideAllMain;hideAllMain=function(){o();$("matProdApp")?.classList.add("hidden");mpCloseEdit()}}
+{const o=renderHistoryState;renderHistoryState=async function(state){
+  if(!state||state.screen!=="matprod")return o(state);
+  try{hideImageModalOnly();hideHistoryModalOnly()}catch(e){}
+  if(state.admin){if(!await checkCurrentUserAdmin()){showAuth();replaceState({screen:"auth"});return}isAdmin=true;currentUserName="관리자"}
+  showMatProd({view:state.view,ship:state.ship,stage:state.stage,area:state.area,fromHome:state.fromHome},false);
+}}
+
+/* ---------- 생산통합지표 · 주간계획의 자재 줄 ----------
+   .mp-line[data-mp-ship][data-mp-stage][data-mp-area] 자리에 '자재 · 출고 n · 미출고 n · 자재 목록 ›' 를 채운다(자재가 없으면 안 보임).
+   누르면 그 구역의 자재 목록으로 가고, [← 이전]으로 돌아오면 보던 화면(호선 · STAGE · 적던 주간계획)이 그대로 있다. */
+function mpFillLines(root){
+  if(!root||!mpLoadedAt)return;
+  root.querySelectorAll(".mp-line").forEach(el=>{
+    const ship=el.dataset.mpShip||"",stage=el.dataset.mpStage||"",area=el.dataset.mpArea||"";
+    let rows=[],label="",target=area;
+    if(ship&&stage){
+      if(!area)rows=mpRowsStage(ship,stage);
+      else{
+        const own=mpRowsAt(ship,stage,area),g=mpGroupOf(area),grp=g&&mpN(g)!==mpN(area)?mpRowsAt(ship,stage,g):[];
+        rows=own.concat(grp);
+        if(grp.some(r=>!r.excluded)){label=g+" 공통";if(!own.some(r=>!r.excluded))target=g}
+      }
+    }
+    const st=mpStats(rows);
+    if(!st.total){el.innerHTML="";el.removeAttribute("role");el.removeAttribute("tabindex");return}
+    el.dataset.mpTarget=target;el.setAttribute("role","link");el.tabIndex=0;
+    el.setAttribute("aria-label",`${area||stage} 자재 출고 ${st.out}건 미출고 ${st.wait}건 — 자재 목록 열기`);
+    el.innerHTML=`<span class="mp-line-t">${el.dataset.mpName?escapeHtml(area)+" 자재":"자재"}</span><span class="mp-line-o">출고 ${st.out}</span><span class="mp-line-w">미출고 ${st.wait}</span>${st.over?`<span class="mp-line-r">요청일 지남 ${st.over}</span>`:""}${label?`<span class="mp-line-g">${escapeHtml(label)}</span>`:""}<span class="mp-line-go">자재 목록 ›</span>`;
+  });
+}
+function mpGoLine(el){
+  const ship=el.dataset.mpShip||"",stage=el.dataset.mpStage||"",area=el.dataset.mpTarget||el.dataset.mpArea||"";
+  if(!ship||!stage||!el.innerHTML)return;
+  if(history.state?.screen==="production-dashboard")productionDashboardReopen={ship:productionNormalize(ship),stage:productionNormalize(stage),key:"",scroll:false};
+  if(area)showMatProd({view:"area",ship,stage,area},true);else showMatProd({view:"home",ship,stage},true);
+}
+document.addEventListener("click",e=>{
+  const el=e.target.closest?.(".mp-line");if(!el||!el.innerHTML)return;
+  e.preventDefault();e.stopPropagation();mpGoLine(el);
+},true);
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Enter"&&e.key!==" ")return;
+  const el=e.target.closest?.(".mp-line");if(!el||e.target!==el||!el.innerHTML)return;
+  e.preventDefault();e.stopPropagation();mpGoLine(el);
+},true);
+function mpDashAttach(card,ship){
+  const detail=card.querySelector(".production-major-detail");
+  card.querySelectorAll(".production-major-card").forEach(btn=>{
+    const stage=btn.querySelector(".production-major-name")?.textContent||"";
+    if(!stage||btn.querySelector(".mp-line"))return;
+    const line=document.createElement("div");line.className="mp-line";line.dataset.mpShip=ship.ship_no||"";line.dataset.mpStage=stage;line.dataset.mpArea="";
+    btn.appendChild(line);
+    btn.addEventListener("click",()=>{   /* STAGE 세부 현황이 열린 뒤: 구역 제목 아래에 자재 줄 */
+      if(!detail||detail.classList.contains("hidden"))return;
+      detail.querySelectorAll(".production-area").forEach(el=>{
+        if(el.classList.contains("pa-bottom")||el.querySelector(":scope > .mp-line"))return;
+        const title=el.querySelector(".production-area-title"),name=title?.querySelector("span")?.textContent||"";
+        if(!name)return;
+        const ln=document.createElement("div");ln.className="mp-line";ln.dataset.mpShip=ship.ship_no||"";ln.dataset.mpStage=stage;ln.dataset.mpArea=name;
+        title.after(ln);
+      });
+      mpFillLines(detail);
+    });
+  });
+  mpFillLines(card);
+  mpLoad(false).then(ok=>{if(ok)mpFillLines(card)});
+}
+{const o=productionShipCard;productionShipCard=function(ship){const card=o(ship);try{mpDashAttach(card,ship)}catch(e){}return card}}
+function mpWkCardLines(card){
+  const box=card.querySelector(".mp-wk-lines");if(!box)return;
+  const ship=card.querySelector(".schedule-ship")?.value||"",stage=card.querySelector(".schedule-stage")?.value||"";
+  let areas=Array.isArray(card._areas)&&card._areas.length?card._areas:[card.querySelector(".schedule-area")?.value||""];
+  areas=[...new Set(areas.filter(Boolean))];
+  const sig=[mpLoadedAt,ship,stage,...areas].join("|");
+  if(box.dataset.sig===sig)return;
+  box.dataset.sig=sig;
+  box.innerHTML=ship&&stage?areas.map(a=>`<div class="mp-line" data-mp-ship="${escapeHtml(ship)}" data-mp-stage="${escapeHtml(stage)}" data-mp-area="${escapeHtml(a)}" data-mp-name="1"></div>`).join(""):"";
+  mpFillLines(box);
+}
+function mpWkAttach(card){
+  const grid=card.querySelector(".wk-grid");if(!grid||card.querySelector(".mp-wk-lines"))return;
+  const box=document.createElement("div");box.className="mp-wk-lines";grid.after(box);
+  const upd=()=>setTimeout(()=>mpWkCardLines(card),0);
+  card.addEventListener("click",upd);card.addEventListener("change",upd);
+  upd();
+}
+function mpWkRefresh(){
+  $("weeklyRows")?.querySelectorAll(".wk-card").forEach(card=>{if(!card.querySelector(".mp-wk-lines"))mpWkAttach(card);mpWkCardLines(card)});
+  mpFillLines($("weeklyListContent"));
+}
+{const o=weeklyRowTemplate;weeklyRowTemplate=function(...a){const card=o.apply(this,a);try{mpWkAttach(card)}catch(e){}return card}}
+{const o=weeklyItemHtml;weeklyItemHtml=function(r,hl=""){
+  const h=o(r,hl);
+  if(!r||!r.ship_no||!r.stage||!r.area)return h;
+  const i=h.lastIndexOf("</div>");if(i<0)return h;
+  return h.slice(0,i)+`<div class="mp-line" data-mp-ship="${escapeHtml(r.ship_no)}" data-mp-stage="${escapeHtml(r.stage)}" data-mp-area="${escapeHtml(r.area)}"></div>`+h.slice(i);
+}}
+{const o=renderWeeklyList;renderWeeklyList=function(...a){const r=o.apply(this,a);try{mpFillLines($("weeklyListContent"))}catch(e){}return r}}
+{const o=showWeekly;showWeekly=function(...a){const r=o.apply(this,a);mpLoad(false).then(ok=>{if(ok)mpWkRefresh()});return r}}
+
 
 initialize();
 </script>
